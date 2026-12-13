@@ -1,0 +1,105 @@
+{
+  "validation": "passed",
+  "candidate_file_count": 12,
+  "rows": 714021,
+  "files": [
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-01.csv.gz",
+      "rows": 53720,
+      "first_timestamp": "2023-01-03T08:45:05.220648",
+      "last_timestamp": "2023-01-31T14:45:48.869713",
+      "invalid_price_rows": 0,
+      "bytes": 449397
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-02.csv.gz",
+      "rows": 63894,
+      "first_timestamp": "2023-02-01T08:45:04.488664",
+      "last_timestamp": "2023-02-28T14:45:39.884649",
+      "invalid_price_rows": 0,
+      "bytes": 538932
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-03.csv.gz",
+      "rows": 69937,
+      "first_timestamp": "2023-03-01T08:45:04.992571",
+      "last_timestamp": "2023-03-31T14:45:49.130794",
+      "invalid_price_rows": 0,
+      "bytes": 585661
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-04.csv.gz",
+      "rows": 52919,
+      "first_timestamp": "2023-04-03T08:45:05.009560",
+      "last_timestamp": "2023-04-28T14:45:43.826314",
+      "invalid_price_rows": 0,
+      "bytes": 432635
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-05.csv.gz",
+      "rows": 53378,
+      "first_timestamp": "2023-05-04T08:45:05.084301",
+      "last_timestamp": "2023-05-31T14:45:42.017978",
+      "invalid_price_rows": 0,
+      "bytes": 436249
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-06.csv.gz",
+      "rows": 62787,
+      "first_timestamp": "2023-06-01T08:45:08.755956",
+      "last_timestamp": "2023-06-30T14:45:36.995164",
+      "invalid_price_rows": 0,
+      "bytes": 517428
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-07.csv.gz",
+      "rows": 58507,
+      "first_timestamp": "2023-07-03T08:45:04.804182",
+      "last_timestamp": "2023-07-31T14:45:29.561529",
+      "invalid_price_rows": 0,
+      "bytes": 474910
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-08.csv.gz",
+      "rows": 73973,
+      "first_timestamp": "2023-08-01T08:45:05.186509",
+      "last_timestamp": "2023-08-31T14:45:36.162478",
+      "invalid_price_rows": 0,
+      "bytes": 614056
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-09.csv.gz",
+      "rows": 64350,
+      "first_timestamp": "2023-09-05T08:45:06.666243",
+      "last_timestamp": "2023-09-29T14:45:42.073250",
+      "invalid_price_rows": 0,
+      "bytes": 531081
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-10.csv.gz",
+      "rows": 24441,
+      "first_timestamp": "2023-10-20T08:45:03.347394",
+      "last_timestamp": "2023-10-31T14:45:23.112309",
+      "invalid_price_rows": 0,
+      "bytes": 206465
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-11.csv.gz",
+      "rows": 70957,
+      "first_timestamp": "2023-11-01T08:45:07.000816",
+      "last_timestamp": "2023-11-30T14:46:01.647618",
+      "invalid_price_rows": 0,
+      "bytes": 593382
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-12.csv.gz",
+      "rows": 65158,
+      "first_timestamp": "2023-12-01T08:45:08.317990",
+      "last_timestamp": "2023-12-29T14:45:50.527736",
+      "invalid_price_rows": 0,
+      "bytes": 535014
+    }
+  ],
+  "errors": [],
+  "note": "Validation checks compression, schema, timestamps and positive prices; it does not promote candidates to canonical trade ticks or verify an HNX calendar."
+}

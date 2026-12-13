@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-13T16:40:18Z",
+  "sources": {
+    "group7": {
+      "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
+      "kind": "tick_candidate",
+      "license": "not stated",
+      "note": "Public Drive file described by its publisher as tick-level. Quantity is missing on a subset; source timezone and continuous-contract roll rule are not documented."
+    },
+    "deepmm": {
+      "url": "https://github.com/algotrade-plutus/deepmm/tree/main/datasetATDB",
+      "kind": "tick_candidate",
+      "license": "not stated",
+      "note": "Public GitHub CSVs with timestamp, price and explicit contract symbol; no volume/quantity field."
+    },
+    "algotrade_drive": {
+      "url": "https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF",
+      "kind": "quote_state",
+      "license": "not stated",
+      "note": "Quote-bearing market-state rows with bid/ask/spread fields. Price column does not prove each row is a matched trade; timestamps are timezone-naive."
+    }
+  },
+  "files_written": 13,
+  "rows_written_by_source": {
+    "group7": 0,
+    "deepmm": 760180,
+    "algotrade_drive": 0
+  },
+  "failures": {
+    "group7": "TypeError: download() got an unexpected keyword argument 'fuzzy'",
+    "algotrade_drive": "TypeError: download_folder() got an unexpected keyword argument 'remaining_ok'"
+  },
+  "interpretation": {
+    "group7": "Tick-level candidate; preserve missing quantity and unsorted rows; timezone/roll still unverified.",
+    "deepmm": "Tick-level price prints with contract symbols; no quantity field; keep separate from Group7 pending overlap test.",
+    "algotrade_drive": "Quote-bearing market-state rows; not admitted as matched trades.",
+    "deduplication": "Sources are stored separately; no cross-source rows are silently merged or counted as unique."
+  }
+}
