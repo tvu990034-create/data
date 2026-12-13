@@ -89,6 +89,19 @@
       "first_date": "2023-01-03",
       "last_date": "2023-12-29",
       "licence": "not stated"
+    },
+    "dnse_openapi_historical_trades": {
+      "status": "credentialed_candidate_not_probed",
+      "endpoint": "https://openapi.dnse.com.vn/price/{symbol}/trades",
+      "query_window_seconds": 86400,
+      "fields": [
+        "matchPrice",
+        "matchQtty",
+        "side",
+        "time"
+      ],
+      "retention": "not_documented",
+      "notes": "Requires API key and API secret, HMAC-SHA256 signature. Probe actual historical contracts before counting coverage."
     }
   }
 }
