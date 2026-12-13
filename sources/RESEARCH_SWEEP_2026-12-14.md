@@ -128,3 +128,12 @@ Workflow: https://github.com/tvu990034-create/data/actions/runs/49141868503
 Metadata artifact: https://github.com/tvu990034-create/data/actions/runs/49141868503/artifacts/16686959022
 
 This corrects the earlier statement that the April–September 2025 window was missing. It does not prove 100% HNX sessions: date-level rows must still be compared to the authoritative exchange calendar, and 2020–2022 remain outside this archive.
+
+
+## Additional raw-event sample: HieuQCao/Mean-Reversion-on-VN30F1M
+
+The public repository has two microsecond-timestamp CSVs with schema `datetime,tickersymbol,price,volume`, both for `VN30F2501`:
+- 2024-12-30–2024-12-31: 3,312 rows (1,786 and 1,526 by day).
+- 2025-01-02–2025-01-07: 6,946 rows (980, 2,210, 1,796 and 1,960 by day).
+- Total: 10,258 rows over 6 dates. These are actual event-like records but do not appear to be a complete multi-year export; the README does not state provenance or completeness. No LICENSE file found.
+- Pinned revision: `a5935ebff2c8b18cae25781fd88eb5dd573eff96`; not mirrored into the public parent repo. A local partitioner keeps the sample separate under `data/YYYY/tick_candidates/hieuqcao_sample/`.
