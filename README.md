@@ -255,3 +255,8 @@ The partitioner writes source-separated, compressed CSVs under `staging/yearly/Y
 - The files contain observed data only; none of the above establishes 100% HNX trading-session coverage.
 
 See [SOURCES.md](SOURCES.md) before using or redistributing any data.
+
+
+## Additional source sweep (2026-12-14)
+
+The expanded source review found no additional public downloadable multi-year raw VN30F1M tick archive beyond the sources already listed above. New leads are recorded in [the source-sweep report](sources/RESEARCH_SWEEP_2026-12-14.md): SSI's batch market-file API and Stockup provide OHLCV bars only; Vietstock provides a licensed live per-deal stream but no documented multi-year backfill; additional AlgoTrade GitHub projects describe private database exports but do not publish their raw files. These sources are not counted toward tick coverage.
