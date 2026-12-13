@@ -1,7 +1,20 @@
 {
-  "validation": "passed",
+  "validation": "passed_with_warnings",
   "candidate_file_count": 104,
   "rows": 6084057,
+  "rows_with_valid_prices": 6084048,
+  "warnings": [
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-01.csv.gz",
+      "invalid_price_rows": 7,
+      "note": "Retained in the candidate archive for audit; exclude these rows from price-based research until resolved."
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-01.csv.gz",
+      "invalid_price_rows": 2,
+      "note": "Retained in the candidate archive for audit; exclude these rows from price-based research until resolved."
+    }
+  ],
   "manifest": {
     "path": "data/CANDIDATE_MANIFEST.csv",
     "entries": 104,
