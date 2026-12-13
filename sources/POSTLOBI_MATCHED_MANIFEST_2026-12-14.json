@@ -1,0 +1,342 @@
+{
+  "source_repository": "algotrade-plutus/PostLOBI",
+  "source_revision": "a12ff80bada3f48dc251eaec37913d3d9f1f0dab",
+  "source_tree_sha": "15815b69985a6201ba6f5ba63acbc44c5cdc9c71",
+  "generated_at": "2026-12-14",
+  "stream": "HERMES_DATA_ROOT/merged/derivatives_matched",
+  "file_count": 66,
+  "total_bytes": 78697055,
+  "redistribution_rights": "not_verified; upstream repository has no LICENSE",
+  "files": [
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-01.parquet",
+      "size": 1326,
+      "git_blob_sha1": "446c3dc65e632038e26dda6b9228922ceb522049"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-02.parquet",
+      "size": 290195,
+      "git_blob_sha1": "e3b214be8ff7764a891b861934cf127cc94e2f46"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-03.parquet",
+      "size": 563403,
+      "git_blob_sha1": "66e5b3ce86ea4a241d81f867817a3e72038f7394"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-04.parquet",
+      "size": 522530,
+      "git_blob_sha1": "1ad1fb104e921d6c20464268de8496d46be371ac"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-05.parquet",
+      "size": 681145,
+      "git_blob_sha1": "f06419c9e7cb1071d699a22e9f3c6ee6306ddd5e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-06.parquet",
+      "size": 712764,
+      "git_blob_sha1": "2b8c1cb8f7b374b27993a6aa62051a7ea90487d9"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-07.parquet",
+      "size": 736889,
+      "git_blob_sha1": "a74edcc960194150980354458e2fd101434eb3e8"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-08.parquet",
+      "size": 662289,
+      "git_blob_sha1": "710b235aa28f65bf291606955b25e5e0f62ea3b9"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-09.parquet",
+      "size": 529267,
+      "git_blob_sha1": "8f7d60fa0afc960eeb0c2655b91310f907548721"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-10.parquet",
+      "size": 564415,
+      "git_blob_sha1": "05363b41b74f6299c14128a5e17e71dff89fd06e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-11.parquet",
+      "size": 583831,
+      "git_blob_sha1": "ae477b91991728d32e4f478a85c23828d2735512"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2021-12.parquet",
+      "size": 634250,
+      "git_blob_sha1": "f826108f3c5960f8c39ab7280c36e63d9f3af5b0"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-01.parquet",
+      "size": 560986,
+      "git_blob_sha1": "9118635f550c3ae007621b0ea15c872b8621aea1"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-02.parquet",
+      "size": 462417,
+      "git_blob_sha1": "000af02b1cfc8187ae6407035b93f3a738206f4e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-03.parquet",
+      "size": 586845,
+      "git_blob_sha1": "a0df67d43a920eecc759b75d4fd6c5a555b2eff2"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-04.parquet",
+      "size": 661410,
+      "git_blob_sha1": "6400c95a82c9a86cab7ee1deef46073b59ef98ab"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-05.parquet",
+      "size": 693026,
+      "git_blob_sha1": "a89e4b0ce599acf96a9bb99643d889cb12591972"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-06.parquet",
+      "size": 703564,
+      "git_blob_sha1": "9ddbb34641d538b07754e7833c4cb8efad7b71f8"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-07.parquet",
+      "size": 590392,
+      "git_blob_sha1": "5e063033c3ff8a56f87d71027164c758892a6184"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-08.parquet",
+      "size": 613104,
+      "git_blob_sha1": "b8c9dc4a423d7f42d9bc7179f53b40c7da1fec3c"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-09.parquet",
+      "size": 586152,
+      "git_blob_sha1": "0870da667f9815fe0430c0f400f6bb9b957815e8"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-10.parquet",
+      "size": 713876,
+      "git_blob_sha1": "2c425f45dbc81528af941a1365a0d074dcab26f0"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-11.parquet",
+      "size": 704625,
+      "git_blob_sha1": "d7a37a30f153d16e1841bc875366dce387fb5025"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2022-12.parquet",
+      "size": 702192,
+      "git_blob_sha1": "500ea82bfb9da7ac1ed6b58cc70883bc27f035a1"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-01.parquet",
+      "size": 519667,
+      "git_blob_sha1": "877996f85904c8af8dcc481c640b9d16799eb66e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-02.parquet",
+      "size": 618834,
+      "git_blob_sha1": "d739e8e9949a50d959efb157c13cf09ec59ec4be"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-03.parquet",
+      "size": 669641,
+      "git_blob_sha1": "60a60b14cd8928000cc32a570d8fc3e52808b0eb"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-04.parquet",
+      "size": 488629,
+      "git_blob_sha1": "cdf4e528226e6fd60a2e6def642e3b145f3fd909"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-05.parquet",
+      "size": 493743,
+      "git_blob_sha1": "a09989310bb770fa33037230ad708e0cadac3789"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-06.parquet",
+      "size": 588198,
+      "git_blob_sha1": "1e0b9e55593e28c999c56e0ad4f8d08d8e4decf8"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-07.parquet",
+      "size": 558403,
+      "git_blob_sha1": "1d485dd41e79e677d6a1dc9b39490dcaa4146ff2"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-08.parquet",
+      "size": 698436,
+      "git_blob_sha1": "c0af6774515bb8cc59631bb96217da09cef24b27"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-09.parquet",
+      "size": 606520,
+      "git_blob_sha1": "163819227b439b52993977861b0d46306aa94649"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-10.parquet",
+      "size": 663801,
+      "git_blob_sha1": "81ef4a7766dc9597d3b26d558838c476456b14be"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-11.parquet",
+      "size": 671246,
+      "git_blob_sha1": "6f80b4c95961255836bcfa30556719e54a0759dc"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2023-12.parquet",
+      "size": 607028,
+      "git_blob_sha1": "ac5115cbde85c148e43ceed4614163c236a5261b"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-01.parquet",
+      "size": 616927,
+      "git_blob_sha1": "9a32b68acbd4a92cd406d5bd82bdbd2ffb75a086"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-02.parquet",
+      "size": 487750,
+      "git_blob_sha1": "a38637484eaf6c126773378a654dd6d565c09edb"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-03.parquet",
+      "size": 714217,
+      "git_blob_sha1": "2e2f051c51a43b2e83c715d4ba054ed85c161039"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-04.parquet",
+      "size": 665730,
+      "git_blob_sha1": "87db74ab3763307cb99498bd16b58cad44776324"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-05.parquet",
+      "size": 721943,
+      "git_blob_sha1": "e89a32d0e52decd4bde7cc6b884d186a54f956f4"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-06.parquet",
+      "size": 654454,
+      "git_blob_sha1": "88c67f5d40ac17adb7e71df759131d2a48afa166"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-07.parquet",
+      "size": 713556,
+      "git_blob_sha1": "bb7d6e6224b96be4ba536d817e20ebd9fe545b41"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-08.parquet",
+      "size": 691123,
+      "git_blob_sha1": "2ffd359db20c65b22b943f8e137cb5e319026dfb"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-09.parquet",
+      "size": 596076,
+      "git_blob_sha1": "d358a2c3b0c1b87475fe06bb9ac8be11f3af97f5"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-10.parquet",
+      "size": 731197,
+      "git_blob_sha1": "75d91e3515d98981c13ae51ac5a50e9a278a1cf5"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-11.parquet",
+      "size": 680833,
+      "git_blob_sha1": "f80276615c79db99c5623cf89cc26cfbca380c0a"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2024-12.parquet",
+      "size": 662882,
+      "git_blob_sha1": "28efef50c7bdce42caebe71bbb6b4d5e4ede9e60"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-01.parquet",
+      "size": 480671,
+      "git_blob_sha1": "02396d14f92a236f22278d42c877220984d025c2"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-02.parquet",
+      "size": 606171,
+      "git_blob_sha1": "6257e7b335690e685659bd8967c9292a52034724"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-03.parquet",
+      "size": 622414,
+      "git_blob_sha1": "d1f540f4cd6ff50c080a6295a240e3fc2dda90d6"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-04.parquet",
+      "size": 707941,
+      "git_blob_sha1": "3de2517bba12ddc8c957308dc7019b4a72e1ef95"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-05.parquet",
+      "size": 2154125,
+      "git_blob_sha1": "0777f9d6d9aab4b00db1b3f5b766adcb4c19ebd2"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-06.parquet",
+      "size": 1992219,
+      "git_blob_sha1": "b0085f869fe852b2d577ab6bc990ec602d824362"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-07.parquet",
+      "size": 3123844,
+      "git_blob_sha1": "19002b2dfc0485b151e090a5f32c676be20b8567"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-08.parquet",
+      "size": 4126333,
+      "git_blob_sha1": "d3e1c939d8b88f8624ed024b68275fb03617631b"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-09.parquet",
+      "size": 3677106,
+      "git_blob_sha1": "d6cae6114bbcaeedf7c52e4de592479d0bedf459"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-10.parquet",
+      "size": 4523071,
+      "git_blob_sha1": "5d13955444ba7b61fbbab3874fdc8fd409b6c901"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-11.parquet",
+      "size": 3536011,
+      "git_blob_sha1": "bb9bc5ca4557124cc83f74bb2707e84c8396c21e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2025-12.parquet",
+      "size": 4077215,
+      "git_blob_sha1": "e81e5240ed4a793718cc27a696fd4a281b16a43e"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-01.parquet",
+      "size": 3691408,
+      "git_blob_sha1": "41346b01ac890ceb1d9f8f6df19baf5c8d8ddd30"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-02.parquet",
+      "size": 2354756,
+      "git_blob_sha1": "655b7c43835032482b769c9507c2b2d7944c0ae8"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-03.parquet",
+      "size": 4739351,
+      "git_blob_sha1": "298ee02824f52cb301417bdf03dad4ff49562456"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-04.parquet",
+      "size": 3588231,
+      "git_blob_sha1": "6d3e18d542cda60034c5e4c5fd13014fed950bc0"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-05.parquet",
+      "size": 3371355,
+      "git_blob_sha1": "43efbc22da0941c883a85690ca1b3acb0e61bdbe"
+    },
+    {
+      "path": "HERMES_DATA_ROOT/merged/derivatives_matched/month=2026-06.parquet",
+      "size": 2143106,
+      "git_blob_sha1": "a195e787580c890b359b74957d2df82bc38144e4"
+    }
+  ]
+}
