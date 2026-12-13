@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: vn30f1m-data-sync
+  group: vn30f-data-writers
   cancel-in-progress: false
 
 jobs:
