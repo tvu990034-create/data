@@ -320,3 +320,8 @@ ICE's public HNX catalogue lists derivatives/futures coverage, history from Febr
 ### OBI archive: verified interval correction
 
 The 2026-12-14 audit confirmed that the pinned AlgoTrade OBI archive already contains **1,565,989 matched rows over 94 observed dates from 2025-04-29 through 2025-09-14**. The earlier gap note was inaccurate and has been superseded. Overall the matched stream has 7,904,081 rows over 862 dates from 2023-01-03 to 2026-06-23. This still does not cover 2020–2022, and it is not proof of 100% HNX sessions. The archive's matched-volume field is null in 2,539,637 rows.
+
+
+### HieuQCao public sample (not full coverage)
+
+A further public GitHub candidate contains 10,258 VN30F2501 event-like rows across six sessions (2024-12-30, 2024-12-31 and 2025-01-02, 03, 06, 07). It is excluded from coverage because it is a small sample with no provenance/completeness statement and no upstream LICENSE file. Its source is pinned in [the catalog](sources/catalog.json); see [SOURCES.md](SOURCES.md).
