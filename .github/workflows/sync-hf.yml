@@ -40,6 +40,9 @@ jobs:
       - name: Compile all repository scripts
         run: python -m compileall -q scripts
 
+      - name: Test local year partitioner
+        run: python -m unittest discover -s tests -v
+
       - name: Download newly published daily files
         run: python scripts/sync_hf.py --root data --workers 4
 
