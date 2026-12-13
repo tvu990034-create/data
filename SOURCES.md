@@ -214,3 +214,16 @@ A daily file count is not a complete-market-calendar coverage percentage. Before
 - The VN30F1M series rolls nearest-month contracts without adjusting price gaps. Preserve this construction note when using the series.
 - No public raw matched-trade download or order-book archive was found in this sweep.
 - **Classification: continuous-alias OHLCV bars only.** Not tick coverage.
+
+
+## 15. Additional Google Drive minute data leads (discovered 2026-12-14; not ticks)
+
+These three folders were found by searching public VN30F1M GitHub projects. They are worth profiling as fallback OHLCV/minute data, but their authors describe aggregation or minute-level sampling rather than full raw trade-event archives.
+
+| Project / source | Public period stated by project | Data granularity | Tick coverage? |
+|---|---|---|---:|
+| [Tathao1t1/MVP-momentum](https://github.com/Tathao1t1/MVP-momentum) — [Google Drive](https://drive.google.com/drive/folders/1GLcpnhK_eUb9Qnp_T-4Z_VrZWR1185Ta) | 2021-01-15 to 2026-06-23 | 1-minute front-month OHLCV with trade-count and matched-volume fields | No |
+| [thachnhb/group9](https://github.com/thachnhb/group9) / [algotrade-education/SMAxRSI](https://github.com/algotrade-education/SMAxRSI) — [Google Drive](https://drive.google.com/drive/folders/1bK3aXEVfabASZs2xV8VBXYA0mXjQtB-A) | 2021-02-08 to 2025-03-19 | Timestamps are floored to the minute and only the first record in each minute is retained | No; lossy sample |
+| [nhanbin03/z-bounce](https://github.com/nhanbin03/z-bounce) — [Google Drive](https://drive.google.com/drive/folders/1R84iCUwO-t_aQxzGqmNYGrtEezPttzSK) | 2022-01-01 to 2025-04-29 | 1-minute OHLC created from matched data | No |
+
+The sources are added to `sources/catalog.json` and can be profiled into ignored `staging/` via the candidate-probe workflow. They are not copied into `data/YYYY/` or counted as ticks. The three folders may contain similar AlgoTrade-derived series; do not sum their row counts without exact overlap checks.
