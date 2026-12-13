@@ -334,3 +334,15 @@ The parent repo added a repeatable audit workflow and successfully ran it:
 - Data quality: zero null matched-price rows; **2,539,637 null matched-volume rows**. Volume semantics remain unresolved. Source timestamps are timezone-naive and require the upstream Asia/Ho_Chi_Minh assumption to be independently validated.
 - This is an observed-date audit, not an HNX-calendar coverage percentage. Do not call it 100% until each observed date is checked against the official HNX session calendar and contract continuity is verified.
 - The profile is metadata-only; it did not copy raw data into parent Git history.
+
+
+## 21. HieuQCao — small public VN30F2501 matched-event samples (not historical coverage)
+
+- Repository: https://github.com/HieuQCao/Mean-Reversion-on-VN30F1M
+- Pinned revision: `a5935ebff2c8b18cae25781fd88eb5dd573eff96`
+- The repository has no LICENSE file and its README does not describe provenance or completeness. Raw samples are not copied into the parent Git history.
+- `img/Data/free.csv`: 3,312 event-like rows on 2024-12-30 (1,786) and 2024-12-31 (1,526); range 09:00:46.610671–14:29:52.348997.
+- `img/Data/free_2.csv`: 6,946 rows on 2025-01-02 (980), 2025-01-03 (2,210), 2025-01-06 (1,796) and 2025-01-07 (1,960); range 09:10:46.524113–14:45:19.685476.
+- Combined: **10,258 rows over 6 observed dates**, schema `datetime,tickersymbol,price,volume`, contract `VN30F2501`.
+- These files are event-like (microsecond timestamps), but they are very small samples and the project does not state whether they are complete session exports. Treat them as sparse samples only. Do not count them as full tick coverage or merge with OBI/Group7/SearchingTA without an overlap audit.
+- The parent repo includes a local partitioner at `scripts/partition_hieuqcao_sample.py`. It writes source-separated, git-ignored CSV.GZ files under `data/2024/tick_candidates/hieuqcao_sample/` and `data/2025/tick_candidates/hieuqcao_sample/`.
