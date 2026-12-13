@@ -330,3 +330,8 @@ A further public GitHub candidate contains 10,258 VN30F2501 event-like rows acro
 ### New 2021–2022 candidate: PostLOBI HERMES matched Parquet
 
 A newly found public GitHub tree contains 66 monthly `derivatives_matched` Parquet files from 2021-01 to 2026-06 (78.7 MB). It may be the first material source for the earlier 2021–2022 period, but its actual rows are not assumed from filenames. The repo pins all 66 Git blob hashes, downloads each file into ignored staging, verifies each SHA-1, and profiles real rows by day/month/year. 2023–2026 likely overlap the existing OBI archive and will not be double-counted. The upstream has no LICENSE, so raw Parquet is not mirrored.
+
+
+### PostLOBI audit result: 2021–2022 adds 298,120 exact event keys
+
+The public PostLOBI HERMES archive is now fully profiled. It has 9,635,543 rows from 2021-01-15 to 2026-06-23. In 2021–2022, all 1,433,342 Group7 keys are present in PostLOBI, and PostLOBI has 298,120 additional timestamp+contract+price keys. In 2023–2026 its yearly row/null-volume counts match the OBI archive, so these are not counted twice. The raw files remain in local staging because the upstream has no LICENSE. Full details: [profile JSON](data/profiles/POSTLOBI_MATCHED_TICK_AUDIT_2026-12-14.json).

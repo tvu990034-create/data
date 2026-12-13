@@ -1,0 +1,151 @@
+{
+  "audit_date": "2026-12-14",
+  "source": {
+    "repository": "algotrade-plutus/PostLOBI",
+    "revision": "a12ff80bada3f48dc251eaec37913d3d9f1f0dab",
+    "stream": "HERMES_DATA_ROOT/merged/derivatives_matched",
+    "source_files": 66,
+    "source_file_bytes": 78697055,
+    "schema": [
+      "datetime",
+      "tickersymbol",
+      "matched_price",
+      "matched_volume"
+    ],
+    "license": "no LICENSE file found",
+    "redistribution_rights": "not_verified"
+  },
+  "overall": {
+    "rows": 9635543,
+    "observed_dates": 1337,
+    "symbols": 70,
+    "first_timestamp": "2021-01-15 10:29:55.249470",
+    "last_timestamp": "2026-06-23 13:15:34.386344",
+    "null_timestamp_rows": 0,
+    "empty_symbol_rows": 0,
+    "null_price_rows": 0,
+    "null_volume_rows": 3230004
+  },
+  "by_year": [
+    {
+      "year": 2021,
+      "rows": 794108,
+      "observed_dates": 226,
+      "symbols": 16,
+      "first_timestamp": "2021-01-15 10:29:55.249470",
+      "last_timestamp": "2021-12-31 14:46:10.297200",
+      "null_volume_rows": 316481
+    },
+    {
+      "year": 2022,
+      "rows": 937354,
+      "observed_dates": 249,
+      "symbols": 16,
+      "first_timestamp": "2022-01-04 08:45:02.393371",
+      "last_timestamp": "2022-12-30 14:45:30.657235",
+      "null_volume_rows": 373886
+    },
+    {
+      "year": 2023,
+      "rows": 888282,
+      "observed_dates": 249,
+      "symbols": 16,
+      "first_timestamp": "2023-01-03 08:45:05.220648",
+      "last_timestamp": "2023-12-29 14:45:50.527736",
+      "null_volume_rows": 357404
+    },
+    {
+      "year": 2024,
+      "rows": 983308,
+      "observed_dates": 250,
+      "symbols": 16,
+      "first_timestamp": "2024-01-02 08:45:04.971461",
+      "last_timestamp": "2024-12-31 14:45:18.786135",
+      "null_volume_rows": 368505
+    },
+    {
+      "year": 2025,
+      "rows": 3587545,
+      "observed_dates": 249,
+      "symbols": 16,
+      "first_timestamp": "2025-01-02 08:45:04.916452",
+      "last_timestamp": "2025-12-31 14:44:58.118430",
+      "null_volume_rows": 995433
+    },
+    {
+      "year": 2026,
+      "rows": 2444946,
+      "observed_dates": 114,
+      "symbols": 10,
+      "first_timestamp": "2026-01-05 08:45:00.951474",
+      "last_timestamp": "2026-06-23 13:15:34.386344",
+      "null_volume_rows": 818295,
+      "partial_last_session": true
+    }
+  ],
+  "group7_overlap": {
+    "workflow_run": "https://github.com/tvu990034-create/data/actions/runs/49145279203",
+    "key_definition": [
+      "timestamp cast to naive TIMESTAMP",
+      "contract symbol",
+      "price rounded to 0.1"
+    ],
+    "period": [
+      "2021-01",
+      "2022-12"
+    ],
+    "group7_rows": 1433342,
+    "postlobi_rows": 1731462,
+    "exact_shared_keys": 1433342,
+    "group7_unique_keys_not_in_postlobi": 0,
+    "postlobi_unique_keys_not_in_group7": 298120,
+    "shared_fraction_of_group7_unique_keys": 1,
+    "postlobi_additional_key_fraction_of_postlobi_unique_keys": 0.1721,
+    "by_year": {
+      "2021": {
+        "postlobi_rows": 794108,
+        "group7_rows": 664691,
+        "exact_shared_keys": 664691,
+        "group7_unique_keys_not_in_postlobi": 0,
+        "postlobi_unique_keys_not_in_group7": 129417,
+        "postlobi_observed_dates": 226
+      },
+      "2022": {
+        "postlobi_rows": 937354,
+        "group7_rows": 768651,
+        "exact_shared_keys": 768651,
+        "group7_unique_keys_not_in_postlobi": 0,
+        "postlobi_unique_keys_not_in_group7": 168703,
+        "postlobi_observed_dates": 249
+      }
+    },
+    "interpretation": "Every Group7 exact key is present in PostLOBI; PostLOBI has 298,120 additional timestamp+symbol+price keys. This is an exact-key subset result, not proof of unique exchange execution IDs."
+  },
+  "comparison_to_obi": {
+    "obi_rows_2023_2026": 7904081,
+    "postlobi_rows_2023_2026": 7904081,
+    "by_year_row_counts_and_null_volume_counts_match": true,
+    "exact_event_key_audit_completed": false,
+    "handling": "Treat 2023-2026 PostLOBI and OBI as same-origin duplicate candidates; do not add their row counts."
+  },
+  "coverage": {
+    "2020": "no raw matched-trade archive verified",
+    "2021": "226 observed dates from Jan 15; not 100% calendar verified",
+    "2022": "249 observed dates; not 100% calendar verified",
+    "hnx_calendar_verified": false,
+    "hnx_calendar_coverage_percent": null,
+    "2023_2026": "OBI/PostLOBI matched stream available through 2026-06-23 (partial last session)",
+    "2026_07_to_12": "HF daily mirror available through 2026-12-11; OBI/PostLOBI archive ends 2026-06-23"
+  },
+  "quality_notes": [
+    "matched_volume is null in 3,230,004 rows; do not fill or infer its semantics.",
+    "No null matched-price, timestamp or ticker-symbol rows were observed.",
+    "Source timestamps are timezone-naive; validate the Asia/Ho_Chi_Minh assumption.",
+    "Upstream repository has no LICENSE; raw data remain in local staging and are not committed."
+  ],
+  "actions_artifact": {
+    "id": 16689382255,
+    "name": "postlobi-matched-tick-coverage",
+    "url": "https://github.com/tvu990034-create/data/actions/runs/49145279203/artifacts/16689382255"
+  }
+}

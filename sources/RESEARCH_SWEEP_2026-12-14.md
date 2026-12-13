@@ -144,3 +144,16 @@ The public repository has two microsecond-timestamp CSVs with schema `datetime,t
 The public [algotrade-plutus/PostLOBI](https://github.com/algotrade-plutus/PostLOBI) repository at `a12ff80bada3f48dc251eaec37913d3d9f1f0dab` commits 66 files under `HERMES_DATA_ROOT/merged/derivatives_matched/month=YYYY-MM.parquet`, spanning 2021-01 through 2026-06 and totaling 78,697,055 bytes. It includes 12 months each for 2021–2025 and 6 months for 2026. The 2021-01 file is only 1,326 bytes and may be empty/schema-only.
 
 Although the README describes its order-book study as 2023-01–2026-06, the Git tree has the earlier matched-trade monthly files. A pinned manifest records every Git blob SHA-1 and size. A new workflow downloads the 66 Parquets into ignored staging, verifies every Git blob hash, and profiles actual rows/schema/dates. Until that workflow completes, this is a candidate inventory rather than confirmed coverage. The overlapping 2023–2026 interval must not be counted again against the existing OBI archive. No LICENSE was found, so raw files are not re-hosted.
+
+
+## PostLOBI–Group7 exact-key audit completed
+
+The 2021–2022 PostLOBI monthly Parquets were compared month-by-month against the committed Group7 monthly CSV.GZ files using `timestamp + contract symbol + price rounded to 0.1`.
+
+- PostLOBI: 1,731,462 rows / keys.
+- Group7: 1,433,342 rows / keys.
+- Shared exact keys: 1,433,342.
+- Group7 keys not found in PostLOBI: 0.
+- PostLOBI keys not found in Group7: 298,120.
+
+Thus PostLOBI contains every Group7 key and 298,120 additional event keys under the exact-key definition. This does not prove unique exchange execution IDs, but it is strong evidence the earlier monthly Parquets add information beyond Group7. For 2023–2026 the PostLOBI row counts/null-volume counts match OBI, so the two are treated as same-origin duplicates and are not summed.

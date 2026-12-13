@@ -365,3 +365,29 @@ The parent repo added a repeatable audit workflow and successfully ran it:
 - **Likely source overlap:** 2023-01 through 2026-06 may duplicate the existing OBI archive's HERMES data. Do not add row counts until exact event-key or source-hash comparison is performed.
 - No upstream LICENSE file was found. Raw Parquet is not mirrored in this parent repo; local downloads go to ignored `staging/postlobi/` and only metadata profiles are uploaded as Actions artifacts.
 - Source inventory: [POSTLOBI matched Parquet manifest](POSTLOBI_MATCHED_MANIFEST_2026-12-14.json). Workflow: [Audit PostLOBI matched history](../.github/workflows/audit-postlobi-matched.yml).
+
+
+### PostLOBI verified profile and Group7 overlap (2026-12-14)
+
+CI downloaded all 66 pinned Parquets and verified their Git blob hashes. The resulting profile is **9,635,543 matched rows / 1,337 observed dates / 70 symbols**, 2021-01-15 through 2026-06-23; schema `datetime,tickersymbol,matched_price,matched_volume`. There are no null timestamps, symbols or prices, but **3,230,004 null matched_volume** values.
+
+| Year | Rows | Observed dates |
+|---|---:|---:|
+| 2021 | 794,108 | 226 |
+| 2022 | 937,354 | 249 |
+| 2023 | 888,282 | 249 |
+| 2024 | 983,308 | 250 |
+| 2025 | 3,587,545 | 249 |
+| 2026 through 23 June | 2,444,946 | 114 |
+
+The 2021–2022 subset was compared with Group7 using timestamp + contract + price rounded to one tick (0.1):
+- Group7: 1,433,342 rows / distinct keys.
+- Shared exact keys: **1,433,342 (100%)**.
+- Group7 keys not present in PostLOBI: **0**.
+- PostLOBI keys not present in Group7: **298,120**.
+
+This means PostLOBI is a strict exact-key superset of Group7 over the tested 2021–2022 files. The 298,120 are additional exact keys, not an exchange execution-ID proof; timezone, event semantics and duplicate executions still need validation. Do not add the full 1.73m PostLOBI rows to the Group7 count. For 2023–2026, PostLOBI row counts and null-volume counts match OBI by year, so those are treated as same-origin duplicates and are not added again.
+
+- Profile + overlap workflow: https://github.com/tvu990034-create/data/actions/runs/49145279203
+- Metadata artifact: https://github.com/tvu990034-create/data/actions/runs/49145279203/artifacts/16689382255
+- Machine-readable summary: [POSTLOBI profile](data/profiles/POSTLOBI_MATCHED_TICK_AUDIT_2026-12-14.json)

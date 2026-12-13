@@ -894,7 +894,7 @@
     },
     {
       "id": "algotrade_plutus_postlobi_committed_matched_parquet_2021_2026",
-      "kind": "monthly_matched_trade_event_parquet_archive",
+      "kind": "profiled_monthly_matched_trade_event_parquet_archive",
       "url": "https://github.com/algotrade-plutus/PostLOBI",
       "revision": "a12ff80bada3f48dc251eaec37913d3d9f1f0dab",
       "stream": "HERMES_DATA_ROOT/merged/derivatives_matched",
@@ -919,8 +919,42 @@
       "local_output": "staging/postlobi/",
       "profile_workflow": ".github/workflows/audit-postlobi-matched.yml",
       "count_toward_canonical_tick_coverage": false,
-      "status": "pinned_monthly_parquet_candidate_profile_pending",
-      "notes": "Public Git repo contains 66 monthly HERMES derivatives_matched Parquet files from 2021-01 through 2026-06, 78,697,055 bytes total. 2021-01 file is only 1,326 bytes and may be schema-only/empty. The README describes the research study as using order-book data 2023-01 to 2026-06; the earlier monthly matched files are committed in the repository but their row counts, schema and date coverage have not yet been profiled. The 2023-2026 period likely overlaps the existing HERMES OBI archive and must not be double-counted. No upstream LICENSE file was found; raw files are downloaded to ignored staging and are not re-hosted."
+      "status": "profiled_2021_2022_superset_of_group7_exact_keys_2023_2026_obi_duplicate_candidate",
+      "notes": "Full Parquet profile completed. 2021/2022 contains 1,731,462 rows over 475 observed dates; exact-key audit shows all 1,433,342 Group7 keys are contained in PostLOBI, while PostLOBI has 298,120 additional timestamp+contract+price keys. This is not a unique exchange execution ID proof. 2023-2026 year row counts and null-volume counts match OBI exactly; treat as same-origin duplicate until full key audit. Calendar completeness is not verified. No LICENSE; raw data are not mirrored.",
+      "profile_file": "data/profiles/POSTLOBI_MATCHED_TICK_AUDIT_2026-12-14.json",
+      "profile_workflow_run": "https://github.com/tvu990034-create/data/actions/runs/49145279203",
+      "observed_rows": 9635543,
+      "observed_dates": 1337,
+      "distinct_symbols": 70,
+      "observed_start": "2021-01-15T10:29:55.249470",
+      "observed_end": "2026-06-23T13:15:34.386344",
+      "rows_by_year": {
+        "2021": 794108,
+        "2022": 937354,
+        "2023": 888282,
+        "2024": 983308,
+        "2025": 3587545,
+        "2026": 2444946
+      },
+      "observed_dates_by_year": {
+        "2021": 226,
+        "2022": 249,
+        "2023": 249,
+        "2024": 250,
+        "2025": 249,
+        "2026": 114
+      },
+      "null_matched_volume_rows": 3230004,
+      "group7_exact_overlap": {
+        "group7_rows": 1433342,
+        "postlobi_rows": 1731462,
+        "exact_shared_keys": 1433342,
+        "group7_unique_keys_not_in_postlobi": 0,
+        "postlobi_unique_keys_not_in_group7": 298120,
+        "key": "timestamp+contract+price rounded to 0.1"
+      },
+      "count_toward_additional_2021_2022_event_candidates": 298120,
+      "count_toward_2023_2026_unique_rows": false
     }
   ],
   "uncovered_years_or_periods": [
@@ -1137,7 +1171,10 @@
     "2026-12-14: FireAnt MetaKit documents each tick as a matched deal for Vietnamese derivatives including VN30F1M; AmiBroker capacity limits this to roughly one week at one million tick records. Not a multi-year archive and not counted.",
     "2026-12-14: Fiin Group HNX derivatives API docs show 2020 VN30F daily summary rows, but its documented MatchVolume/TotalMatchVolume are daily aggregates, not tick records. Not counted.",
     "2026-12-14: added HieuQCao/Mean-Reversion-on-VN30F1M as a pinned sparse event sample (10,258 rows / 6 dates / VN30F2501), not a historical coverage source.",
-    "2026-12-14: found PostLOBI HERMES derivatives_matched Parquet files committed for 2021-01–2026-06 (66 files, 78.7MB). Source pinned; profile pending; no-license warning and potential overlap with OBI archive noted."
+    "2026-12-14: found PostLOBI HERMES derivatives_matched Parquet files committed for 2021-01–2026-06 (66 files, 78.7MB). Source pinned; profile pending; no-license warning and potential overlap with OBI archive noted.",
+    "2026-12-14 PostLOBI profile complete: 9,635,543 matched rows / 1,337 dates from 2021-01-15 to 2026-06-23. 2021-2022 have 1,731,462 rows over 475 observed dates.",
+    "2026-12-14 exact-key overlap audit: all 1,433,342 Group7 keys (2021-2022) are contained in PostLOBI; PostLOBI has 298,120 additional timestamp+symbol+price keys. Do not add all 1.731m on top of Group7; the candidate incremental count is 298,120 exact keys.",
+    "PostLOBI 2023-2026 rows and null-volume counts match OBI; don't double-count."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
