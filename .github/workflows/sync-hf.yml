@@ -53,7 +53,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          # Stage only yearly source files first. coverage_report.json is
+          # regenerated after rebasing, avoiding same-file conflicts with
+          # manually maintained external-source metadata.
+          git add data/20[0-9][0-9]
           if git diff --cached --quiet; then
             echo "No new source files."
             exit 0
@@ -61,4 +64,7 @@ jobs:
           git commit -m "data: sync VN30F1M daily tick files"
           git fetch origin main
           git rebase FETCH_HEAD
+          python scripts/validate.py --root data
+          git add data/coverage_report.json
+          git commit --amend --no-edit
           git push origin HEAD:main
