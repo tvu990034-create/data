@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "instrument": "VN30 index futures front-month (VN30F1M continuous alias only where explicitly identified by source)",
   "target_range": {
     "start": "2020-01-01",
@@ -535,6 +535,82 @@
       "committed_as": "git submodule pointer; raw data remains upstream",
       "count_toward_tick_coverage": false,
       "notes": "OHLCV bars, not trade-by-trade ticks, not Level-1 quotes, and not individual contract history. Upstream readme says broker providers DNSE/SSI/VPS/VNDirect and includes a public data sync tool, but no per-file source provenance is frozen. Keep separate from raw event candidates."
+    },
+    {
+      "id": "google_drive_mvp_momentum_1m_2021_2026",
+      "kind": "one_minute_ohlcv_aggregates",
+      "url": "https://drive.google.com/drive/folders/1GLcpnhK_eUb9Qnp_T-4Z_VrZWR1185Ta",
+      "project_url": "https://github.com/Tathao1t1/MVP-momentum",
+      "observed_start": "2021-01-15",
+      "observed_end": "2026-06-23",
+      "fields_reported": [
+        "datetime",
+        "open",
+        "high",
+        "low",
+        "close",
+        "trade_count",
+        "matched_volume"
+      ],
+      "frequency": "1m",
+      "source": "Algotrade database",
+      "license": "unknown",
+      "redistribution_rights": "not_verified",
+      "staging_only": true,
+      "count_toward_tick_coverage": false,
+      "auto_sync": false,
+      "status": "newly_discovered_minute_aggregate_candidate",
+      "notes": "Public Google Drive folder referenced by the project README. Data are explicitly 1-minute front-month bars with trade count and matched volume; not individual trade prints. Profile before using; not tick coverage."
+    },
+    {
+      "id": "google_drive_group9_first_tick_per_minute_2021_2025",
+      "kind": "minute_sampled_price_events",
+      "url": "https://drive.google.com/drive/folders/1bK3aXEVfabASZs2xV8VBXYA0mXjQtB-A",
+      "project_urls": [
+        "https://github.com/thachnhb/group9",
+        "https://github.com/algotrade-education/SMAxRSI"
+      ],
+      "observed_start": "2021-02-08",
+      "observed_end": "2025-03-19",
+      "frequency": "one retained record per minute",
+      "fields_reported": [
+        "timestamp",
+        "tickersymbol",
+        "close"
+      ],
+      "source": "Algotrade database",
+      "license": "unknown",
+      "redistribution_rights": "not_verified",
+      "staging_only": true,
+      "count_toward_tick_coverage": false,
+      "auto_sync": false,
+      "status": "newly_discovered_lossy_minute_sample",
+      "notes": "README states timestamps are rounded down to minutes and only the first record of each minute is retained. This is a lossy minute sample, not a full tick tape."
+    },
+    {
+      "id": "google_drive_zbounce_ohlc_2022_2025",
+      "kind": "one_minute_ohlc_bars",
+      "url": "https://drive.google.com/drive/folders/1R84iCUwO-t_aQxzGqmNYGrtEezPttzSK",
+      "project_url": "https://github.com/nhanbin03/z-bounce",
+      "observed_start": "2022-01-01",
+      "observed_end": "2025-04-29",
+      "frequency": "1m",
+      "fields_reported": [
+        "datetime",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "source": "Algotrade database",
+      "license": "unknown",
+      "redistribution_rights": "not_verified",
+      "staging_only": true,
+      "count_toward_tick_coverage": false,
+      "auto_sync": false,
+      "status": "newly_discovered_minute_ohlc_candidate",
+      "notes": "Project README describes 1-minute OHLC bars generated from matched trades and merged with daily close data; not individual trade prints. Keep as bars-only."
     }
   ],
   "uncovered_years_or_periods": [
@@ -742,7 +818,8 @@
     "a",
     "p",
     ".",
-    "2026-12-14 source sweep: no additional public downloadable multi-year raw VN30F1M tick archive was verified. Newly catalogued SSI and Stockup sources are OHLCV bars only; Vietstock is a licensed real-time per-deal stream without a documented historical date-range export; the Group-11 AlgoTrade source is a private database lead with no raw data files in its public tree."
+    "2026-12-14 source sweep: no additional public downloadable multi-year raw VN30F1M tick archive was verified. Newly catalogued SSI and Stockup sources are OHLCV bars only; Vietstock is a licensed real-time per-deal stream without a documented historical date-range export; the Group-11 AlgoTrade source is a private database lead with no raw data files in its public tree.",
+    "Further GitHub search located three additional public Google Drive leads, all explicitly reduced to 1-minute bars or a one-record-per-minute sample. They are staging-only and do not count toward tick coverage. The workflow can download/profile them without publishing their raw files."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
