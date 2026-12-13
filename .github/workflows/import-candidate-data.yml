@@ -9,6 +9,9 @@ on:
       - "scripts/import_candidate_sources.py"
       - "scripts/validate_candidate_sources.py"
 
+# Re-run candidate ingestion/QA when this workflow definition changes.
+# Source writers share one concurrency group with the daily mirror sync.
+
 permissions:
   contents: write
 
