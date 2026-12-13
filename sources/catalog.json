@@ -33,7 +33,12 @@
       "local_download": true,
       "local_path": "data/external/algotrade-obi-data/",
       "partitioned_path": "data/{year}/algotrade_obi/",
-      "notes": "Pinned archive; 42 monthly files per stream; extracted archive about 703 MiB. Matched volume has 2,539,637 null rows; volume semantics unresolved. Do not infer quantity or redistribute without licence review."
+      "notes": "Pinned archive; 42 monthly files per stream; extracted archive about 703 MiB. Matched volume has 2,539,637 null rows; volume semantics unresolved. Do not infer quantity or redistribute without licence review. Upstream repository is pinned as a Git submodule pointer; large files require Git LFS pull. This does not mirror the data into the parent Git repository.",
+      "submodule": true,
+      "submodule_path": "data/external/algotrade-obi-data",
+      "submodule_revision": "5b7973e3bdbea1c599267ec77aa2dad934ed1242",
+      "git_lfs_required": true,
+      "local_partition_command": "python scripts/partition_algotrade_obi.py --years 2023-2026"
     },
     {
       "id": "github_algotrade_deepmm_raw_2023",
@@ -98,8 +103,8 @@
       ],
       "license": "unknown",
       "auto_sync": false,
-      "staging_only": true,
-      "notes": "Directly downloaded and profiled on 2026-12-13. The linked project says rows are tick-level prices and quantities pulled from a private database. No invalid datetime rows in the profile; not a coverage certificate.",
+      "staging_only": false,
+      "notes": "Directly downloaded and profiled on 2026-12-13. The linked project says rows are tick-level prices and quantities pulled from a private database. No invalid datetime rows in the profile; not a coverage certificate. Monthly CSV.GZ rows were committed to the public parent repository on 2026-12-13 under a source-separated candidate path; redistribution rights remain unverified.",
       "observed_start": "2021-01-15T10:29:55.249470",
       "observed_end": "2023-12-20T14:45:16.676452",
       "reported_rows": 2147855,
@@ -111,7 +116,10 @@
         "price",
         "quantity"
       ],
-      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json"
+      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json",
+      "archived_in_repo": true,
+      "mirror_path": "data/{year}/tick_candidates/group7/",
+      "redistribution_rights": "not_verified"
     },
     {
       "id": "algotrade_private_database",
@@ -142,9 +150,9 @@
       "observed_period": "unverified; the public GitHub sample covers 2023-01-03 to 2023-12-29",
       "license": "unknown",
       "auto_sync": false,
-      "staging_only": true,
+      "staging_only": false,
       "downloader": "python scripts/fetch_staging_sources.py --source deepmm-public-drive",
-      "notes": "Drive archive profiled directly; train+val account for 760,180 rows. The two-row test file overlaps validation and is excluded; the same train/val files are already linked through the Git submodule.",
+      "notes": "Drive archive profiled directly; train+val account for 760,180 rows. The two-row test file overlaps validation and is excluded; the same train/val files are already linked through the Git submodule. Monthly train/validation partitions are committed at data/2023/tick_candidates/deepmm/ and a separate source submodule remains at data/2023/algotrade-deepmm. Do not add the submodule's same rows again.",
       "observed_start": "2023-01-03T08:45:05.220648",
       "observed_end": "2023-12-29T14:45:50.527736",
       "reported_rows": 760180,
@@ -155,7 +163,21 @@
         "tickersymbol"
       ],
       "overlap_with_submodule": true,
-      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json"
+      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json",
+      "archived_in_repo": true,
+      "mirror_path": "data/2023/tick_candidates/deepmm/",
+      "overlap_with_group7": {
+        "exact_shared_keys": 709675,
+        "deepmm_keys": 760180,
+        "shared_fraction_of_deepmm_keys": 0.933562,
+        "exact_key_union": 2198360,
+        "key_definition": [
+          "timestamp string",
+          "contract symbol",
+          "normalized decimal price"
+        ],
+        "note": "Exact key match is only a duplicate indicator, not a guaranteed exchange execution identifier."
+      }
     },
     {
       "id": "google_drive_algotrade_protomarketmaker",
@@ -179,9 +201,26 @@
       ],
       "license": "unknown",
       "auto_sync": false,
-      "staging_only": true,
+      "staging_only": false,
       "downloader": "python scripts/fetch_staging_sources.py --source protomarketmaker-drive",
-      "notes": "Range and data frequency are README claims only. Check raw schema and whether any CSVs are resampled before counting them as ticks."
+      "notes": "Range and data frequency are README claims only. Check raw schema and whether any CSVs are resampled before counting them as ticks. Monthly quote-state files are committed in data/YYYY/quote_state/algotrade_drive/. These are outer-joined/forward-filled trade+quote state rows, not raw matched trades.",
+      "archived_in_repo": true,
+      "mirror_path": "data/{year}/quote_state/algotrade_drive/",
+      "observed_periods": [
+        {
+          "start": "2022-01-04",
+          "end": "2022-12-30",
+          "rows_f1m": 1173837,
+          "rows_f2m": 199400
+        },
+        {
+          "start": "2024-01-02",
+          "end": "2025-04-28",
+          "rows_f1m": 1562410,
+          "rows_f2m": 240375
+        }
+      ],
+      "reported_rows": 3176022
     },
     {
       "id": "dnse_openapi_historical_trades",
@@ -211,7 +250,9 @@
         "scripts/dnse_list_contracts.py",
         "scripts/dnse_fetch_ticks.py"
       ],
-      "notes": "Promising route to probe older history, but counts only after successful requests and contract-symbol/date mapping. Credentials never stored in Git."
+      "notes": "Promising route to probe older history, but counts only after successful requests and contract-symbol/date mapping. Credentials never stored in Git. A bounded GitHub Actions probe was skipped because DNSE_API_KEY and DNSE_API_SECRET repository secrets were absent. No historical trade rows were downloaded from this API.",
+      "probe_status": "skipped_missing_GitHub_secrets",
+      "probe_attempt_date": "2026-12-13"
     },
     {
       "id": "algotrade_group17_1m_bars",
@@ -277,13 +318,29 @@
       "license": "not verified",
       "count_toward_public_archive": false,
       "notes": "Public code includes a CSV bridge and tests; the raw CSV itself is not present in the public GitHub tree and is described as owner-provided. Do not count until actual file is available."
+    },
+    {
+      "id": "hf_smtrading_vn30f1m_csv",
+      "kind": "trade_ticks",
+      "url": "https://huggingface.co/datasets/smtrading/VN30F1M_CSV",
+      "viewer_url": "https://huggingface.co/datasets/smtrading/VN30F1M/viewer",
+      "observed_start": "2025-09-15",
+      "observed_end": "2026-12-11",
+      "reported_files": 305,
+      "reported_rows": 28570664,
+      "archived_in_repo": true,
+      "mirror_path": "data/{year}/",
+      "declared_license": "Apache-2.0",
+      "notes": "Daily files are validated and committed by .github/workflows/sync-hf.yml; confirm original market-data vendor redistribution terms."
     }
   ],
   "uncovered_years_or_periods": [
-    "2020",
-    "2021-2022: no independently verified public raw VN30F tick archive found",
-    "2026-06-23: partial session in the AlgoTrade archive; exclude from complete-session statistics",
-    "Holidays, suspensions, missing sessions and contract rollover completeness still require comparison with an authoritative HNX calendar"
+    "2020: no public raw VN30F trade-tick source verified",
+    "2021-01-01 through 2021-01-14: before first observed Group7 event",
+    "2025-04-29 through 2025-09-14: gap between imported quote-state data and HF daily trade mirror",
+    "2026-06-23: partial session in the AlgoTrade OBI archive; exclude from complete-session statistics",
+    "2026-06-24 through 2026-12-11: covered by HF daily CSV mirror only; AlgoTrade OBI archive ends 2026-06-23",
+    "All source families overlap and must not be summed without event-level identity checks; there is no 100% HNX-calendar coverage certificate"
   ],
   "notes": "Drive candidate profiles collected directly via CI and saved under data/profiles/. Row totals across independent sources must not be summed because date ranges and likely database lineage overlap."
 }
