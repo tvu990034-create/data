@@ -68,10 +68,15 @@ jobs:
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
 
-      - name: Upload only the profile report (never upload raw candidate data)
+      - name: Partition each candidate separately by year
+        run: python scripts/partition_staging_candidates.py --source all --root staging --output staging/yearly
+
+      - name: Upload only profiles and partition manifest (never upload raw candidate data)
         uses: actions/upload-artifact@v4
         with:
           name: vn30f-candidate-source-profile
-          path: staging/profile.json
+          path: |
+            staging/profile.json
+            staging/yearly/MANIFEST.csv
           if-no-files-found: warn
           retention-days: 14
