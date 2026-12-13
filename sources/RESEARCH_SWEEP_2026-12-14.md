@@ -1,0 +1,32 @@
+# Public-source sweep — 2026-12-14
+
+## Result
+
+No additional public, downloadable, multi-year raw VN30F1M matched-trade archive was verified in this sweep. The existing Hugging Face mirrors remain the only independently downloadable public trade-tick collections already pinned in this repository. The discovered alternatives below are useful leads, but none can honestly be added to raw tick coverage today.
+
+## Newly checked leads
+
+| Source | What is documented | Does it add raw historical ticks? | Repo treatment |
+|---|---|---:|---|
+| [SSI Market File API](https://developers.ssi.com.vn/en/docs/api-reference/data-marketFile) | Parquet market files at 1m, 15m, 1d. The documented fields are symbol, tradingDate, open, high, low, close, volume. 1m files are weekly; query range is limited to two months; requires the `data:file:get` scope. | No — OHLCV bars only. | Registered as a bar-only supplement. Could be queried for missing minute bars after testing derivative retention and entitlement. |
+| [Stockup VN30F1M history](https://stockup.vn/vn30f1m/du-lieu-lich-su/) | Minute bars for continuous VN30 futures aliases since August 2018; deeper historical access depends on account plan. VN30F1M is rolled without price-gap adjustment. | No public raw tick export found. | Registered as a historical-bar lead; do not add to tick counts. |
+| [Vietstock DataFeed streaming](https://datafeed.vietstock.vn/Streaming) | Real-time SignalR channel `A-DERIVATIVE-TICKER:VN30F1M`, with per-deal `TradingDate`, `Price`, `Vol`, and sequence/package fields. Requires a DataFeed entitlement. | Per-deal ticks prospectively, but no multi-year historical range documented. | Registered for forward capture only; cannot backfill 2020–2026. |
+| [Vietstock demo deals endpoint](https://datafeed.vietstock.vn/Home/ApiDocumentation?selectedApiId=31) | Package/sequence-oriented intraday deal retrieval; documented parameters are contract code and package. | No — no date-range parameter for a multi-year archive. | Not counted. |
+| [AlgoTrade Group-11](https://github.com/algotrade-education/Group-11-22125009-22125038) | Project README describes VN30F1M tick-price data from AlgoTrade PaperBroker for 2022–2023 in-sample and 2024-01-02–2025-04-29 out-of-sample. | Potentially, but raw files are not in the public repository. | Private database lead only; requires authorized export. |
+| [Hugging Face viewer](https://huggingface.co/datasets/smtrading/VN30F1M/viewer) | 28.6M rows, 2025-09-15–2026-12-11, same fields and range as the existing daily CSV mirror. | Already present; not an independent source. | Do not double-count or import a second copy. |
+| [Kaggle VN30 Market Making](https://www.kaggle.com/datasets/khimduong/vn30-market-making) | Candidate quote-bearing data previously profiled as overlapping the FiboMarketMaker Drive files by file hashes. | No independent incremental rows established. | Keep as a duplicate pointer, not a second data source. |
+
+## What was checked on GitHub
+
+The public AlgoTrade project repositories surfaced in search (including Group-11 and the AlgoTrade basis research project) describe extraction from private AlgoTrade database tables such as matched trades and order-book quotes. Their public trees contain source code, parameter files, reports, or backtest outputs, not a raw multi-year market-data archive. Those results are useful leads for an authorized data export, not evidence that the raw files are publicly downloadable.
+
+## Coverage implications
+
+- 2020: still no public raw matched-trade VN30F archive verified.
+- 2021-01-01 through 2021-01-14: still absent from the Group7 candidate tape.
+- 2021-01-15 through 2023-12-20: Group7 event-level candidate rows exist, but source rights/timezone semantics remain unresolved; DeepMM overlaps heavily.
+- 2025-04-29 through 2025-09-14: remains an uncovered interval among the imported public trade sources.
+- 2025-09-15 through 2026-12-11: the current Hugging Face daily mirror is already imported.
+- 2026-06-23: the OBI archive's final session is partial; the later daily CSV mirror covers subsequent dates.
+
+Do not claim 100% HNX session coverage. Achieving that requires a contract-by-contract, timestamp-level comparison against an authoritative trading calendar and data from a licensed historical tick provider or an authorized exchange/broker archive. Minute bars and live streams do not close historical tick gaps.
