@@ -285,3 +285,8 @@ See [SOURCES.md](SOURCES.md) before using or redistributing any data.
 ## Additional source sweep (2026-12-14)
 
 The expanded source review found no additional public downloadable multi-year raw VN30F1M tick archive beyond the sources already listed above. New leads are recorded in [the source-sweep report](sources/RESEARCH_SWEEP_2026-12-14.md): SSI's batch market-file API and Stockup provide OHLCV bars only; Vietstock provides a licensed live per-deal stream but no documented multi-year backfill; additional AlgoTrade GitHub projects describe private database exports but do not publish their raw files. These sources are not counted toward tick coverage.
+
+
+### Additional minute-level leads (not raw ticks)
+
+A later GitHub search found three more public Drive folders from VN30F1M strategy projects. They cover various periods from 2021 to 2026 but are explicitly one-minute OHLC/volume aggregates or one retained sample per minute. They are listed in [SOURCES.md](SOURCES.md) and [the source catalog](sources/catalog.json), and must not be counted as raw tick coverage.
