@@ -53,4 +53,6 @@ jobs:
             exit 0
           fi
           git commit -m "data: sync VN30F1M daily tick files"
-          git push
+          git fetch origin main
+          git rebase FETCH_HEAD
+          git push origin HEAD:main
