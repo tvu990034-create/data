@@ -39,6 +39,9 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_staging_sources.py"
+      - "scripts/partition_searchingta_ticks.py"
+      - "sources/catalog.json"
+      - ".gitmodules"
       - "scripts/profile_staging.py"
       - ".github/workflows/probe-candidates.yml"
 
@@ -112,6 +115,16 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_staging_sources.py --source zbounce-ohlc-drive
 
+      - name: Fetch pinned SearchingTA raw-tick candidate (temporary only)
+        run: |
+          mkdir -p staging/searchingta
+          curl --fail --location --retry 3 \\
+            "https://raw.githubusercontent.com/algotrade-plutus/SearchingTA/b67851597839f5f1a6753ae8fbe9f24f8e17f939/2018-01-01-2025-01-10.csv" \\
+            -o staging/searchingta/source.csv
+
+      - name: Validate and partition SearchingTA candidate locally (do not upload raw partitions)
+        run: python scripts/partition_searchingta_ticks.py --source staging/searchingta/source.csv --output-root staging/searchingta_yearly --force
+
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
 
@@ -128,6 +141,7 @@ jobs:
           path: |
             staging/profile.json
             staging/yearly/MANIFEST.csv
+            staging/searchingta_yearly/MANIFEST_SEARCHINGTA_LOCAL.csv
             staging/xno/MANIFEST_VN30F1M_1m.csv
             staging/xno/PROFILE_VN30F1M_1m.json
           if-no-files-found: warn

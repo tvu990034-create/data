@@ -290,3 +290,15 @@ The expanded source review found no additional public downloadable multi-year ra
 ### Additional minute-level leads (not raw ticks)
 
 A later GitHub search found three more public Drive folders from VN30F1M strategy projects. They cover various periods from 2021 to 2026 but are explicitly one-minute OHLC/volume aggregates or one retained sample per minute. They are listed in [SOURCES.md](SOURCES.md) and [the source catalog](sources/catalog.json), and must not be counted as raw tick coverage.
+
+
+## Additional public tick candidate: SearchingTA (2021–2024)
+
+A new public GitHub CSV was independently inspected: 124,026 timestamped rows from 2021-06-01 through 2024-12-31, with price and depth-1 bid/ask fields. It is linked as a pinned submodule at `data/external/algotrade-searchingta`; it is not mirrored because the upstream repository does not state a licence. The volume field is from `quote.total`, monthly contract symbols are omitted, and the source query filters to rows with best bid/ask available. See [SOURCES.md](SOURCES.md) and [the source catalog](sources/catalog.json) for caveats.
+
+To materialize local year partitions:
+```bash
+git submodule update --init data/external/algotrade-searchingta
+python scripts/partition_searchingta_ticks.py
+```
+This creates ignored files in `data/2021/` through `data/2024/`; it does not merge or deduplicate other feeds. The new source does not close the 2020 gap or the 2025-04-29 to 2025-09-14 interval gap.

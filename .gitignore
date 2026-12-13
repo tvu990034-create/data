@@ -22,3 +22,7 @@ data/MANIFEST_ALGOTRADE_OBI.csv
 # Historical OHLCV supplements with unresolved redistribution rights
 data/*/bars_1m/
 data/VN30F1M_1M_BARS_SOURCE_MANIFEST.json
+
+# Local partitions of public but unlicensed SearchingTA market data
+data/*/tick_candidates/searchingta/
+data/MANIFEST_SEARCHINGTA_LOCAL.csv

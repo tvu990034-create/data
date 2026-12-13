@@ -227,3 +227,24 @@ These three folders were found by searching public VN30F1M GitHub projects. They
 | [nhanbin03/z-bounce](https://github.com/nhanbin03/z-bounce) — [Google Drive](https://drive.google.com/drive/folders/1R84iCUwO-t_aQxzGqmNYGrtEezPttzSK) | 2022-01-01 to 2025-04-29 | 1-minute OHLC created from matched data | No |
 
 The sources are added to `sources/catalog.json` and can be profiled into ignored `staging/` via the candidate-probe workflow. They are not copied into `data/YYYY/` or counted as ticks. The three folders may contain similar AlgoTrade-derived series; do not sum their row counts without exact overlap checks.
+
+
+## 16. AlgoTrade-Plutus SearchingTA — public matched-price / best-quote CSV candidate
+
+- Repository: https://github.com/algotrade-plutus/SearchingTA
+- Pinned revision: `b67851597839f5f1a6753ae8fbe9f24f8e17f939`
+- File: `2018-01-01-2025-01-10.csv` (the filename is not the observed data range).
+- The actual CSV was inspected: **124,026 rows**, **900 dates**, **0 duplicate timestamps**, **6,973,358 bytes**.
+- Observed range: **2021-06-01 09:00:33.039040** through **2024-12-31 14:24:35.032528**. Per year: 2021 33,704 rows / 152 dates; 2022 35,550 / 249; 2023 28,084 / 249; 2024 26,688 / 250.
+- Fields: `datetime,price,bid_price,ask_price,volume`.
+- README says 2021-06-01 to 2024-11-01, but the CSV actually continues through 2024-12-31.
+- The downloader query selects `quote.matched` and joins `quote.futurecontractcode` to the `VN30F1M` alias, plus `quote.total` and depth-1 `quote.bidprice`/`quote.askprice`. It filters to rows with both depth-1 bid and ask and the downloader then filters session time to 09:00–14:30.
+- **Important limitations:** actual monthly contract symbols are not preserved in the output. The `volume` field is sourced from `quote.total`, not `quote.matchedvolume`; do not treat it as per-trade matched quantity. Because the query requires best bid and ask at depth 1, it is not a complete, unfiltered trade tape.
+- The public repository has no LICENSE file. For that reason the parent repo links the source as a pinned Git submodule at `data/external/algotrade-searchingta`, but does not copy or redistribute its CSV into the public archive.
+- To fetch and partition locally after cloning:
+  ```bash
+  git submodule update --init data/external/algotrade-searchingta
+  python scripts/partition_searchingta_ticks.py
+  ```
+  The script writes separate gzip files to `data/YYYY/tick_candidates/searchingta/` and a local manifest `data/MANIFEST_SEARCHINGTA_LOCAL.csv`. These outputs are git-ignored pending a rights review. No sources are merged or deduplicated automatically.
+- This source overlaps in time with Group7/DeepMM and the AlgoTrade OBI archive; exact deduplication and contract-level validation are still required before combining. Do not add its 124,026 rows to other source totals as if they were independent executions.

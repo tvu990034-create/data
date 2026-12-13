@@ -611,6 +611,54 @@
       "auto_sync": false,
       "status": "newly_discovered_minute_ohlc_candidate",
       "notes": "Project README describes 1-minute OHLC bars generated from matched trades and merged with daily close data; not individual trade prints. Keep as bars-only."
+    },
+    {
+      "id": "github_algotrade_searchingta_tick_csv_2021_2024",
+      "kind": "matched_trade_events_with_top_of_book_candidate",
+      "url": "https://github.com/algotrade-plutus/SearchingTA",
+      "file_path": "2018-01-01-2025-01-10.csv",
+      "revision": "b67851597839f5f1a6753ae8fbe9f24f8e17f939",
+      "git_blob_sha": "4127f6599989d57915cbae52a3af6cb88c5e7823",
+      "source_bytes": 6973358,
+      "observed_start": "2021-06-01T09:00:33.039040",
+      "observed_end": "2024-12-31T14:24:35.032528",
+      "reported_data_rows": 124026,
+      "observed_trading_dates": 900,
+      "rows_by_year": {
+        "2021": 33704,
+        "2022": 35550,
+        "2023": 28084,
+        "2024": 26688
+      },
+      "duplicate_timestamps": 0,
+      "fields": [
+        "datetime",
+        "price",
+        "bid_price",
+        "ask_price",
+        "volume"
+      ],
+      "source_query": "quote.matched joined to quote.futurecontractcode and quote.total, plus depth-1 quote.bidprice/quote.askprice",
+      "stated_period_in_readme": "2021-06-01 to 2024-11-01",
+      "actual_file_period": "2021-06-01 to 2024-12-31",
+      "session_filter_in_downloader": "09:00:00–14:30:00",
+      "contract_symbols_preserved": false,
+      "volume_semantics": "quote.total source field; not quote.matchedvolume; do not interpret as per-trade quantity",
+      "data_selection_caveats": [
+        "Only rows with depth-1 bid and ask are retained by the downloader query.",
+        "The output contains no actual monthly contract symbol; it is queried through the VN30F1M front-month alias.",
+        "The README date range and file name are inconsistent with the observed CSV range."
+      ],
+      "license": "no LICENSE file found",
+      "redistribution_rights": "not_verified",
+      "auto_sync": false,
+      "submodule": true,
+      "submodule_path": "data/external/algotrade-searchingta",
+      "local_partition_script": "scripts/partition_searchingta_ticks.py",
+      "local_partition_pattern": "data/{year}/tick_candidates/searchingta/",
+      "count_toward_full_tick_coverage": false,
+      "status": "public_upstream_file_pinned_unlicensed_candidate_overlap_audit_required",
+      "notes": "Public raw CSV candidate with timestamped matched-price/bid/ask data. Source remains linked as a submodule instead of copied into this public repository because redistribution rights are not stated. Keep source-separated; this is not a complete HNX tick tape."
     }
   ],
   "uncovered_years_or_periods": [
@@ -819,7 +867,8 @@
     "p",
     ".",
     "2026-12-14 source sweep: no additional public downloadable multi-year raw VN30F1M tick archive was verified. Newly catalogued SSI and Stockup sources are OHLCV bars only; Vietstock is a licensed real-time per-deal stream without a documented historical date-range export; the Group-11 AlgoTrade source is a private database lead with no raw data files in its public tree.",
-    "Further GitHub search located three additional public Google Drive leads, all explicitly reduced to 1-minute bars or a one-record-per-minute sample. They are staging-only and do not count toward tick coverage. The workflow can download/profile them without publishing their raw files."
+    "Further GitHub search located three additional public Google Drive leads, all explicitly reduced to 1-minute bars or a one-record-per-minute sample. They are staging-only and do not count toward tick coverage. The workflow can download/profile them without publishing their raw files.",
+    "2026-12-14: added a pinned upstream Git submodule for a public SearchingTA CSV candidate (124,026 rows; 2021-06-01 to 2024-12-31). It is not copied into the parent repository because no upstream licence is stated. Its volume field comes from quote.total, contract symbols are omitted, and the query filters to depth-1 bid/ask availability."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
