@@ -54,22 +54,86 @@ def main() -> int:
     args = parser.parse_args()
     results = []
     errors = []
+    actual_paths = set()
     for pattern in (
         "[0-9][0-9][0-9][0-9]/tick_candidates/*/*.csv.gz",
         "[0-9][0-9][0-9][0-9]/quote_state/*/*.csv.gz",
     ):
         for path in sorted(args.root.glob(pattern)):
+            relative = path.relative_to(args.root).as_posix()
+            actual_paths.add(relative)
             try:
                 results.append(validate(path))
             except Exception as exc:
                 errors.append({"file": str(path), "error": f"{type(exc).__name__}: {exc}"})
+
+    manifest_path = args.root / "CANDIDATE_MANIFEST.csv"
+    manifest_paths = []
+    manifest_rows = 0
+    manifest_errors = []
+    if manifest_path.exists():
+        with manifest_path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            if not reader.fieldnames or not {"file", "rows", "source_id"}.issubset(set(reader.fieldnames)):
+                manifest_errors.append("manifest is missing required columns: file, rows, source_id")
+            else:
+                for row in reader:
+                    try:
+                        relative = Path(row["file"]).as_posix()
+                        if relative.startswith("../") or Path(relative).is_absolute():
+                            raise ValueError(f"unsafe manifest path: {relative}")
+                        manifest_paths.append(relative)
+                        manifest_rows += int(row["rows"])
+                    except Exception as exc:
+                        manifest_errors.append(str(exc))
+    else:
+        manifest_errors.append("CANDIDATE_MANIFEST.csv is missing")
+
+    duplicate_manifest_paths = sorted({
+        path for path in manifest_paths if manifest_paths.count(path) > 1
+    })
+    expected_paths = set(manifest_paths)
+    untracked_files = sorted(actual_paths - expected_paths)
+    missing_files = sorted(expected_paths - actual_paths)
+    actual_rows = sum(x["rows"] for x in results)
+    if untracked_files:
+        manifest_errors.append(f"{len(untracked_files)} candidate file(s) are not in the manifest")
+    if missing_files:
+        manifest_errors.append(f"{len(missing_files)} manifest file(s) are missing on disk")
+    if duplicate_manifest_paths:
+        manifest_errors.append(f"{len(duplicate_manifest_paths)} duplicate path(s) in manifest")
+    if manifest_rows != actual_rows:
+        manifest_errors.append(
+            f"manifest row total ({manifest_rows}) does not match validated file rows ({actual_rows})"
+        )
+    errors.extend({"file": "CANDIDATE_MANIFEST.csv", "error": issue} for issue in manifest_errors)
+
+    rows_by_kind = defaultdict(int)
+    files_by_year = defaultdict(int)
+    for item in results:
+        path = Path(item["file"])
+        parts = path.parts
+        if len(parts) >= 4:
+            files_by_year[parts[1]] += 1
+            rows_by_kind["quote_state" if "quote_state" in parts else "tick_candidate"] += item["rows"]
+
     report = {
         "validation": "passed" if not errors else "failed",
         "candidate_file_count": len(results),
-        "rows": sum(x["rows"] for x in results),
+        "rows": actual_rows,
+        "manifest": {
+            "path": str(manifest_path),
+            "entries": len(manifest_paths),
+            "rows": manifest_rows,
+            "untracked_files": untracked_files,
+            "missing_files": missing_files,
+            "duplicate_paths": duplicate_manifest_paths,
+        },
+        "rows_by_kind": dict(rows_by_kind),
+        "files_by_year": dict(files_by_year),
         "files": results,
         "errors": errors,
-        "note": "Validation checks compression, schema, timestamps and positive prices; it does not promote candidates to canonical trade ticks or verify an HNX calendar."
+        "note": "Validation checks compression, schema, timestamps and positive prices, and requires one-to-one manifest/file agreement. It does not promote candidates to canonical trade ticks or verify an HNX calendar."
     }
     (args.root / "CANDIDATE_VALIDATION.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
