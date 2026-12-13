@@ -240,6 +240,7 @@ The sources are added to `sources/catalog.json` and can be profiled into ignored
 - README says 2021-06-01 to 2024-11-01, but the CSV actually continues through 2024-12-31.
 - The downloader query selects `quote.matched` and joins `quote.futurecontractcode` to the `VN30F1M` alias, plus `quote.total` and depth-1 `quote.bidprice`/`quote.askprice`. It filters to rows with both depth-1 bid and ask and the downloader then filters session time to 09:00–14:30.
 - **Important limitations:** actual monthly contract symbols are not preserved in the output. The `volume` field is sourced from `quote.total`, not `quote.matchedvolume`; do not treat it as per-trade matched quantity. Because the query requires best bid and ask at depth 1, it is not a complete, unfiltered trade tape.
+- The inspected CSV has 36 blank `volume` values (no blank `price`, `bid_price`, or `ask_price` values). The local partitioner preserves these blanks and reports them in its manifest; it does not fill them with zero.
 - The public repository has no LICENSE file. For that reason the parent repo links the source as a pinned Git submodule at `data/external/algotrade-searchingta`, but does not copy or redistribute its CSV into the public archive.
 - To fetch and partition locally after cloning:
   ```bash

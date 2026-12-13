@@ -658,7 +658,10 @@
       "local_partition_pattern": "data/{year}/tick_candidates/searchingta/",
       "count_toward_full_tick_coverage": false,
       "status": "public_upstream_file_pinned_unlicensed_candidate_overlap_audit_required",
-      "notes": "Public raw CSV candidate with timestamped matched-price/bid/ask data. Source remains linked as a submodule instead of copied into this public repository because redistribution rights are not stated. Keep source-separated; this is not a complete HNX tick tape."
+      "notes": "Public raw CSV candidate with timestamped matched-price/bid/ask data. Source remains linked as a submodule instead of copied into this public repository because redistribution rights are not stated. Keep source-separated; this is not a complete HNX tick tape. The inspected file contains 36 blank volume values; the partitioner preserves them as blank and never fills them with zero.",
+      "missing_volume_rows": 36,
+      "missing_bid_rows": 0,
+      "missing_ask_rows": 0
     }
   ],
   "uncovered_years_or_periods": [

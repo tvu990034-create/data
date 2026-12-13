@@ -40,7 +40,7 @@ The additional search found one more downloadable event-level CSV, distinct from
 - File: `2018-01-01-2025-01-10.csv` (misleading filename; observed range is 2021-06-01 to 2024-12-31).
 - Profile: 124,026 rows, 900 trading dates, 0 duplicate timestamps; 33,704 rows in 2021, 35,550 in 2022, 28,084 in 2023, 26,688 in 2024.
 - Schema: `datetime,price,bid_price,ask_price,volume`.
-- Limitations: `volume` comes from `quote.total` rather than `quote.matchedvolume`; output omits the actual contract symbol; query requires depth-1 bid and ask and therefore may omit trades without a quote at that timestamp; downloader session filter is 09:00–14:30. These rows are not a complete all-trades/all-session HNX feed.
+- Limitations: `volume` comes from `quote.total` rather than `quote.matchedvolume`; output omits the actual contract symbol; query requires depth-1 bid and ask and therefore may omit trades without a quote at that timestamp; downloader session filter is 09:00–14:30. The inspected file has 36 blank `volume` values (other three fields are populated); the partitioner retains these blanks. These rows are not a complete all-trades/all-session HNX feed.
 - There is no upstream LICENSE file. The parent repo pins a submodule pointer and provides a local partition script, but does not copy the CSV into the public repo. Local year partitions are git-ignored pending permission/redistribution review.
 
 This adds an independently sourced candidate across part of 2021–2024, but it overlaps the existing Group7, DeepMM and OBI windows. Do not sum rows until an exact overlap/contract mapping audit is completed. It does not provide 2020 ticks or fill 2025-04-29–2025-09-14.

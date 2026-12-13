@@ -36,7 +36,11 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def finite_number(value: str, field: str, line_number: int) -> float:
+def finite_number(
+    value: str, field: str, line_number: int, allow_blank: bool = False
+) -> float | None:
+    if allow_blank and (value is None or value.strip() == ""):
+        return None
     try:
         number = float(value)
     except (TypeError, ValueError) as exc:
@@ -72,6 +76,9 @@ def partition_file(
             "first_timestamp": None,
             "last_timestamp": None,
             "duplicate_timestamps": 0,
+            "missing_bid_rows": 0,
+            "missing_ask_rows": 0,
+            "missing_volume_rows": 0,
         }
     )
     seen_timestamps: set[str] = set()
@@ -105,9 +112,10 @@ def partition_file(
                 previous_timestamp = parsed
 
                 finite_number(row["price"], "price", line_number)
-                finite_number(row["bid_price"], "bid_price", line_number)
-                finite_number(row["ask_price"], "ask_price", line_number)
-                finite_number(row["volume"], "volume", line_number)
+                for field in ("bid_price", "ask_price", "volume"):
+                    value = finite_number(row[field], field, line_number, allow_blank=True)
+                    if value is None:
+                        summaries[parsed.year][f"missing_{field.replace('_price', '')}_rows"] += 1
 
                 is_duplicate_timestamp = timestamp in seen_timestamps
                 if is_duplicate_timestamp:
@@ -163,6 +171,9 @@ def partition_file(
                     "first_timestamp": summary["first_timestamp"],
                     "last_timestamp": summary["last_timestamp"],
                     "duplicate_timestamps": summary["duplicate_timestamps"],
+                    "missing_bid_rows": summary["missing_bid_rows"],
+                    "missing_ask_rows": summary["missing_ask_rows"],
+                    "missing_volume_rows": summary["missing_volume_rows"],
                     "output_path": str(target.relative_to(output_root)),
                     "output_bytes": target.stat().st_size,
                     "output_sha256": sha256_file(target),
@@ -174,7 +185,8 @@ def partition_file(
         with manifest_path.open("w", encoding="utf-8", newline="") as handle:
             fields = [
                 "year", "rows", "unique_dates", "first_timestamp", "last_timestamp",
-                "duplicate_timestamps", "output_path", "output_bytes", "output_sha256",
+                "duplicate_timestamps", "missing_bid_rows", "missing_ask_rows",
+                "missing_volume_rows", "output_path", "output_bytes", "output_sha256",
             ]
             writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
@@ -186,6 +198,9 @@ def partition_file(
             "source_sha256": source_hash,
             "rows": row_count,
             "duplicate_timestamps": duplicate_timestamps,
+            "missing_bid_rows": sum(item["missing_bid_rows"] for item in manifest_rows),
+            "missing_ask_rows": sum(item["missing_ask_rows"] for item in manifest_rows),
+            "missing_volume_rows": sum(item["missing_volume_rows"] for item in manifest_rows),
             "years": manifest_rows,
             "manifest": str(manifest_path),
             "warning": (

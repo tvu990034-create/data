@@ -34,6 +34,26 @@ class SearchingTAPartitionTests(unittest.TestCase):
             self.assertEqual(rows[0]["datetime"], "2021-12-31 14:20:00.000001")
             self.assertEqual(rows[0]["volume"], "100")
 
+    def test_preserves_missing_volume_instead_of_filling_zero(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            source = root / "source.csv"
+            source.write_text(
+                """datetime,price,bid_price,ask_price,volume
+2022-01-03 09:00:00.000002,1500,1500,1500.1,
+""",
+                encoding="utf-8",
+            )
+            result = partition_file(source, root / "data")
+            self.assertEqual(result["missing_volume_rows"], 1)
+            year_file = (
+                root / "data" / "2022" / "tick_candidates" / "searchingta"
+                / "VN30F1M_searchingta_2022.csv.gz"
+            )
+            with gzip.open(year_file, "rt", encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(rows[0]["volume"], "")
+
     def test_rejects_out_of_order_rows(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

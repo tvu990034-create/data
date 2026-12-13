@@ -294,7 +294,7 @@ A later GitHub search found three more public Drive folders from VN30F1M strateg
 
 ## Additional public tick candidate: SearchingTA (2021–2024)
 
-A new public GitHub CSV was independently inspected: 124,026 timestamped rows from 2021-06-01 through 2024-12-31, with price and depth-1 bid/ask fields. It is linked as a pinned submodule at `data/external/algotrade-searchingta`; it is not mirrored because the upstream repository does not state a licence. The volume field is from `quote.total`, monthly contract symbols are omitted, and the source query filters to rows with best bid/ask available. See [SOURCES.md](SOURCES.md) and [the source catalog](sources/catalog.json) for caveats.
+A new public GitHub CSV was independently inspected: 124,026 timestamped rows from 2021-06-01 through 2024-12-31, with price and depth-1 bid/ask fields. It is linked as a pinned submodule at `data/external/algotrade-searchingta`; it is not mirrored because the upstream repository does not state a licence. The volume field is from `quote.total` (36 rows are blank), monthly contract symbols are omitted, and the source query filters to rows with best bid/ask available. See [SOURCES.md](SOURCES.md) and [the source catalog](sources/catalog.json) for caveats.
 
 To materialize local year partitions:
 ```bash
