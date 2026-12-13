@@ -40,6 +40,7 @@ on:
     paths:
       - "scripts/fetch_staging_sources.py"
       - "scripts/partition_searchingta_ticks.py"
+      - "scripts/partition_hieuqcao_sample.py"
       - "sources/catalog.json"
       - ".gitmodules"
       - "scripts/profile_staging.py"
@@ -123,6 +124,19 @@ jobs:
       - name: Validate and partition SearchingTA candidate locally (do not upload raw partitions)
         run: python scripts/partition_searchingta_ticks.py --source staging/searchingta/source.csv --output-root staging/searchingta_yearly --force
 
+      - name: Fetch HieuQCao small tick samples (pinned source only)
+        run: |
+          mkdir -p staging/hieuqcao
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/HieuQCao/Mean-Reversion-on-VN30F1M/a5935ebff2c8b18cae25781fd88eb5dd573eff96/img/Data/free.csv" -o staging/hieuqcao/free.csv
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/HieuQCao/Mean-Reversion-on-VN30F1M/a5935ebff2c8b18cae25781fd88eb5dd573eff96/img/Data/free_2.csv" -o staging/hieuqcao/free_2.csv
+
+      - name: Validate and partition HieuQCao tick-event samples
+        run: |
+          python scripts/partition_hieuqcao_sample.py \\
+            --input staging/hieuqcao/free.csv \\
+            --input staging/hieuqcao/free_2.csv \\
+            --output-root staging/hieuqcao_yearly --force
+
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
 
@@ -140,6 +154,7 @@ jobs:
             staging/profile.json
             staging/yearly/MANIFEST.csv
             staging/searchingta_yearly/MANIFEST_SEARCHINGTA_LOCAL.csv
+            staging/hieuqcao_yearly/MANIFEST_HIEUQCAO_SAMPLE_LOCAL.csv
             staging/xno/MANIFEST_VN30F1M_1m.csv
             staging/xno/PROFILE_VN30F1M_1m.json
           if-no-files-found: warn
