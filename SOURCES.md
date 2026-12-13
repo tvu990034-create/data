@@ -93,31 +93,7 @@ python scripts/profile_staging.py --root staging --out staging/profile.json
 
 The profile report is an investigation aid, not a coverage certificate.
 
-## 7. Additional Google Drive candidates — local staging only
-
-### AlgoTrade DeepMM public benchmark folder
-- Folder: https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY
-- Linked by [algotrade-plutus/deepmm](https://github.com/algotrade-plutus/deepmm).
-- Its dataset guide describes raw `datetime,price,tickersymbol` records in `train.csv`, `test.csv`, and `val.csv`. The public GitHub copy's train/val samples cover 2023-01-03 to 2023-12-29, but the Drive folder could differ or contain additional partitions.
-- Exact full-folder dates, duplicates, and licence are not yet verified. Download to ignored staging only.
-
-### AlgoTrade Proto/FiboMarketMaker data folder
-- Folder: https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF
-- Linked by [algotrade-plutus/FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker), [algotrade-plutus/ProtoMarketMaker](https://github.com/algotrade-plutus/ProtoMarketMaker), and [hdkhoaapcs22/CS408-22125009-22125038-Mean-Reversion](https://github.com/hdkhoaapcs22/CS408-22125009-22125038-Mean-Reversion).
-- The Fibo project claims 2022-01-01 to 2025-08-01 and describes tick/matched data, bid/ask and daily close for VN30F1M and VN30F2M. The exact files may include derived/resampled data; profile before classifying as raw ticks.
-- Licence and original market-data redistribution rights are not stated. Download to ignored staging only.
-
-Commands:
-
-```bash
-python scripts/fetch_staging_sources.py --source deepmm-public-drive
-python scripts/fetch_staging_sources.py --source protomarketmaker-drive
-python scripts/profile_staging.py --root staging --out staging/profile.json
-```
-
-The profile report is an investigation aid, not a coverage certificate. Verify raw event semantics, contract symbols, timezone, duplicates, and HNX session coverage before importing.
-
-## 8. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
+## 7. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
 
 - Official historical trades documentation: https://developers.dnse.com.vn/docs/dnse/get-history-trades/
 - Endpoint: `GET https://openapi.dnse.com.vn/price/{symbol}/trades`
@@ -129,7 +105,7 @@ The profile report is an investigation aid, not a coverage certificate. Verify r
 - Current docs do not state how far back the trade-history endpoint retains data. A request for an old date may return no rows or reject an expired contract. It is therefore an unverified candidate, not counted toward coverage until probed.
 - Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
 
-## 9. Other documented but non-public sources
+## 8. Other documented but non-public sources
 
 ### Additional AlgoTrade project references
 - [algotrade-education/Group14](https://github.com/algotrade-education/Group14) reports raw matched trades and volume from the private AlgoTrade PostgreSQL database for 2022-2025. It does not provide a public raw file or Drive link; credentials are required.
