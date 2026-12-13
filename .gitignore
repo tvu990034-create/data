@@ -18,3 +18,7 @@ __pycache__/
 data/external/
 data/*/algotrade_obi/
 data/MANIFEST_ALGOTRADE_OBI.csv
+
+# Historical OHLCV supplements with unresolved redistribution rights
+data/*/bars_1m/
+data/VN30F1M_1M_BARS_SOURCE_MANIFEST.json
