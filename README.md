@@ -46,6 +46,7 @@ data/
   2026/
   MANIFEST.csv
   MANIFEST_ALGOTRADE_OBI.csv
+  profiles/
   coverage_report.json
   external/
   YYYY/algotrade_obi/
@@ -136,6 +137,21 @@ python scripts/dnse_fetch_ticks.py --symbol <actual-contract-code> --start 2020-
 
 Raw response pages are stored in ignored `staging/dnse/YYYY/<symbol>/` files and hashed in a manifest. The downloader does not silently map expired contracts to a continuous symbol. First test whether the service returns any historical trades for older dates; empty responses can mean the code was not valid on that date or the provider has no retained history. DNSE's current docs do not state a 2020–2026 retention guarantee.
 
+## XNO API: additional 1-minute / 5-minute continuous OHLCV (not ticks)
+
+XNO's official Python SDK exposes historical VN30F1M/VN30F2M OHLCV through its derivatives endpoint. Its public documentation sample starts at **2018-08-13 09:01** for VN30F1M 1m, but that sample does not prove complete history or current retention. The endpoint requires a separate XNO API key; a DNSE key is not interchangeable.
+
+Set the key locally and fetch the 1m alias:
+
+```bash
+export XNO_API_KEY="..."
+python scripts/fetch_xno_vn30f1m.py --symbol VN30F1M --frequency 1m
+```
+
+Optional resolutions: `1m`, `5m`, `15m`, `30m`, `1H`, `1D`. Output is partitioned into `staging/xno/<frequency>/<year>/` with SHA-256 manifests and a profile. No key or raw rows are committed. The workflow can also probe it manually when the repository secret `XNO_API_KEY` is configured and `include_xno` is selected.
+
+**This output is a provider continuous-alias OHLCV bar series. It is not raw matched trades, not Level-1 order book, and not contract-specific execution data.** Keep it in a separate dataset from the raw event/tick archive. Verify roll construction, volume semantics, missing bars, timestamps and session coverage before backtesting.
+
 ## Other candidate sources (not auto-published)
 
 For investigation and local staging only:
@@ -184,6 +200,8 @@ The partitioner writes source-separated, compressed CSVs under `staging/yearly/Y
 - 2025-09-15 to 2026-12-11: the daily Hugging Face CSV mirror extends the recent trade tape.
 - 2026-06-23: the AlgoTrade archive has a partial session; the later HF mirror continues through December.
 - 2025-04-29 to 2025-09-14 is not filled by the verified sources currently profiled. This is a known interval gap.
+- XNO docs show a VN30F1M 1m sample beginning 2018-08-13, but a complete current archive has not yet been fetched because it needs a separate XNO API key.
+- A separate private/owner-provided CSV archive is described by BobbyAxerol's market-data project as raw 1m from 2018 to 2026-08-18; no downloadable CSV is present in that public repo tree, so it is not counted.
 - The files contain observed data only; none of the above establishes 100% HNX trading-session coverage.
 
 See [SOURCES.md](SOURCES.md) before using or redistributing any data.
