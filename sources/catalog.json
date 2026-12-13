@@ -99,7 +99,19 @@
       "license": "unknown",
       "auto_sync": false,
       "staging_only": true,
-      "notes": "Project describes in-sample years 2021-2022 and out-of-sample 2023. Exact tick timestamps must be validated from the downloaded file."
+      "notes": "Directly downloaded and profiled on 2026-12-13. The linked project says rows are tick-level prices and quantities pulled from a private database. No invalid datetime rows in the profile; not a coverage certificate.",
+      "observed_start": "2021-01-15T10:29:55.249470",
+      "observed_end": "2023-12-20T14:45:16.676452",
+      "reported_rows": 2147855,
+      "reported_trading_dates": 687,
+      "reported_contracts": 36,
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "quantity"
+      ],
+      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json"
     },
     {
       "id": "algotrade_private_database",
@@ -132,7 +144,18 @@
       "auto_sync": false,
       "staging_only": true,
       "downloader": "python scripts/fetch_staging_sources.py --source deepmm-public-drive",
-      "notes": "Do not assume it adds unique rows beyond the GitHub submodule or pinned HF archive; inspect timestamps and hashes."
+      "notes": "Drive archive profiled directly; train+val account for 760,180 rows. The two-row test file overlaps validation and is excluded; the same train/val files are already linked through the Git submodule.",
+      "observed_start": "2023-01-03T08:45:05.220648",
+      "observed_end": "2023-12-29T14:45:50.527736",
+      "reported_rows": 760180,
+      "reported_trading_dates": 249,
+      "fields": [
+        "datetime",
+        "price",
+        "tickersymbol"
+      ],
+      "overlap_with_submodule": true,
+      "observed_profile": "data/profiles/drive_tick_candidates_2026-12-13.json"
     },
     {
       "id": "google_drive_algotrade_protomarketmaker",
@@ -189,6 +212,33 @@
         "scripts/dnse_fetch_ticks.py"
       ],
       "notes": "Promising route to probe older history, but counts only after successful requests and contract-symbol/date mapping. Credentials never stored in Git."
+    },
+    {
+      "id": "algotrade_group17_1m_bars",
+      "kind": "one_minute_ohlcv_bars",
+      "url": "https://github.com/algotrade-education/Group17-MeanReversion",
+      "observed_start": "2023-01-03",
+      "observed_end": "2026-04-24",
+      "reported_rows": 196386,
+      "license": "unknown",
+      "auto_sync": false,
+      "staging_only": false,
+      "notes": "README reports 196,386 one-minute OHLCV bars sourced from AlgoTrade DB. Bars only; not included in tick coverage."
+    },
+    {
+      "id": "algotrade_group14_private_db",
+      "kind": "private_database_matched_trades",
+      "url": "https://github.com/algotrade-education/Group14",
+      "observed_start": "2022-01-01",
+      "observed_end": "2025-12-31",
+      "fields": [
+        "quote.matched",
+        "quote.matchedvolume"
+      ],
+      "license": "private_database_no_public_export",
+      "auto_sync": false,
+      "staging_only": true,
+      "notes": "README reports raw tick-level matched trades for 497 IS days and 498 OOS days, but requires api.algotrade.vn PostgreSQL credentials and provides no public raw file/download link. Not counted."
     }
   ],
   "uncovered_years_or_periods": [
@@ -196,5 +246,6 @@
     "2021-2022: no independently verified public raw VN30F tick archive found",
     "2026-06-23: partial session in the AlgoTrade archive; exclude from complete-session statistics",
     "Holidays, suspensions, missing sessions and contract rollover completeness still require comparison with an authoritative HNX calendar"
-  ]
+  ],
+  "notes": "Drive candidate profiles collected directly via CI and saved under data/profiles/. Row totals across independent sources must not be summed because date ranges and likely database lineage overlap."
 }
