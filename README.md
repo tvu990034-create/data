@@ -6,7 +6,7 @@ This repository separates canonical daily trade-tick files, raw/event-level cand
 
 | Source | Observed period | Granularity | Redistribution status |
 |---|---|---|---|
-| Hugging Face: kotorii1/algotrade-obi-data | 2023-01-03 to 2026-06-23 (last complete common session 2026-06-22) | 7,904,081 matched trades + 69,847,631 order-book rows + 80,731,171 order-book-size rows | 542,962,104-byte archive pinned by SHA-256; local download only because redistribution rights are unverified |
+| Hugging Face: kotorii1/algotrade-obi-data | 2023-01-03 to 2026-06-23 (last complete common session 2026-06-22) | 7,904,081 matched trades + 69,847,631 order-book rows + 80,731,171 order-book-size rows | Pinned upstream as submodule at `data/external/algotrade-obi-data`; local extraction only; licence/redistribution rights unverified |
 | Hugging Face: smtrading/VN30F1M_CSV | 2025-09-15 onward; the companion viewer currently shows records through 2026-12-11 | Trade-level: DateTime, Volume, Price, MarketOrderType | Dataset page declares Apache-2.0; underlying exchange/vendor rights still need independent confirmation |
 | Google Drive: AlgoTrade Group7 | 2021-01-15 to 2023-12-20 | 2,147,855 timestamped price/quantity events; 687 dates | Committed as candidate rows; 97,705 rows lack quantity; licence unknown |
 | GitHub/Drive: AlgoTrade DeepMM | 2023-01-03 to 2023-12-29 | 760,180 timestamped price/contract events | Committed as candidate rows; 93.36% of its exact keys overlap Group7; licence unknown |
@@ -16,7 +16,7 @@ This repository separates canonical daily trade-tick files, raw/event-level cand
 
 The Group7, DeepMM and FiboMarketMaker candidates were downloaded, year/month partitioned and committed on 2026-12-13. File-level counts and SHA-256 hashes are in [CANDIDATE_MANIFEST.csv](data/CANDIDATE_MANIFEST.csv); [CANDIDATE_IMPORT_REPORT.json](data/CANDIDATE_IMPORT_REPORT.json) records the overlap audit; [CANDIDATE_VALIDATION.json](data/CANDIDATE_VALIDATION.json) records validation warnings. Source licences are not stated, so these are research candidates, not a declaration of redistribution rights.
 
-The larger AlgoTrade archive was profiled by a separate public research project. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The data is hosted upstream on Hugging Face and is materialized locally by the scripts below, not copied into this public repository.
+The larger AlgoTrade archive was profiled by a separate public research project and is pinned as the `data/external/algotrade-obi-data` Git submodule at revision `5b7973e3bdbea1c599267ec77aa2dad934ed1242`. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The archive itself is not mirrored into this repository; use Git LFS and the local partitioner below.
 
 **100% coverage is not established.** Candidate events are observed from 2021-01-15 through 2025-04-28, with the separate Hugging Face daily mirror covering 2025-09-15 through 2026-12-11. The full 2020 raw-tick year is unresolved, and 2025-04-29 to 2025-09-14 remains a known gap among currently imported sources. Event sources overlap and have not been de-duplicated by exchange execution ID; every session must be compared with an authoritative HNX calendar before coverage is claimed.
 
@@ -100,16 +100,21 @@ The source profile reports 862 sessions, of which 861 are complete; the partial 
 The archive is deliberately **not committed to this public repository** because its upstream licence and underlying market-data redistribution rights have not been independently confirmed. Download it into the ignored `data/external/` directory, then partition all streams into year folders:
 
 ```bash
+git lfs install
 git clone --recurse-submodules https://github.com/tvu990034-create/data.git
 cd data
+# Ensure the pinned Hugging Face submodule's large archive is fetched.
+git -C data/external/algotrade-obi-data lfs pull
 python -m pip install -r requirements.txt
+# Verifies the pinned archive and safely extracts it. If already fetched by LFS, it verifies the existing file.
 python scripts/download_algotrade_obi.py
+# Writes local Parquet partitions under data/YYYY/algotrade_obi/.
 python scripts/partition_algotrade_obi.py --years 2023-2026
 ```
 
 The script creates local files such as `data/2023/algotrade_obi/derivatives_matched.parquet`, `data/2024/algotrade_obi/derivatives_orderbook.parquet`, and a SHA-256 manifest at `data/MANIFEST_ALGOTRADE_OBI.csv`. It preserves actual contract symbols and does not create a synthetic continuous contract.
 
-The Git submodule `data/2023/algotrade-deepmm` points to the same DeepMM upstream dataset represented by the 760,180 candidate rows above; do not count it as an independent extra source. Initialize it with `git submodule update --init --recursive`. Its source licence is not stated.
+The Git submodule `data/2023/algotrade-deepmm` points to the same DeepMM upstream dataset represented by the 760,180 candidate rows above; do not count it as an independent extra source. The OBI source is also linked as a submodule at `data/external/algotrade-obi-data`. Initialize both with `git submodule update --init --recursive`; install Git LFS first so the 542 MB OBI archive can be fetched. Their source licences are not stated.
 
 ## Automatic sync
 
