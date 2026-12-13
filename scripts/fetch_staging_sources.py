@@ -36,7 +36,9 @@ def fetch_kaggle(destination: Path) -> None:
     if total == 0:
         destination.unlink(missing_ok=True)
         raise RuntimeError("Kaggle returned an empty download")
-    if not destination.read_bytes()[:4].startswith(b"PK"):
+    with destination.open("rb") as archive:
+        signature = archive.read(4)
+    if not signature.startswith(b"PK"):
         destination.unlink(missing_ok=True)
         raise RuntimeError(
             "Kaggle response was not a ZIP archive; public endpoint may now require authentication "
