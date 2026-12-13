@@ -111,16 +111,31 @@ def main() -> int:
             "status": "data_present" if dates else "missing",
         }
 
+    report_path = args.root / "coverage_report.json"
+    previous_report = {}
+    if report_path.exists():
+        try:
+            previous_report = json.loads(report_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous_report = {}
+
+    # Daily validation refreshes the committed archive counts but must not
+    # erase independently profiled external candidates and licensing caveats.
     report = {
         "generated_at_utc": datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "validation": "passed" if not errors else "failed",
         "calendar_coverage_verified": False,
         "coverage_percent": None,
-        "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar.",
+        "coverage_note": previous_report.get(
+            "coverage_note",
+            "No percentage is claimed until compared with an authoritative HNX session calendar.",
+        ),
         "years": years,
         "errors": errors,
     }
-    report_path = args.root / "coverage_report.json"
+    for key in ("external_sources", "profiles"):
+        if key in previous_report:
+            report[key] = previous_report[key]
     args.root.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
