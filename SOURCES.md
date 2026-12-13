@@ -1,6 +1,6 @@
 # Source register and provenance
 
-Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mirror whose dataset card declares Apache-2.0. Other datasets are either linked by submodule or downloaded locally only until redistribution rights are verified.
+Last researched: 2026-12-13. The public parent repository contains the HF daily mirror, Group7/DeepMM candidate event partitions and FiboMarketMaker quote-state partitions. The larger AlgoTrade OBI archive is linked by a pinned Hugging Face submodule; its contents are extracted locally only. Several upstream licences/market-data redistribution rights remain unverified.
 
 ## 1. Hugging Face — AlgoTrade raw archive (large matched-trade + order-book source)
 
@@ -18,7 +18,7 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
 - The source profile and download configuration are documented by [Viendeptrai1/vn30f-grid](https://github.com/Viendeptrai1/vn30f-grid), especially `doc/data/vn30f-huggingface-v1-profile.md` and `configs/datasets/vn30f-huggingface-v1.yaml`.
 - Schema (matched): `datetime`, `tickersymbol`, `matched_price`, `matched_volume`. Order book streams include side, depth, price and quantity.
 - Initial source-quality warnings: matched volume is null in 2,539,637 rows; its cumulative/incremental semantics are unresolved. Do not assume the volume field is per-trade quantity.
-- Licence and original exchange/vendor redistribution rights were not independently verified. This repository provides a hash-pinned downloader and year-partitioner, but writes to git-ignored local storage only. It does not re-host the archive.
+- Licence and original exchange/vendor redistribution rights were not independently verified. The parent repo pins the upstream Hugging Face Git repository as submodule `data/external/algotrade-obi-data` at the same immutable revision. Install Git LFS before clone, then run `git -C data/external/algotrade-obi-data lfs pull`. The archive itself is not copied into the parent Git history; `scripts/download_algotrade_obi.py` verifies the 542,962,104-byte archive and `scripts/partition_algotrade_obi.py` materializes year Parquet partitions locally.
 
 ## 2. GitHub submodule — AlgoTrade raw 2023 trade sample
 
@@ -43,16 +43,16 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
 - Mirror policy: daily gzip CSVs are downloaded unchanged into data/YYYY/.
 - Important limitation: a dataset card's declared license is not a separate confirmation from HNX or the original market-data vendor. Review the terms before commercial redistribution or production use.
 
-## 4. Kaggle — local staging only
+## 4. Kaggle — overlapping alternative source (not separately imported)
 
 - Dataset: https://www.kaggle.com/datasets/khimduong/vn30-market-making
 - A public research repository lists this as its source for VN30F1M ticks and reports 1,562,136 quote-bearing ticks across 319 trading days from 2024-01-02 to 2025-04-28:
   https://github.com/vinhqdang/quantitative_trading/blob/main/results/real_data_stats.md
 - That repository's source register says the Kaggle license was not verified and the provenance of the ticks was not documented:
   https://github.com/vinhqdang/quantitative_trading/blob/main/data/SOURCES.md
-- Mirror policy: the helper can download the public Kaggle archive into ignored staging/ only. Do not publish the extracted data until license and provenance are confirmed.
+- A comparison of the public archive with the four matching FiboMarketMaker Drive files found identical SHA-256 values; do not count Kaggle as another 1.56M independent rows. Its licence and provenance remain unverified, and no second copy is stored.
 
-## 5. Google Drive — AlgoTrade Group7, directly profiled; local staging only
+## 5. Google Drive — AlgoTrade Group7, imported candidate event tape
 
 - Direct public file link: https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf
 - Linked from: https://github.com/algotrade-education/Group7
@@ -60,16 +60,16 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
 - Observed: **2,147,855 rows**, 687 distinct dates, 36 contract symbols; first timestamp `2021-01-15 10:29:55.249470`, last `2023-12-20 14:45:16.676452`.
 - Schema: `datetime,tickersymbol,price,quantity`; zero invalid datetime rows in the profiler. Median positive timestamp gap over the sampled adjacent rows: 4.234 seconds.
 - The Group7 README says its price and quantity were extracted from a private database and then resampled to one-minute bars for that project's strategy. The file itself is event-like and contains actual monthly VN30F contract symbols.
-- Licence and exchange/vendor redistribution rights are not stated. Keep it in staging only.
+- Monthly source-preserving CSV.GZ partitions are committed under `data/YYYY/tick_candidates/group7/` (2021–2023). The public source licence and exchange/vendor redistribution rights are not stated; verify permissions before further distribution.
 - Exact machine-readable profiling: [`data/profiles/drive_tick_candidates_2026-12-13.json`](data/profiles/drive_tick_candidates_2026-12-13.json).
 
-## 6. Additional AlgoTrade Google Drive sources — local staging only
+## 6. Additional AlgoTrade candidate sources — imported separately by event type
 
 ### DeepMM public dataset folder
 - Folder: https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY
 - Directly profiled: train 599,624 rows / 198 dates; validation 160,556 rows / 51 dates; combined 760,180 rows across 249 dates from 2023-01-03 to 2023-12-29.
 - Schema: `datetime,price,tickersymbol`. The two-row test file starts at the same timestamp as validation and is excluded from the count.
-- These train/validation files are already linked by the `data/2023/algotrade-deepmm` submodule; this Drive copy is an alternative location, not an extra 760k rows.
+- The train/validation rows are linked by the `data/2023/algotrade-deepmm` submodule and are also mirrored by month under `data/2023/tick_candidates/deepmm/`. This Drive copy is an alternative source location, not an extra 760k rows. Group7 and DeepMM share 709,675 exact timestamp+contract+price keys; see `data/CANDIDATE_IMPORT_REPORT.json`.
 
 ### Proto/FiboMarketMaker folder
 - Folder: https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF
@@ -80,7 +80,7 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
 - Also includes VN30F2M companion files: 199,400 rows in 2022 and 240,375 rows in 2024–2025.
 - Schema includes `datetime,tickersymbol,price,best-bid,best-ask,spread,date,close`. The upstream `data_loader.py` performs an outer merge of matched trades and bid/ask updates, forward-fills fields, and joins daily closes. This is a quote-enriched, processed event stream, not untouched matched trades.
 - The 2024–2025 F1M file overlaps in period/date count with the Kaggle `khimduong/vn30-market-making` candidate (reported 1,562,136 rows over 319 days). It may be a related copy; do not add them together until exact timestamp/contract/price de-duplication is done.
-- Licence and original market-data redistribution rights are not stated. Download to ignored staging only.
+- Monthly files are committed under `data/YYYY/quote_state/algotrade_drive/`. They are quote-enriched processed market-state rows, not untouched matched trades. Licence and original market-data redistribution rights are not stated.
 
 Download and inspect:
 
@@ -102,7 +102,7 @@ The profile report is an investigation aid, not a coverage certificate.
 - Authentication: `X-API-Key` plus `X-Signature` HMAC-SHA256 using the API Secret and a fresh nonce/date on each request. The endpoint documentation uses `X-Aux-Date`.
 - Official authentication details: https://developers.dnse.com.vn/docs/guide/intro/authentication/
 - Instrument discovery: https://developers.dnse.com.vn/docs/dnse/get-instruments/; the result includes `symbolType` for derivative categories such as VN30F1M, but the historical trade endpoint's path parameter still needs an actual symbol that DNSE accepts.
-- Current docs do not state how far back the trade-history endpoint retains data. A request for an old date may return no rows or reject an expired contract. It is therefore an unverified candidate, not counted toward coverage until probed.
+- Current docs do not state how far back the trade-history endpoint retains data. The repository's bounded workflow probe on 2026-12-13 was skipped because `DNSE_API_KEY` and `DNSE_API_SECRET` were not configured; no rows were fetched. It remains unverified and is not counted toward coverage.
 - Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
 
 ## 8. XNO API — historical continuous-alias OHLCV bars (API key required)
@@ -138,6 +138,16 @@ The profile report is an investigation aid, not a coverage certificate.
   https://developers.dnse.com.vn/docs/dnse/get-history-trades/
   Derivatives support, historical retention for 2020 onward, and complete VN30F contract coverage have not been established. No credential is stored in this repository.
 - Historical OHLC endpoints are not tick data and must not be counted as tick coverage.
+
+
+## 11. Vietstock DataFeed — live per-deal derivative stream (future capture; not historical backfill)
+
+- Streaming documentation: https://datafeed.vietstock.vn/Streaming
+- Derivative deal channel: `A-DERIVATIVE-TICKER:{symbol}`; documented example subscribes to `A-DERIVATIVE-TICKER:VN30F1M`.
+- Payload fields include `TradingDate`, `Price`, `Vol`, `Package`, `TotalVol`, `TotalVal`, and change fields. This is per-deal trade data, not OHLC bars.
+- The channel is a real-time SignalR/WebSocket feed that requires Vietstock authentication and a product entitlement. It is not a public historical dump and cannot backfill 2020–2026 by itself.
+- Vietstock also documents `GET /demo/derivativedeals?code=VN30F2M&package=0` and a history endpoint for OHLC bars. The demo deals endpoint is package/sequence-based intraday data, not a multi-year historical trade archive.
+- Data status: useful prospective live capture source if a licensed account is available; no data imported or counted toward historical coverage.
 
 ## Coverage interpretation
 
