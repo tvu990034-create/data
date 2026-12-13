@@ -891,6 +891,36 @@
       "count_toward_full_tick_coverage": false,
       "status": "sparse_sample_only_not_backfill",
       "notes": "Microsecond-timestamp event-like samples, but only 10,258 rows across six observed dates and the README does not state provenance or completeness. Keep as a separate sample; do not interpret as complete sessions, count toward 100% coverage, or merge with OBI/Group7/SearchingTA without overlap audit."
+    },
+    {
+      "id": "algotrade_plutus_postlobi_committed_matched_parquet_2021_2026",
+      "kind": "monthly_matched_trade_event_parquet_archive",
+      "url": "https://github.com/algotrade-plutus/PostLOBI",
+      "revision": "a12ff80bada3f48dc251eaec37913d3d9f1f0dab",
+      "stream": "HERMES_DATA_ROOT/merged/derivatives_matched",
+      "manifest": "sources/POSTLOBI_MATCHED_MANIFEST_2026-12-14.json",
+      "source_files": 66,
+      "source_file_bytes": 78697055,
+      "observed_file_range": "2021-01 through 2026-06",
+      "files_by_year": {
+        "2021": 12,
+        "2022": 12,
+        "2023": 12,
+        "2024": 12,
+        "2025": 12,
+        "2026": 6
+      },
+      "raw_first_file_bytes": 1326,
+      "license": "no LICENSE file found",
+      "redistribution_rights": "not_verified",
+      "public_file_access": true,
+      "local_download_script": "scripts/fetch_postlobi_matched.py",
+      "local_profile_script": "scripts/profile_postlobi_matched.py",
+      "local_output": "staging/postlobi/",
+      "profile_workflow": ".github/workflows/audit-postlobi-matched.yml",
+      "count_toward_canonical_tick_coverage": false,
+      "status": "pinned_monthly_parquet_candidate_profile_pending",
+      "notes": "Public Git repo contains 66 monthly HERMES derivatives_matched Parquet files from 2021-01 through 2026-06, 78,697,055 bytes total. 2021-01 file is only 1,326 bytes and may be schema-only/empty. The README describes the research study as using order-book data 2023-01 to 2026-06; the earlier monthly matched files are committed in the repository but their row counts, schema and date coverage have not yet been profiled. The 2023-2026 period likely overlaps the existing HERMES OBI archive and must not be double-counted. No upstream LICENSE file was found; raw files are downloaded to ignored staging and are not re-hosted."
     }
   ],
   "uncovered_years_or_periods": [
@@ -1106,7 +1136,8 @@
     "2026-12-14: ICE's public HNX catalogue states HNX futures/derivatives history from February 2020 and offers ICE Consolidated History tick-by-tick Level 1/2/3 archives. This is the strongest paid archive lead for the 2020 gap; exact VN30 futures instrument coverage, expired contracts and export fields need vendor confirmation. Not acquired or counted.",
     "2026-12-14: FireAnt MetaKit documents each tick as a matched deal for Vietnamese derivatives including VN30F1M; AmiBroker capacity limits this to roughly one week at one million tick records. Not a multi-year archive and not counted.",
     "2026-12-14: Fiin Group HNX derivatives API docs show 2020 VN30F daily summary rows, but its documented MatchVolume/TotalMatchVolume are daily aggregates, not tick records. Not counted.",
-    "2026-12-14: added HieuQCao/Mean-Reversion-on-VN30F1M as a pinned sparse event sample (10,258 rows / 6 dates / VN30F2501), not a historical coverage source."
+    "2026-12-14: added HieuQCao/Mean-Reversion-on-VN30F1M as a pinned sparse event sample (10,258 rows / 6 dates / VN30F2501), not a historical coverage source.",
+    "2026-12-14: found PostLOBI HERMES derivatives_matched Parquet files committed for 2021-01–2026-06 (66 files, 78.7MB). Source pinned; profile pending; no-license warning and potential overlap with OBI archive noted."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
