@@ -39,7 +39,6 @@ def fetch_drive_folder(source_name: str, destination: Path) -> None:
         output=str(destination),
         quiet=False,
         use_cookies=False,
-        remaining_ok=True,
     )
     if not downloaded:
         raise RuntimeError(
