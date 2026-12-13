@@ -15,6 +15,19 @@ The Kaggle range and row statistics are reported by a public research repository
 
 **100% coverage is not established.** The repository does not label weekdays as trading sessions or fill missing sessions with fabricated data. A complete coverage claim requires an authoritative HNX trading calendar and a complete source for every session and contract.
 
+
+## Latest import (verified)
+
+The initial Hugging Face mirror has been committed to `main`:
+
+| Year | Files / trading dates | Rows | Source date range |
+|---|---:|---:|---|
+| 2025 | 74 | 6,677,486 | 2025-09-15 to 2025-12-31 |
+| 2026 | 231 | 21,893,178 | 2026-01-05 to 2026-12-11 |
+| **Total** | **305** | **28,570,664** | **2025-09-15 to 2026-12-11** |
+
+The archive validator passed for all imported files. These counts describe dates actually present in the source, not the percentage of all HNX trading sessions. Years 2020–2024 remain unfilled in the public archive pending usable, verifiable tick files and redistribution rights.
+
 ## Layout
 
 ```
