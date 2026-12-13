@@ -180,3 +180,22 @@ All Drive/GitHub candidate source licences are unknown or unstated. Do not redis
 ## Coverage interpretation
 
 A daily file count is not a complete-market-calendar coverage percentage. Before publishing any 100% claim, compare actual timestamps with an authoritative HNX trading calendar, check all sessions and contract rollovers, validate duplicate/missing timestamps, and distinguish trade prints from quote updates and aggregated bars.
+
+
+## 13. SSI — batch historical OHLCV (not ticks)
+
+- API documentation: https://developers.ssi.com.vn/en/docs/api-reference/data-marketFile
+- Endpoint: `GET /api/v3/data/file`; symbol `VN30F1M` can be tested with the account's market-data entitlement.
+- The documented downloadable Parquet schema is `symbol,tradingDate,open,high,low,close,volume`.
+- 1m data is stored weekly; requests for 1m are limited to a two-month range. 15m files are monthly; daily data is one file per symbol.
+- Requires an SSI Bearer token and `data:file:get` scope. The returned `dataLink` is single-file/single-use and expires after 30 minutes.
+- The public documentation does not establish the VN30F1M derivative retention window. Test date ranges before relying on it.
+- **Classification: OHLCV bars only.** It is not matched-trade ticks or order-book data and must never be added to tick coverage.
+
+## 14. Stockup — continuous VN30F1M minute bars (not ticks)
+
+- Historical data page: https://stockup.vn/vn30f1m/du-lieu-lich-su/
+- Stockup states that it stores minute bars for VN30 futures continuous aliases from August 2018; deeper historical access depends on account plan.
+- The VN30F1M series rolls nearest-month contracts without adjusting price gaps. Preserve this construction note when using the series.
+- No public raw matched-trade download or order-book archive was found in this sweep.
+- **Classification: continuous-alias OHLCV bars only.** Not tick coverage.
