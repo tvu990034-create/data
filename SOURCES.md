@@ -84,7 +84,19 @@ python scripts/profile_staging.py --root staging --out staging/profile.json
 
 The profile report is an investigation aid, not a coverage certificate. Verify raw event semantics, contract symbols, timezone, duplicates, and HNX session coverage before importing.
 
-## 7. Other documented but non-public sources
+## 7. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
+
+- Official historical trades documentation: https://developers.dnse.com.vn/docs/dnse/get-history-trades/
+- Endpoint: `GET https://openapi.dnse.com.vn/price/{symbol}/trades`
+- Fields include `matchPrice`, `matchQtty`, `side`, and `time` (GMT+7).
+- Query interval: `to - from` must not exceed one day. Pagination is exposed as `nextPageToken`; the official DNSE Python SDK also passes `nextPageToken` through on subsequent calls.
+- Authentication: `X-API-Key` plus `X-Signature` HMAC-SHA256 using the API Secret and a fresh nonce/date on each request. The endpoint documentation uses `X-Aux-Date`.
+- Official authentication details: https://developers.dnse.com.vn/docs/guide/intro/authentication/
+- Instrument discovery: https://developers.dnse.com.vn/docs/dnse/get-instruments/; the result includes `symbolType` for derivative categories such as VN30F1M, but the historical trade endpoint's path parameter still needs an actual symbol that DNSE accepts.
+- Current docs do not state how far back the trade-history endpoint retains data. A request for an old date may return no rows or reject an expired contract. It is therefore an unverified candidate, not counted toward coverage until probed.
+- Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
+
+## 8. Other documented but non-public sources
 
 - AlgoTrade database projects document VN30F1M trade/tick extraction from private PostgreSQL tables such as quote.matched and quote.futurecontractcode. These are not public raw archives and require authorized database access.
 - Example project describing tick data from 2021-06-01 to 2024-12-31: https://github.com/algotrade-plutus/Intraday-Momentum
