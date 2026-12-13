@@ -41,6 +41,13 @@ jobs:
             --raw-root staging/algotrade-obi-data/unpacked \
             --output-dir staging/obi-profile
 
+      - name: Audit overlap with the daily Hugging Face mirror
+        run: |
+          python scripts/audit_obi_hf_overlap.py \\
+            --raw-root staging/algotrade-obi-data/unpacked \\
+            --hf-root data \\
+            --output staging/obi-profile/OBI_HF_OVERLAP_AUDIT.json
+
       - name: Print critical gap audit
         run: |
           python - <<'PY'
