@@ -14,7 +14,8 @@ Last researched: 2026-12-13. The public parent repository contains the HF daily 
   - Derivatives order-book prices: 69,847,631
   - Derivatives order-book size: 80,731,171
   - VN30 underlying: 2,218,593
-- Profiled period: 2023-01-03 through 2026-06-23 (partial final session); last complete common session 2026-06-22. The published profile reports 862 sessions including one partial final session, 861 complete.
+- Independently re-audited 2026-12-14 by downloading the pinned archive, verifying its SHA-256, extracting it and querying every matched-trade Parquet file. Exact totals: 7,904,081 matched rows, 862 distinct dates, 46 symbols, 2023-01-03 through 2026-06-23. Year totals: 2023 888,282 / 249 dates; 2024 983,308 / 250; 2025 3,587,545 / 249; 2026 2,444,946 / 114. The final 2026-06-23 session is partial; 2026-06-22 is the last complete common session.
+- Critical correction: this archive **does contain 1,565,989 matched rows across 94 dates** in the interval 2025-04-29 through 2025-09-14, with 8 symbols; first timestamp 2025-04-29 08:45:04.861316, last 2025-09-12 14:44:59.988362. Rows occur in all six calendar months Apr–Sep 2025. The earlier statement that this period was an empty gap among imported sources was incorrect; this audit supersedes it. 94 observed dates still need reconciliation against the authoritative HNX session calendar before claiming full coverage.
 - The source profile and download configuration are documented by [Viendeptrai1/vn30f-grid](https://github.com/Viendeptrai1/vn30f-grid), especially `doc/data/vn30f-huggingface-v1-profile.md` and `configs/datasets/vn30f-huggingface-v1.yaml`.
 - Schema (matched): `datetime`, `tickersymbol`, `matched_price`, `matched_volume`. Order book streams include side, depth, price and quantity.
 - Initial source-quality warnings: matched volume is null in 2,539,637 rows; its cumulative/incremental semantics are unresolved. Do not assume the volume field is per-trade quantity.
@@ -314,3 +315,22 @@ The current official documentation resolves an important ambiguity:
 - The public example contains a daily row for contract `VN30F2009` on 2020-03-17, including matched price/volume, total daily matched volume, OHLC and foreign-trade aggregates.
 - Useful for verifying historical contract codes, dates and daily volume totals, subject to account access.
 - It is one row per contract/day, not the underlying transaction-by-transaction feed. Do not count it as ticks.
+
+
+### Independent OBI archive audit (2026-12-14)
+
+The parent repo added a repeatable audit workflow and successfully ran it:
+- Workflow: https://github.com/tvu990034-create/data/actions/runs/49141868503
+- Metadata artifact: https://github.com/tvu990034-create/data/actions/runs/49141868503/artifacts/16686959022
+- Total matched rows: **7,904,081** across **862** observed dates and **46** monthly contracts/symbols.
+- Year summary:
+  | Year | Rows | Observed dates | Range |
+  |---|---:|---:|---|
+  | 2023 | 888,282 | 249 | 2023-01-03 – 2023-12-29 |
+  | 2024 | 983,308 | 250 | 2024-01-02 – 2024-12-31 |
+  | 2025 | 3,587,545 | 249 | 2025-01-02 – 2025-12-31 |
+  | 2026 | 2,444,946 | 114 | 2026-01-05 – 2026-06-23 (last day partial) |
+- Re-audit of the previously assumed gap **2025-04-29 to 2025-09-14** found **1,565,989 rows / 94 observed dates / 8 symbols**, with records in April, May, June, July, August and September 2025. It is not an empty period in this archive.
+- Data quality: zero null matched-price rows; **2,539,637 null matched-volume rows**. Volume semantics remain unresolved. Source timestamps are timezone-naive and require the upstream Asia/Ho_Chi_Minh assumption to be independently validated.
+- This is an observed-date audit, not an HNX-calendar coverage percentage. Do not call it 100% until each observed date is checked against the official HNX session calendar and contract continuity is verified.
+- The profile is metadata-only; it did not copy raw data into parent Git history.

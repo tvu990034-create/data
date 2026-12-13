@@ -315,3 +315,8 @@ DNSE's current official docs explicitly classify `marketId=DVX` as HNX derivativ
 ### Best newly found route for the 2020 tick gap: ICE HNX historical feed
 
 ICE's public HNX catalogue lists derivatives/futures coverage, history from February 2020, and tick-by-tick historical archives through ICE Consolidated History (up to 15 years of tick-by-tick Level 1/2/3 files). This is a paid/licensed provider lead, not a downloaded dataset. Before counting it, confirm VN30 index-futures contracts, expired-contract history, trade vs order-book event fields, and sample-day coverage with ICE. FireAnt separately documents actual VN30F1M matched-trade ticks but only about one week fits its 1m-tick AmiBroker cap. FIIN Group's 2020 VN30F API example is daily summary only, not ticks. Details are in [SOURCES.md](SOURCES.md).
+
+
+### OBI archive: verified interval correction
+
+The 2026-12-14 audit confirmed that the pinned AlgoTrade OBI archive already contains **1,565,989 matched rows over 94 observed dates from 2025-04-29 through 2025-09-14**. The earlier gap note was inaccurate and has been superseded. Overall the matched stream has 7,904,081 rows over 862 dates from 2023-01-03 to 2026-06-23. This still does not cover 2020–2022, and it is not proof of 100% HNX sessions. The archive's matched-volume field is null in 2,539,637 rows.

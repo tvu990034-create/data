@@ -25,7 +25,7 @@ The public AlgoTrade project repositories surfaced in search (including Group-11
 - 2020: still no public raw matched-trade VN30F archive verified.
 - 2021-01-01 through 2021-01-14: still absent from the Group7 candidate tape.
 - 2021-01-15 through 2023-12-20: Group7 event-level candidate rows exist, but source rights/timezone semantics remain unresolved; DeepMM overlaps heavily.
-- 2025-04-29 through 2025-09-14: remains an uncovered interval among the imported public trade sources.
+- 2025-04-29 through 2025-09-14: the pinned OBI archive contains 1,565,989 matched rows across 94 observed dates and 8 symbols. This corrects the earlier gap statement. Calendar completeness is still unverified.
 - 2025-09-15 through 2026-12-11: the current Hugging Face daily mirror is already imported.
 - 2026-06-23: the OBI archive's final session is partial; the later daily CSV mirror covers subsequent dates.
 
@@ -45,7 +45,7 @@ The additional search found one more downloadable event-level CSV, distinct from
 - SHA-256: `e36146273fccb7fe557601ccdabd511f0ef9b382eef3430cbe2f5b7771026f23`.
 - There is no upstream LICENSE file. The parent repo pins a submodule pointer and provides a local partition script, but does not copy the CSV into the public repo. Local year partitions are git-ignored pending permission/redistribution review.
 
-This adds an independently sourced candidate across part of 2021–2024, but it overlaps the existing Group7, DeepMM and OBI windows. Do not sum rows until an exact overlap/contract mapping audit is completed. It does not provide 2020 ticks or fill 2025-04-29–2025-09-14.
+This adds an independently sourced sparse candidate across part of 2021–2024, but it overlaps the existing Group7, DeepMM and OBI windows. Do not sum rows until an exact overlap/contract mapping audit is completed. It does not provide 2020 ticks. The OBI archive independently contains 94 observed dates in the 2025-04-29–2025-09-14 interval.
 
 
 ## Further AlgoTrade repository checks
@@ -110,3 +110,21 @@ https://help.fireant.vn/fireant-metakit/cac-loai-du-lieu/
 FIIN Group's public HNX derivatives endpoint shows a 2020 daily row for `VN30F2009` (2020-03-17) with matched price/volume and daily aggregate fields. It may help reconstruct a date/contract cross-check, but this is a daily summary endpoint, not individual tick events:
 https://datafeed.fiingroup.vn/api-giao-dich/phai-sinh/phai-sinh/phai-sinh-san-hnx
 
+
+
+## OBI archive audit correction — 2026-12-14
+
+A successful GitHub Actions audit downloaded and SHA-256-verified the pinned 542,962,104-byte archive, extracted it using dynamically discovered Parquet roots, and profiled the full `derivatives_matched` stream.
+
+- 7,904,081 rows across 862 observed dates and 46 symbols.
+- 2023: 888,282 rows / 249 dates.
+- 2024: 983,308 rows / 250 dates.
+- 2025: 3,587,545 rows / 249 dates.
+- 2026 through 2026-06-23: 2,444,946 rows / 114 dates (the final session is partial).
+- Crucially, **2025-04-29–2025-09-14 is not an empty gap in this archive**: 1,565,989 rows, 94 dates and 8 symbols; records appear in all six calendar months from April through September. First timestamp 2025-04-29 08:45:04.861316; last 2025-09-12 14:44:59.988362.
+- There are zero null matched prices but 2,539,637 null matched-volume values. Volume semantics remain unresolved.
+
+Workflow: https://github.com/tvu990034-create/data/actions/runs/49141868503  
+Metadata artifact: https://github.com/tvu990034-create/data/actions/runs/49141868503/artifacts/16686959022
+
+This corrects the earlier statement that the April–September 2025 window was missing. It does not prove 100% HNX sessions: date-level rows must still be compared to the authoritative exchange calendar, and 2020–2022 remain outside this archive.

@@ -33,12 +33,71 @@
       "local_download": true,
       "local_path": "data/external/algotrade-obi-data/",
       "partitioned_path": "data/{year}/algotrade_obi/",
-      "notes": "Pinned archive; 42 monthly files per stream; extracted archive about 703 MiB. Matched volume has 2,539,637 null rows; volume semantics unresolved. Do not infer quantity or redistribute without licence review. Upstream repository is pinned as a Git submodule pointer; large files require Git LFS pull. This does not mirror the data into the parent Git repository.",
+      "notes": "Pinned archive; 42 monthly files per stream; extracted archive about 703 MiB. Matched volume has 2,539,637 null rows; volume semantics unresolved. Do not infer quantity or redistribute without licence review. Upstream repository is pinned as a Git submodule pointer; large files require Git LFS pull. This does not mirror the data into the parent Git repository. Fresh local audit (2026-12-14): the archive contains 1,565,989 matched rows over 94 observed dates from 2025-04-29 to 2025-09-14; the previously reported interval gap is not empty. It records 7,904,081 matched rows over 862 dates total (2023-01-03 to 2026-06-23). This is not a 100% calendar claim; matched_volume is null in 2,539,637 rows.",
       "submodule": true,
       "submodule_path": "data/external/algotrade-obi-data",
       "submodule_revision": "5b7973e3bdbea1c599267ec77aa2dad934ed1242",
       "git_lfs_required": true,
-      "local_partition_command": "python scripts/partition_algotrade_obi.py --years 2023-2026"
+      "local_partition_command": "python scripts/partition_algotrade_obi.py --years 2023-2026",
+      "audit_date": "2026-12-14",
+      "audit_run_url": "https://github.com/tvu990034-create/data/actions/runs/49141868503",
+      "audited_matched_rows": 7904081,
+      "audited_distinct_dates": 862,
+      "audited_distinct_symbols": 46,
+      "audited_by_year": [
+        {
+          "year": 2023,
+          "rows": 888282,
+          "distinct_dates": 249,
+          "first": "2023-01-03",
+          "last": "2023-12-29",
+          "null_volume_rows": 357404
+        },
+        {
+          "year": 2024,
+          "rows": 983308,
+          "distinct_dates": 250,
+          "first": "2024-01-02",
+          "last": "2024-12-31",
+          "null_volume_rows": 368505
+        },
+        {
+          "year": 2025,
+          "rows": 3587545,
+          "distinct_dates": 249,
+          "first": "2025-01-02",
+          "last": "2025-12-31",
+          "null_volume_rows": 995433
+        },
+        {
+          "year": 2026,
+          "rows": 2444946,
+          "distinct_dates": 114,
+          "first": "2026-01-05",
+          "last": "2026-06-23",
+          "null_volume_rows": 818295
+        }
+      ],
+      "audited_target_interval": {
+        "from_inclusive": "2025-04-29",
+        "to_inclusive": "2025-09-14",
+        "rows": 1565989,
+        "distinct_dates": 94,
+        "distinct_symbols": 8,
+        "first_timestamp": "2025-04-29 08:45:04.861316",
+        "last_timestamp": "2025-09-12 14:44:59.988362",
+        "months_with_rows": [
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09"
+        ],
+        "interpretation": "The OBI archive does contain trades in the previously reported April–September 2025 interval. It is not an empty gap. 94 observed dates are not a verified 100% HNX session count."
+      },
+      "coverage_percentage": null,
+      "calendar_coverage_verified": false
     },
     {
       "id": "github_algotrade_deepmm_raw_2023",

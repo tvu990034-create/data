@@ -1,0 +1,74 @@
+{
+  "audit_date": "2026-12-14",
+  "run_url": "https://github.com/tvu990034-create/data/actions/runs/49141868503",
+  "artifact_url": "https://github.com/tvu990034-create/data/actions/runs/49141868503/artifacts/16686959022",
+  "source": "kotorii1/algotrade-obi-data",
+  "revision": "5b7973e3bdbea1c599267ec77aa2dad934ed1242",
+  "stream": "merged/derivatives_matched",
+  "rows": 7904081,
+  "distinct_dates": 862,
+  "distinct_symbols": 46,
+  "first_timestamp": "2023-01-03 08:45:05.220648",
+  "last_timestamp": "2026-06-23 13:15:34.386344",
+  "null_price_rows": 0,
+  "null_volume_rows": 2539637,
+  "volume_semantics": "unknown; do not infer or fill",
+  "timezone": "source timestamps naive; upstream assumes Asia/Ho_Chi_Minh",
+  "by_year": [
+    {
+      "year": 2023,
+      "rows": 888282,
+      "distinct_dates": 249,
+      "first": "2023-01-03",
+      "last": "2023-12-29",
+      "null_volume_rows": 357404
+    },
+    {
+      "year": 2024,
+      "rows": 983308,
+      "distinct_dates": 250,
+      "first": "2024-01-02",
+      "last": "2024-12-31",
+      "null_volume_rows": 368505
+    },
+    {
+      "year": 2025,
+      "rows": 3587545,
+      "distinct_dates": 249,
+      "first": "2025-01-02",
+      "last": "2025-12-31",
+      "null_volume_rows": 995433
+    },
+    {
+      "year": 2026,
+      "rows": 2444946,
+      "distinct_dates": 114,
+      "first": "2026-01-05",
+      "last": "2026-06-23",
+      "null_volume_rows": 818295
+    }
+  ],
+  "target_interval_audit": {
+    "from_inclusive": "2025-04-29",
+    "to_inclusive": "2025-09-14",
+    "rows": 1565989,
+    "distinct_dates": 94,
+    "distinct_symbols": 8,
+    "first_timestamp": "2025-04-29 08:45:04.861316",
+    "last_timestamp": "2025-09-12 14:44:59.988362",
+    "months_with_rows": [
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09"
+    ],
+    "interpretation": "The OBI archive does contain trades in the previously reported April–September 2025 interval. It is not an empty gap. 94 observed dates are not a verified 100% HNX session count."
+  },
+  "calendar_coverage_verified": false,
+  "coverage_percentage": null,
+  "licence": "not_verified",
+  "redistribution_rights": "not_verified",
+  "note": "Archive has been downloaded, SHA-256 verified, safely extracted and profiled by GitHub Actions. Raw archive stays outside the parent Git history. 2020–2022 remain unfilled by this source."
+}
