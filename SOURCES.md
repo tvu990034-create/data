@@ -116,7 +116,22 @@ The original source links remain useful for provenance and authorized re-downloa
 - The project explicitly keeps raw OHLCV distinct from the adjusted analytical series. Do not conflate this with the XNO continuous alias, with matched trade events, or with 1m OHLCV generated from ticks.
 - Not counted in coverage until the owner-provided files are actually obtained and independently profiled.
 
-## 10. Other documented but non-public sources
+## 10. GitHub submodule — tempusoneps VN30F1M OHLCV bars
+
+- Upstream: https://github.com/tempusoneps/vn-stock-data
+- Pinned upstream commit: `5c421d8e88eba9653e08c1ffb60fa0ace9d61040`
+- Local path: `data/bars/tempusoneps-vn-stock-data`
+- Files observed at this exact commit:
+  - `datasets/VN30F1M/VN30F1M_1m.csv`: 323,942 rows; 2018-08-13 09:00:00 to 2024-06-24 14:45:00; 16,316,112 bytes.
+  - `datasets/VN30F1M/VN30F1M_5m.csv`: 103,064 rows; 2018-08-13 09:00:00 to 2026-10-15 14:45:00; 5,330,965 bytes.
+  - `datasets/VN30F1M/VN30F1M_15m.csv`: 28,102 rows; 2018-08-13 09:00:00 to 2024-07-23 14:45:00; 1,449,348 bytes.
+- Combined: 455,108 OHLCV bars. Columns: `Date,Open,High,Low,Close,Volume`.
+- This is a continuous alias OHLCV dataset, not raw matched trades, not Level-1 quotes and not contract-specific execution history. Keep it separate from tick candidates and do not count it as raw tick coverage.
+- Upstream README documents broker providers DNSE, SSI, VPS and VNDirect and a sync interface, but the repository does not pin the broker source used for each existing CSV or the continuous-contract roll method.
+- No upstream LICENSE file was found. The submodule pointer links to the public source at a pinned commit; it does not establish redistribution rights.
+- Initialize using `git submodule update --init --recursive`.
+
+## 11. Other documented but non-public sources
 
 ### Additional AlgoTrade project references
 - [algotrade-education/Group14](https://github.com/algotrade-education/Group14) reports raw matched trades and volume from the private AlgoTrade PostgreSQL database for 2022-2025. It does not provide a public raw file or Drive link; credentials are required.
