@@ -132,10 +132,7 @@ jobs:
 
       - name: Validate and partition HieuQCao tick-event samples
         run: |
-          python scripts/partition_hieuqcao_sample.py \\
-            --input staging/hieuqcao/free.csv \\
-            --input staging/hieuqcao/free_2.csv \\
-            --output-root staging/hieuqcao_yearly --force
+          python scripts/partition_hieuqcao_sample.py --input staging/hieuqcao/free.csv --input staging/hieuqcao/free_2.csv --output-root staging/hieuqcao_yearly --force
 
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
