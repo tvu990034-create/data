@@ -1,0 +1,56 @@
+name: Sync public Hugging Face ticks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 10 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-hf.yml"
+      - "scripts/sync_hf.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vn30f1m-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Download newly published daily files
+        run: python scripts/sync_hf.py --root data --workers 4
+
+      - name: Validate archive
+        run: python scripts/validate.py --root data
+
+      - name: Commit new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new source files."
+            exit 0
+          fi
+          git commit -m "data: sync VN30F1M daily tick files"
+          git push
