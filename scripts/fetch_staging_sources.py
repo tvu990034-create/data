@@ -11,6 +11,14 @@ import requests
 
 
 GOOGLE_DRIVE_ID = "1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf"
+DRIVE_FOLDERS = {
+    # AlgoTrade public benchmark dataset used by deepmm; raw schema described
+    # as datetime, price, tickersymbol. Exact range must be inspected.
+    "deepmm-public": "1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY",
+    # Proto/FiboMarketMaker data folder. README describes matched, bid/ask and
+    # daily-close data for VN30F1M/F2M from 2022-01-01 to 2025-08-01.
+    "protomarketmaker": "181d7JcfHilIvviLgEuaDt2VqwZLYnYUF",
+}
 KAGGLE_URL = "https://www.kaggle.com/api/v1/datasets/download/khimduong/vn30-market-making"
 
 
@@ -20,6 +28,25 @@ def fetch_google_drive(destination: Path) -> None:
     if not output or not destination.exists() or destination.stat().st_size == 0:
         raise RuntimeError("Google Drive download failed or returned an empty file")
     print(f"Saved candidate source to {destination}")
+
+
+def fetch_drive_folder(source_name: str, destination: Path) -> None:
+    folder_id = DRIVE_FOLDERS[source_name]
+    destination.mkdir(parents=True, exist_ok=True)
+    url = f"https://drive.google.com/drive/folders/{folder_id}"
+    downloaded = gdown.download_folder(
+        url=url,
+        output=str(destination),
+        quiet=False,
+        use_cookies=False,
+        remaining_ok=True,
+    )
+    if not downloaded:
+        raise RuntimeError(
+            f"Google Drive folder download failed for {source_name}; "
+            "the folder may no longer be public or may require confirmation."
+        )
+    print(f"Saved unverified candidate folder to {destination}")
 
 
 def fetch_kaggle(destination: Path) -> None:
@@ -49,12 +76,25 @@ def fetch_kaggle(destination: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", required=True, choices=["google-drive", "kaggle"])
+    parser.add_argument(
+        "--source",
+        required=True,
+        choices=[
+            "google-drive",
+            "deepmm-public-drive",
+            "protomarketmaker-drive",
+            "kaggle",
+        ],
+    )
     parser.add_argument("--staging", type=Path, default=Path("staging"))
     args = parser.parse_args()
 
     if args.source == "google-drive":
         fetch_google_drive(args.staging / "algotrade_group7" / "source_download")
+    elif args.source == "deepmm-public-drive":
+        fetch_drive_folder("deepmm-public", args.staging / "algotrade_deepmm_public_drive")
+    elif args.source == "protomarketmaker-drive":
+        fetch_drive_folder("protomarketmaker", args.staging / "algotrade_protomarketmaker_drive")
     else:
         fetch_kaggle(args.staging / "kaggle" / "khimduong-vn30-market-making.zip")
     return 0
