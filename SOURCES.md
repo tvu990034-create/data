@@ -60,7 +60,31 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
 - License and independent provenance are not stated in the publishing repository.
 - Mirror policy: download to ignored staging/ only. The source's claimed date range is not treated as validated until file timestamps are inspected.
 
-## 6. Other documented but non-public sources
+## 6. Additional Google Drive candidates — local staging only
+
+### AlgoTrade DeepMM public benchmark folder
+- Folder: https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY
+- Linked by [algotrade-plutus/deepmm](https://github.com/algotrade-plutus/deepmm).
+- Its dataset guide describes raw `datetime,price,tickersymbol` records in `train.csv`, `test.csv`, and `val.csv`. The public GitHub copy's train/val samples cover 2023-01-03 to 2023-12-29, but the Drive folder could differ or contain additional partitions.
+- Exact full-folder dates, duplicates, and licence are not yet verified. Download to ignored staging only.
+
+### AlgoTrade Proto/FiboMarketMaker data folder
+- Folder: https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF
+- Linked by [algotrade-plutus/FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker), [algotrade-plutus/ProtoMarketMaker](https://github.com/algotrade-plutus/ProtoMarketMaker), and [hdkhoaapcs22/CS408-22125009-22125038-Mean-Reversion](https://github.com/hdkhoaapcs22/CS408-22125009-22125038-Mean-Reversion).
+- The Fibo project claims 2022-01-01 to 2025-08-01 and describes tick/matched data, bid/ask and daily close for VN30F1M and VN30F2M. The exact files may include derived/resampled data; profile before classifying as raw ticks.
+- Licence and original market-data redistribution rights are not stated. Download to ignored staging only.
+
+Commands:
+
+```bash
+python scripts/fetch_staging_sources.py --source deepmm-public-drive
+python scripts/fetch_staging_sources.py --source protomarketmaker-drive
+python scripts/profile_staging.py --root staging --out staging/profile.json
+```
+
+The profile report is an investigation aid, not a coverage certificate. Verify raw event semantics, contract symbols, timezone, duplicates, and HNX session coverage before importing.
+
+## 7. Other documented but non-public sources
 
 - AlgoTrade database projects document VN30F1M trade/tick extraction from private PostgreSQL tables such as quote.matched and quote.futurecontractcode. These are not public raw archives and require authorized database access.
 - Example project describing tick data from 2021-06-01 to 2024-12-31: https://github.com/algotrade-plutus/Intraday-Momentum
