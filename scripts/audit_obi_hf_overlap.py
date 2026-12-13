@@ -39,6 +39,11 @@ def audit(raw_root: Path, hf_root: Path, output: Path) -> dict[str, Any]:
 
     con = duckdb.connect(database=":memory:")
     try:
+        con.execute("SET threads=2")
+        con.execute("SET preserve_insertion_order=false")
+        con.execute("SET memory_limit='8GB'")
+        con.execute("SET temp_directory='/tmp/duckdb-obi-hf-overlap'")
+        con.execute("SET max_temp_directory_size='30GB'")
         con.execute(
             f"""
             CREATE TEMP VIEW hf AS
@@ -136,34 +141,6 @@ def audit(raw_root: Path, hf_root: Path, output: Path) -> dict[str, Any]:
             """
         ).fetchone()[0]
 
-        by_contract = con.execute(
-            """
-            SELECT h.symbol, h.hf_rows, COALESCE(o.obi_rows, 0) AS obi_rows,
-                   COALESCE(m.match_keys, 0) AS exact_timestamp_symbol_price_keys
-            FROM (
-              SELECT symbol, COUNT(*) AS hf_rows
-              FROM hf
-              WHERE CAST(ts AS DATE) BETWEEN DATE '2025-09-15' AND DATE '2026-06-23'
-              GROUP BY 1
-            ) h
-            LEFT JOIN (
-              SELECT symbol, COUNT(*) AS obi_rows FROM obi GROUP BY 1
-            ) o USING (symbol)
-            LEFT JOIN (
-              SELECT symbol, COUNT(*) AS match_keys FROM (
-                SELECT DISTINCT ts, symbol, price FROM hf
-                WHERE CAST(ts AS DATE) BETWEEN DATE '2025-09-15' AND DATE '2026-06-23'
-                  AND ts IS NOT NULL AND symbol <> '' AND price IS NOT NULL
-              ) h
-              INNER JOIN (
-                SELECT DISTINCT ts, symbol, price FROM obi WHERE price IS NOT NULL
-              ) o USING (ts, symbol, price)
-              GROUP BY 1
-            ) m USING (symbol)
-            ORDER BY 1
-            """
-        ).fetchall()
-
         result = {
             "audit": "exact event-key overlap diagnostic",
             "hf_root": str(hf_root),
@@ -199,15 +176,7 @@ def audit(raw_root: Path, hf_root: Path, output: Path) -> dict[str, Any]:
                 round(int(exact_keys) / int(obi_keys), 8) if obi_keys else None
             ),
             "exact_timestamp_symbol_price_volume_keys": int(hf_full_keys),
-            "by_contract": [
-                {
-                    "symbol": str(row[0]),
-                    "hf_rows": int(row[1]),
-                    "obi_rows": int(row[2]),
-                    "exact_timestamp_symbol_price_keys": int(row[3]),
-                }
-                for row in by_contract
-            ],
+            "by_contract": "omitted to keep the overlap audit within bounded memory",
             "interpretation": [
                 "Exact timestamp+contract+price overlap is a duplicate indicator, not a unique exchange execution ID.",
                 "Do not sum source row counts; keep source files separate until contract, timezone and event semantics are confirmed.",
