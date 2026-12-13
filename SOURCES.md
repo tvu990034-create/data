@@ -346,3 +346,22 @@ The parent repo added a repeatable audit workflow and successfully ran it:
 - Combined: **10,258 rows over 6 observed dates**, schema `datetime,tickersymbol,price,volume`, contract `VN30F2501`.
 - These files are event-like (microsecond timestamps), but they are very small samples and the project does not state whether they are complete session exports. Treat them as sparse samples only. Do not count them as full tick coverage or merge with OBI/Group7/SearchingTA without an overlap audit.
 - The parent repo includes a local partitioner at `scripts/partition_hieuqcao_sample.py`. It writes source-separated, git-ignored CSV.GZ files under `data/2024/tick_candidates/hieuqcao_sample/` and `data/2025/tick_candidates/hieuqcao_sample/`.
+
+
+## 22. AlgoTrade-Plutus PostLOBI — committed monthly HERMES matched-trade Parquet (2021–2026; profile pending)
+
+- Repository: https://github.com/algotrade-plutus/PostLOBI
+- Pinned revision: `a12ff80bada3f48dc251eaec37913d3d9f1f0dab`
+- Stream: `HERMES_DATA_ROOT/merged/derivatives_matched/month=YYYY-MM.parquet`
+- The public Git tree contains **66 monthly Parquet blobs / 78,697,055 bytes** from 2021-01 through 2026-06:
+  - 2021: 12 monthly files
+  - 2022: 12
+  - 2023: 12
+  - 2024: 12
+  - 2025: 12
+  - 2026: 6
+- Note: the 2021-01 file is only 1,326 bytes and may be schema-only/empty. File names alone do not establish any observed tick rows.
+- The README describes the study itself as using order-book data from 2023-01 to 2026-06, but the repository tree also contains earlier monthly `derivatives_matched` Parquets. These earlier files are being downloaded from the pinned commit, verified against their Git blob SHA-1 and profiled by day/month/year before deciding whether they add genuine 2021–2022 matched trades.
+- **Likely source overlap:** 2023-01 through 2026-06 may duplicate the existing OBI archive's HERMES data. Do not add row counts until exact event-key or source-hash comparison is performed.
+- No upstream LICENSE file was found. Raw Parquet is not mirrored in this parent repo; local downloads go to ignored `staging/postlobi/` and only metadata profiles are uploaded as Actions artifacts.
+- Source inventory: [POSTLOBI matched Parquet manifest](POSTLOBI_MATCHED_MANIFEST_2026-12-14.json). Workflow: [Audit PostLOBI matched history](../.github/workflows/audit-postlobi-matched.yml).
