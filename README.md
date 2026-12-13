@@ -11,14 +11,14 @@ This repository separates canonical daily trade-tick files, raw/event-level cand
 | Google Drive: AlgoTrade Group7 | 2021-01-15 to 2023-12-20 | 2,147,855 timestamped price/quantity events; 687 dates | Committed as candidate rows; 97,705 rows lack quantity; licence unknown |
 | GitHub/Drive: AlgoTrade DeepMM | 2023-01-03 to 2023-12-29 | 760,180 timestamped price/contract events | Committed as candidate rows; 93.36% of its exact keys overlap Group7; licence unknown |
 | Google Drive: FiboMarketMaker | 2022 + 2024-01-02 to 2025-04-28 | 3,176,022 quote-enriched event rows, F1M/F2M | Committed under quote_state, not matched ticks; 9 invalid price values; licence unknown |
-| 2020 | No verifiable public raw VN30F tick source identified in this research pass | — | Missing |
-| Kaggle: khimduong/vn30-market-making | Reported 2024-01-02 to 2025-04-28 | 1,562,136 quote-bearing ticks reported by another research repo | Likely overlaps FiboMarketMaker Drive; not separately imported |
+| 2020 | No public raw matched-trade tick source found | 60,378 one-minute OHLCV bars from `tempusoneps/vn-stock-data` (supplement, not ticks) | Bars source pinned by commit; local-only because licence is not declared |
+| Kaggle: khimduong/vn30-market-making | Reported 2024-01-02 to 2025-04-28 | 1,562,136 quote-bearing rows reported elsewhere | Matches FiboMarketMaker Drive source files by SHA-256; not counted twice |\n| GitHub: tempusoneps/vn-stock-data | 2018-08-13 to 2024-06-24 | 323,942 one-minute OHLCV bars; 2020 has 60,378 bars | Supplemental local-only bars, not tick data; licence not declared |
 
 The Group7, DeepMM and FiboMarketMaker candidates were downloaded, year/month partitioned and committed on 2026-12-13. File-level counts and SHA-256 hashes are in [CANDIDATE_MANIFEST.csv](data/CANDIDATE_MANIFEST.csv); [CANDIDATE_IMPORT_REPORT.json](data/CANDIDATE_IMPORT_REPORT.json) records the overlap audit; [CANDIDATE_VALIDATION.json](data/CANDIDATE_VALIDATION.json) records validation warnings. Source licences are not stated, so these are research candidates, not a declaration of redistribution rights.
 
 The larger AlgoTrade archive was profiled by a separate public research project and is pinned as the `data/external/algotrade-obi-data` Git submodule at revision `5b7973e3bdbea1c599267ec77aa2dad934ed1242`. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The archive itself is not mirrored into this repository; use Git LFS and the local partitioner below.
 
-**100% coverage is not established.** Candidate events are observed from 2021-01-15 through 2025-04-28, with the separate Hugging Face daily mirror covering 2025-09-15 through 2026-12-11. The full 2020 raw-tick year is unresolved, and 2025-04-29 to 2025-09-14 remains a known gap among currently imported sources. Event sources overlap and have not been de-duplicated by exchange execution ID; every session must be compared with an authoritative HNX calendar before coverage is claimed.
+**100% tick coverage is not established.** No public raw matched-trade source for 2020 has been verified. Group7 events begin 2021-01-15; the pinned AlgoTrade OBI archive runs 2023-01-03 to a partial 2026-06-23 session; the daily HF mirror covers 2025-09-15 to 2026-12-11. The 2025-04-29 to 2025-09-14 interval remains a gap among the imported sources. Separately, one-minute OHLCV bars extend back to 2018-08-13 and cover all of 2020, but bars do not count as tick coverage.
 
 
 ## Latest import (verified)
@@ -91,6 +91,30 @@ data/2025/VN30F2509_20250915.csv.gz
 data/2026/VN30F...._20260102.csv.gz
 ```
 
+
+
+## Additional 1-minute OHLCV history (not ticks)
+
+A separate public GitHub source has 323,942 VN30F1M one-minute OHLCV bars from 2018-08-13 09:00 to 2024-06-24 14:45. The inspected file had zero duplicate timestamps and zero invalid OHLCV rows:
+
+| Year | 1m bars | Observed dates |
+|---|---:|---:|
+| 2018 | 23,804 | 98 |
+| 2019 | 60,547 | 250 |
+| 2020 | 60,378 | 249 |
+| 2021 | 60,654 | 250 |
+| 2022 | 60,488 | 249 |
+| 2023 | 30,615 | 126 |
+| 2024 | 27,456 | 113 |
+
+The source repository does not declare a licence. The importer therefore downloads to ignored local storage and creates separate year partitions under `data/YYYY/bars_1m/tempusoneps/`; these files are not committed and must not be counted as raw tick coverage.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/fetch_partition_vn30f_1m_bars.py
+```
+
+Source is pinned to commit `68f03b8398516b57414a18da5aebe8ae7c079a82` in [SOURCES.md](SOURCES.md). The importer verifies the source byte count, row count, date range, CSV schema, OHLCV validity and duplicate timestamps before partitioning.
 
 ## Expanded raw archive: AlgoTrade 2023–2026
 
