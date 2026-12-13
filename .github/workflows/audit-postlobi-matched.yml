@@ -8,7 +8,9 @@ on:
       - "sources/POSTLOBI_MATCHED_MANIFEST_2026-12-14.json"
       - "scripts/fetch_postlobi_matched.py"
       - "scripts/profile_postlobi_matched.py"
+      - "scripts/audit_postlobi_group7_overlap.py"
       - "tests/test_postlobi_profile.py"
+      - "tests/test_postlobi_group7_overlap.py"
       - ".github/workflows/audit-postlobi-matched.yml"
 
 permissions:
@@ -37,7 +39,7 @@ jobs:
       - name: Compile and test PostLOBI audit utilities
         run: |
           python -m compileall -q scripts
-          python -m unittest tests.test_postlobi_profile -v
+          python -m unittest tests.test_postlobi_profile tests.test_postlobi_group7_overlap -v
 
       - name: Download and verify pinned PostLOBI matched Parquet files
         run: python scripts/fetch_postlobi_matched.py --workers 4 --root staging/postlobi
