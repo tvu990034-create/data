@@ -48,6 +48,7 @@ data/
   external/
   YYYY/algotrade_obi/
 scripts/
+  profile_staging.py
   sync_hf.py
   validate.py
   fetch_staging_sources.py
@@ -117,8 +118,20 @@ python scripts/fetch_staging_sources.py --source kaggle
 
 These downloads go under `staging/`, which is excluded from Git. Do not move them into the public archive until their license, provenance, exact timestamp coverage, and data schema have been checked.
 
-- Google Drive file ID: `1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf`, linked by [algotrade-education/Group7](https://github.com/algotrade-education/Group7).
+- Group7 direct Google Drive file: `1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf`, linked by [algotrade-education/Group7](https://github.com/algotrade-education/Group7). Its README describes a tick-level file later resampled to 1-minute bars.
+- DeepMM public benchmark folder: [Google Drive](https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY); README describes raw `datetime,price,tickersymbol` data, exact dates and overlap still unverified.
+- Proto/FiboMarketMaker folder: [Google Drive](https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF); the project describes VN30F1M/F2M tick/matched/bid-ask data from 2022-01-01 to 2025-08-01.
 - Kaggle dataset: [khimduong/vn30-market-making](https://www.kaggle.com/datasets/khimduong/vn30-market-making).
+
+Download the two Drive folders and inspect their contents in ignored staging (no files are published automatically):
+
+```bash
+python scripts/fetch_staging_sources.py --source deepmm-public-drive
+python scripts/fetch_staging_sources.py --source protomarketmaker-drive
+python scripts/profile_staging.py --root staging --out staging/profile.json
+```
+
+The profiler reports row counts, timestamp ranges, distinct dates/contracts, schema, and a rough timestamp-gap classification. Review its output before deciding which files are raw ticks; minute OHLC files are explicitly classified as bars, not ticks.
 
 ## Data integrity rules
 
