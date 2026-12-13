@@ -1,6 +1,6 @@
 # VN30F1M Tick Data (2020–2026)
 
-This repository is a year-partitioned archive of raw VN30 index-futures trade/tick data. Original source files are kept compressed and are not synthetically interpolated, resampled, or backfilled.
+This repository separates canonical daily trade-tick files, raw/event-level candidate imports, quote-enriched market-state candidates, and optional OHLCV bars. Original source fields and contract symbols are preserved; source families are not silently merged or resampled into one tape.
 
 ## Current verified public coverage
 
@@ -8,17 +8,17 @@ This repository is a year-partitioned archive of raw VN30 index-futures trade/ti
 |---|---|---|---|
 | Hugging Face: kotorii1/algotrade-obi-data | 2023-01-03 to 2026-06-23 (last complete common session 2026-06-22) | 7,904,081 matched trades + 69,847,631 order-book rows + 80,731,171 order-book-size rows | 542,962,104-byte archive pinned by SHA-256; local download only because redistribution rights are unverified |
 | Hugging Face: smtrading/VN30F1M_CSV | 2025-09-15 onward; the companion viewer currently shows records through 2026-12-11 | Trade-level: DateTime, Volume, Price, MarketOrderType | Dataset page declares Apache-2.0; underlying exchange/vendor rights still need independent confirmation |
-| Google Drive: AlgoTrade FiboMarketMaker | 2022-01-04 to 2025-04-28 (two separate blocks) | F1M: 1,173,837 rows in 2022 + 1,562,410 rows in 2024–2025; enriched with best bid/ask | Downloaded and profiled; derived/forward-filled fields; licence unknown; staging-only |
-| Google Drive: AlgoTrade Group7 | 2021-01-15 to 2023-12-20 | 2,147,855 rows; datetime, contract, price, quantity; 687 observed dates | Downloaded and profiled; licence unknown; staging-only |
+| Google Drive: AlgoTrade Group7 | 2021-01-15 to 2023-12-20 | 2,147,855 timestamped price/quantity events; 687 dates | Committed as candidate rows; 97,705 rows lack quantity; licence unknown |
+| GitHub/Drive: AlgoTrade DeepMM | 2023-01-03 to 2023-12-29 | 760,180 timestamped price/contract events | Committed as candidate rows; 93.36% of its exact keys overlap Group7; licence unknown |
+| Google Drive: FiboMarketMaker | 2022 + 2024-01-02 to 2025-04-28 | 3,176,022 quote-enriched event rows, F1M/F2M | Committed under quote_state, not matched ticks; 9 invalid price values; licence unknown |
 | 2020 | No verifiable public raw VN30F tick source identified in this research pass | — | Missing |
-| GitHub: AlgoTrade DeepMM | 2023-01-03 to 2023-12-29 | 760,180 rows across train/validation; timestamp, price, contract | Linked by submodule; overlaps other 2023 sources; licence unknown |
-| Kaggle: khimduong/vn30-market-making | Reported 2024-01-02 to 2025-04-28 | 1,562,136 quote-bearing ticks reported by another research repo | Potentially overlaps FiboMarketMaker Drive file (1,562,410 rows); staging-only until compared |
+| Kaggle: khimduong/vn30-market-making | Reported 2024-01-02 to 2025-04-28 | 1,562,136 quote-bearing ticks reported by another research repo | Likely overlaps FiboMarketMaker Drive; not separately imported |
 
-The Group7 and FiboMarketMaker Google Drive folders were downloaded and parsed in a GitHub Actions probe on 2026-12-13. Exact row counts, schemas, timestamp ranges and contract counts are recorded in [the machine-readable profile](data/profiles/drive_tick_candidates_2026-12-13.json). The Kaggle source reports a nearly identical 2024–2025 range and date count to the FiboMarketMaker Drive file, so these must not be added together without event-level deduplication. See SOURCES.md for source lineage and caveats.
+The Group7, DeepMM and FiboMarketMaker candidates were downloaded, year/month partitioned and committed on 2026-12-13. File-level counts and SHA-256 hashes are in [CANDIDATE_MANIFEST.csv](data/CANDIDATE_MANIFEST.csv); [CANDIDATE_IMPORT_REPORT.json](data/CANDIDATE_IMPORT_REPORT.json) records the overlap audit; [CANDIDATE_VALIDATION.json](data/CANDIDATE_VALIDATION.json) records validation warnings. Source licences are not stated, so these are research candidates, not a declaration of redistribution rights.
 
 The larger AlgoTrade archive was profiled by a separate public research project. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The data is hosted upstream on Hugging Face and is materialized locally by the scripts below, not copied into this public repository.
 
-**100% coverage is not established.** The public Drive profile now provides trade/quote-event candidates from 2021-01-15 through 2025-04-28, and Hugging Face provides larger tick archives across 2023-2026. There are still known date gaps (including 2025-04-29 to 2025-09-14) and the entire 2020 raw-tick year is unresolved. The sources also overlap; all events need deduplication and every session must be compared with the HNX calendar before coverage is claimed.
+**100% coverage is not established.** Candidate events are observed from 2021-01-15 through 2025-04-28, with the separate Hugging Face daily mirror covering 2025-09-15 through 2026-12-11. The full 2020 raw-tick year is unresolved, and 2025-04-29 to 2025-09-14 remains a known gap among currently imported sources. Event sources overlap and have not been de-duplicated by exchange execution ID; every session must be compared with an authoritative HNX calendar before coverage is claimed.
 
 
 ## Latest import (verified)
@@ -31,7 +31,20 @@ The initial Hugging Face mirror has been committed to `main`:
 | 2026 | 231 | 21,893,178 | 2026-01-05 to 2026-12-11 |
 | **Total** | **305** | **28,570,664** | **2025-09-15 to 2026-12-11** |
 
-The archive validator passed for all imported Hugging Face files. These counts describe files currently committed to Git, not all discovered data. Earlier Drive candidates are profile-only and remain in local staging because redistribution rights are unverified. The additional 2023–2026 AlgoTrade raw archive can be materialized locally using the instructions below.
+The archive validator passed for all imported Hugging Face files. These counts describe the canonical daily mirror only. Additional candidate partitions are committed separately under data/YYYY/tick_candidates/ and data/YYYY/quote_state/; their counts are shown below and must not be added to the canonical mirror as if all rows were independent. The additional 2023–2026 AlgoTrade Parquet archive can be materialized locally using the instructions below.
+
+## Imported candidate partitions (separate from the canonical daily mirror)
+
+| Source family | Rows | Interpretation / QA |
+|---|---:|---|
+| Group7 event tape | 2,147,855 | 2021–2023; datetime, contract, price, quantity; 97,705 missing quantity values |
+| DeepMM event tape | 760,180 | 2023; timestamp, price, contract; no quantity field |
+| FiboMarketMaker quote-state tape | 3,176,022 | 2022 and 2024–2025; bid/ask/spread fields; derived/forward-filled state, not pure matched trades |
+| **All candidate partitions** | **6,084,057** | **104 files; 9 invalid price values are flagged in quote-state files** |
+
+The Group7/DeepMM exact-key audit found 709,675 shared (timestamp, contract, normalized price) keys: 93.36% of DeepMM keys. Their exact-key union is 2,198,360, but that is only a duplicate indicator, not a guaranteed unique execution count because same-time, same-price executions may be distinct and source timezone semantics are unresolved.
+
+Files are kept source-separated under data/YYYY/tick_candidates/ and data/YYYY/quote_state/. See [the manifest](data/CANDIDATE_MANIFEST.csv), [the overlap/import report](data/CANDIDATE_IMPORT_REPORT.json), and [the validation report](data/CANDIDATE_VALIDATION.json). Licences for these Drive/GitHub sources are not stated; verify permission before commercial use or further redistribution. Exclude the nine invalid quote-state price rows from price-based analysis until resolved.
 
 ## Layout
 
@@ -96,7 +109,7 @@ python scripts/partition_algotrade_obi.py --years 2023-2026
 
 The script creates local files such as `data/2023/algotrade_obi/derivatives_matched.parquet`, `data/2024/algotrade_obi/derivatives_orderbook.parquet`, and a SHA-256 manifest at `data/MANIFEST_ALGOTRADE_OBI.csv`. It preserves actual contract symbols and does not create a synthetic continuous contract.
 
-For a second independent 2023 reference, `data/2023/algotrade-deepmm` is a Git submodule pointing to a public repository containing 760,180 raw price/timestamp/symbol events across 249 sessions. Initialize it with `git submodule update --init --recursive`. Its source licence is also not stated.
+The Git submodule `data/2023/algotrade-deepmm` points to the same DeepMM upstream dataset represented by the 760,180 candidate rows above; do not count it as an independent extra source. Initialize it with `git submodule update --init --recursive`. Its source licence is not stated.
 
 ## Automatic sync
 
