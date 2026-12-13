@@ -54,6 +54,8 @@ scripts/
   fetch_staging_sources.py
   download_algotrade_obi.py
   partition_algotrade_obi.py
+  dnse_list_contracts.py
+  dnse_fetch_ticks.py
 sources/
   catalog.json
 ```
@@ -106,6 +108,31 @@ python scripts/validate.py --root data
 ```
 
 The sync script only downloads files matching the daily contract/date naming convention from the Hugging Face dataset. Existing local files are not overwritten unless `--force` is passed.
+
+
+## DNSE direct historical trades API (credentialed probe / possible 2020+ supplement)
+
+DNSE documents a `GET /price/{symbol}/trades` endpoint with matched price, matched quantity, aggressor side and millisecond timestamp in GMT+7. The documented `from`–`to` interval may not exceed one day; responses can be paginated using `nextPageToken`. The docs do **not** guarantee that old data back to 2020 is retained, and the trade endpoint needs a concrete symbol/contract code — do not assume the `VN30F1M` alias is accepted.
+
+The API uses HMAC-SHA256 and requires both an API key and API secret. Set them only in your local shell; never commit them to `.env`, GitHub Actions, this repository, or a chat:
+
+```bash
+# Set these in your local shell, not in a tracked file.
+export DNSE_API_KEY="..."
+export DNSE_API_SECRET="..."
+
+# First determine which derivative contracts are visible to the API.
+python scripts/dnse_list_contracts.py
+
+# Probe a known, actual contract code for one day.
+python scripts/dnse_fetch_ticks.py --symbol <actual-contract-code> --start 2023-01-03 --end 2023-01-03
+
+# After confirming retention and historical symbol mapping, fetch date ranges
+# for each actual contract (the command accepts one symbol per run).
+python scripts/dnse_fetch_ticks.py --symbol <actual-contract-code> --start 2020-01-01 --end 2020-01-31
+```
+
+Raw response pages are stored in ignored `staging/dnse/YYYY/<symbol>/` files and hashed in a manifest. The downloader does not silently map expired contracts to a continuous symbol. First test whether the service returns any historical trades for older dates; empty responses can mean the code was not valid on that date or the provider has no retained history. DNSE's current docs do not state a 2020–2026 retention guarantee.
 
 ## Other candidate sources (not auto-published)
 
