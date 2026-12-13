@@ -11,3 +11,6 @@
 [submodule "data/minute_price/algotrade-group9"]
 	path = data/minute_price/algotrade-group9
 	url = https://github.com/thachnhb/group9.git
+[submodule "data/external/algotrade-searchingta"]
+	path = data/external/algotrade-searchingta
+	url = https://github.com/algotrade-plutus/SearchingTA.git
