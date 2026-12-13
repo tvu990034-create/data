@@ -325,3 +325,8 @@ The 2026-12-14 audit confirmed that the pinned AlgoTrade OBI archive already con
 ### HieuQCao public sample (not full coverage)
 
 A further public GitHub candidate contains 10,258 VN30F2501 event-like rows across six sessions (2024-12-30, 2024-12-31 and 2025-01-02, 03, 06, 07). It is excluded from coverage because it is a small sample with no provenance/completeness statement and no upstream LICENSE file. Its source is pinned in [the catalog](sources/catalog.json); see [SOURCES.md](SOURCES.md).
+
+
+### New 2021–2022 candidate: PostLOBI HERMES matched Parquet
+
+A newly found public GitHub tree contains 66 monthly `derivatives_matched` Parquet files from 2021-01 to 2026-06 (78.7 MB). It may be the first material source for the earlier 2021–2022 period, but its actual rows are not assumed from filenames. The repo pins all 66 Git blob hashes, downloads each file into ignored staging, verifies each SHA-1, and profiles real rows by day/month/year. 2023–2026 likely overlap the existing OBI archive and will not be double-counted. The upstream has no LICENSE, so raw Parquet is not mirrored.
