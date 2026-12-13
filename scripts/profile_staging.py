@@ -61,10 +61,8 @@ def parse_datetime(value: str) -> datetime | None:
     return None
 
 
-def profile_stream(stream: TextIO, source_name: str) -> dict:
-    reader = csv.DictReader(stream, delimiter=None)
-    # Delimiter sniffing is performed from header line when DictReader doesn't
-    # expose a safe delimiter. The caller passes a CSV stream; default comma.
+def profile_stream(stream: TextIO, source_name: str, delimiter: str = ",") -> dict:
+    reader = csv.DictReader(stream, delimiter=delimiter)
     if not reader.fieldnames:
         return {"source": source_name, "error": "missing CSV header"}
     columns = reader.fieldnames
@@ -151,7 +149,7 @@ def profile_path(path: Path) -> list[dict]:
                         except csv.Error:
                             delimiter = ","
                         content.seek(0)
-                        result = profile_stream(csv.DictReader(content, delimiter=delimiter), f"{path}!{name}")
+                        result = profile_stream(content, f"{path}!{name}", delimiter=delimiter)
                         results.append(result)
         return results
 
@@ -167,8 +165,7 @@ def profile_path(path: Path) -> list[dict]:
         except csv.Error:
             delimiter = ","
         stream.seek(0)
-        reader = csv.DictReader(stream, delimiter=delimiter)
-        results.append(profile_stream(reader, str(path)))
+        results.append(profile_stream(stream, str(path), delimiter=delimiter))
     return results
 
 
