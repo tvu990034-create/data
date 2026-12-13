@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-12-13",
+  "instrument": "VN30 index futures front-month (VN30F1M continuous alias only where explicitly identified by source)",
+  "target_range": {
+    "start": "2020-01-01",
+    "end": "2026-12-31"
+  },
+  "coverage_claim": "not_complete",
+  "sources": [
+    {
+      "id": "hf_smtrading_vn30f1m_csv",
+      "kind": "trade_ticks",
+      "url": "https://huggingface.co/datasets/smtrading/VN30F1M_CSV",
+      "viewer_url": "https://huggingface.co/datasets/smtrading/VN30F1M/viewer",
+      "observed_start": "2025-09-15",
+      "observed_end": "2026-12-11",
+      "fields": ["DateTime", "Volume", "Price", "MarketOrderType"],
+      "declared_license": "Apache-2.0",
+      "auto_sync": true,
+      "mirror_path": "data/{year}/",
+      "notes": "Daily compressed CSV files. Viewer date range is the latest observed range at research time. Confirm underlying exchange/vendor redistribution terms."
+    },
+    {
+      "id": "kaggle_khimduong_vn30_market_making",
+      "kind": "quote_bearing_ticks",
+      "url": "https://www.kaggle.com/datasets/khimduong/vn30-market-making",
+      "observed_start": "2024-01-02",
+      "observed_end": "2025-04-28",
+      "reported_rows": 1562136,
+      "reported_trading_days": 319,
+      "license": "unknown",
+      "auto_sync": false,
+      "staging_only": true,
+      "notes": "Reported in vinhqdang/quantitative_trading; raw file is not independently inspected; provenance and license not verified."
+    },
+    {
+      "id": "google_drive_algotrade_group7",
+      "kind": "trade_ticks",
+      "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
+      "project_url": "https://github.com/algotrade-education/Group7",
+      "claimed_start": "2021-01-01",
+      "claimed_end": "2023-12-31",
+      "license": "unknown",
+      "auto_sync": false,
+      "staging_only": true,
+      "notes": "Project describes in-sample years 2021-2022 and out-of-sample 2023. Exact tick timestamps must be validated from the downloaded file."
+    },
+    {
+      "id": "algotrade_private_database",
+      "kind": "trade_ticks_and_order_book",
+      "url": "https://github.com/algotrade-plutus/Intraday-Momentum",
+      "observed_start": "2021-06-01",
+      "observed_end": "2024-12-31",
+      "license": "not_publicly_available",
+      "auto_sync": false,
+      "staging_only": true,
+      "notes": "Project describes collection from a private database; raw database records are not included in the repository."
+    }
+  ],
+  "uncovered_years_or_periods": [
+    "2020",
+    "2021-01-01 through 2021-05-31",
+    "2024 periods outside the candidate Kaggle archive",
+    "2025-04-29 through 2025-09-14",
+    "Any session missing from the daily source files"
+  ]
+}
