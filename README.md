@@ -18,7 +18,7 @@ The Group7 and FiboMarketMaker Google Drive folders were downloaded and parsed i
 
 The larger AlgoTrade archive was profiled by a separate public research project. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The data is hosted upstream on Hugging Face and is materialized locally by the scripts below, not copied into this public repository.
 
-**100% coverage is not established.** The 2020–2022 tick period remains unresolved. For 2023–2026, the archive provides substantial matched-trade and order-book coverage, but a full 100% claim still requires checking all sessions against an authoritative HNX calendar and validating missing/duplicate sessions and contract rollovers.
+**100% coverage is not established.** The public Drive profile now provides trade/quote-event candidates from 2021-01-15 through 2025-04-28, and Hugging Face provides larger tick archives across 2023-2026. There are still known date gaps (including 2025-04-29 to 2025-09-14) and the entire 2020 raw-tick year is unresolved. The sources also overlap; all events need deduplication and every session must be compared with the HNX calendar before coverage is claimed.
 
 
 ## Latest import (verified)
@@ -31,7 +31,7 @@ The initial Hugging Face mirror has been committed to `main`:
 | 2026 | 231 | 21,893,178 | 2026-01-05 to 2026-12-11 |
 | **Total** | **305** | **28,570,664** | **2025-09-15 to 2026-12-11** |
 
-The archive validator passed for all imported files. These counts describe dates actually present in the source, not the percentage of all HNX trading sessions. The additional 2023–2026 AlgoTrade raw archive can be materialized locally using the instructions below; 2020–2022 remain the main unresolved tick-data gap.
+The archive validator passed for all imported Hugging Face files. These counts describe files currently committed to Git, not all discovered data. Earlier Drive candidates are profile-only and remain in local staging because redistribution rights are unverified. The additional 2023–2026 AlgoTrade raw archive can be materialized locally using the instructions below.
 
 ## Layout
 
