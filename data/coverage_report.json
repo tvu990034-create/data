@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-13T16:25:19Z",
+  "generated_at_utc": "2026-12-13T16:33:52Z",
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "Public sources now yield observed event data from 2021-01-15 through 2026-12-11, but not continuously and not yet proven 100% against the HNX calendar. The 2020 year remains empty. 2025-04-29 to 2025-09-14 is a known gap among currently verified files. Sources overlap, especially 2022 and 2023, and must be deduplicated before row counts are combined.",
+  "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar.",
   "years": {
     "2020": {
       "files": 0,
@@ -62,80 +62,5 @@
       "status": "data_present"
     }
   },
-  "errors": [],
-  "external_sources": {
-    "google_drive_algotrade_group7": {
-      "status": "downloaded_and_profiled_staging_only",
-      "rows": 2147855,
-      "first_event": "2021-01-15T10:29:55.249470",
-      "last_event": "2023-12-20T14:45:16.676452",
-      "distinct_dates": 687,
-      "distinct_contracts": 36,
-      "fields": [
-        "datetime",
-        "tickersymbol",
-        "price",
-        "quantity"
-      ],
-      "bad_datetime_rows": 0,
-      "license": "unknown"
-    },
-    "google_drive_algotrade_deepmm": {
-      "status": "downloaded_and_profiled_staging_only_duplicate_of_submodule",
-      "rows": 760180,
-      "first_event": "2023-01-03T08:45:05.220648",
-      "last_event": "2023-12-29T14:45:50.527736",
-      "distinct_dates": 249,
-      "fields": [
-        "datetime",
-        "price",
-        "tickersymbol"
-      ],
-      "license": "unknown"
-    },
-    "google_drive_algotrade_protomarketmaker": {
-      "status": "downloaded_and_profiled_staging_only",
-      "f1m_2022": {
-        "rows": 1173837,
-        "dates": 249,
-        "first_event": "2022-01-04T09:00:04.456042",
-        "last_event": "2022-12-30T14:30:56.877804"
-      },
-      "f1m_2024_2025": {
-        "rows": 1562410,
-        "dates": 319,
-        "first_event": "2024-01-02T09:00:00.384371",
-        "last_event": "2025-04-28T14:30:52.419949"
-      },
-      "f2m_2022": {
-        "rows": 199400,
-        "dates": 249
-      },
-      "f2m_2024_2025": {
-        "rows": 240375,
-        "dates": 299
-      },
-      "kind": "quote_enriched_processed_event_tape",
-      "license": "unknown",
-      "duplicate_warning": "2024-2025 F1M has same period and date count as Kaggle candidate; likely overlap."
-    },
-    "algotrade_group14_private_db": {
-      "status": "private_source_no_public_export",
-      "raw_period": "2022-01-01 to 2025-12-31",
-      "fields": [
-        "quote.matched",
-        "quote.matchedvolume"
-      ],
-      "count_toward_public_archive": false
-    },
-    "algotrade_group17_1m": {
-      "status": "public_reference_bar_data_not_ticks",
-      "period": "2023-01-03 to 2026-04-24",
-      "rows": 196386,
-      "count_toward_tick_coverage": false
-    }
-  },
-  "profiles": {
-    "drive_tick_candidates": "data/profiles/drive_tick_candidates_2026-12-13.json"
-  }
+  "errors": []
 }
