@@ -13,7 +13,10 @@ from typing import Any
 
 import duckdb
 
-from profile_algotrade_obi_coverage import locate_raw_root
+try:
+    from scripts.profile_algotrade_obi_coverage import locate_raw_root
+except ImportError:
+    from profile_algotrade_obi_coverage import locate_raw_root
 
 
 def sql_string(value: str) -> str:
