@@ -1,0 +1,14 @@
+# Local staging for data with unresolved redistribution rights
+staging/
+*.part
+*.tmp
+
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.hf-cache/
