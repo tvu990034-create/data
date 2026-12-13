@@ -109,7 +109,8 @@ def partition_file(
                 finite_number(row["ask_price"], "ask_price", line_number)
                 finite_number(row["volume"], "volume", line_number)
 
-                if timestamp in seen_timestamps:
+                is_duplicate_timestamp = timestamp in seen_timestamps
+                if is_duplicate_timestamp:
                     duplicate_timestamps += 1
                 else:
                     seen_timestamps.add(timestamp)
@@ -120,9 +121,7 @@ def partition_file(
                 summary["dates"].add(parsed.date().isoformat())
                 summary["first_timestamp"] = summary["first_timestamp"] or timestamp
                 summary["last_timestamp"] = timestamp
-                summary["duplicate_timestamps"] += int(
-                    timestamp in seen_timestamps and timestamp in set()
-                )
+                summary["duplicate_timestamps"] += int(is_duplicate_timestamp)
                 row_count += 1
 
                 if year not in writers:
