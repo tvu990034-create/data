@@ -48,7 +48,10 @@ jobs:
             --root staging/postlobi \
             --output-dir staging/postlobi-profile
 
-      - name: Print verified coverage profile
+      - name: Audit PostLOBI and Group7 exact event overlap
+        run: python scripts/audit_postlobi_group7_overlap.py --postlobi-root staging/postlobi --candidate-root data --output staging/postlobi-profile/POSTLOBI_GROUP7_OVERLAP_AUDIT.json
+
+      - name: Print verified coverage and overlap profile
         run: |
           python - <<'PY'
           import json
@@ -60,6 +63,8 @@ jobs:
             "by_year": p["by_year"],
             "by_month": p["by_month"],
           }, indent=2))
+          o = json.loads(Path("staging/postlobi-profile/POSTLOBI_GROUP7_OVERLAP_AUDIT.json").read_text())
+          print(json.dumps({"postlobi_group7_overlap": o["by_year"], "totals": o["totals"]}, indent=2))
           PY
 
       - name: Upload metadata only (never upload raw market data)
