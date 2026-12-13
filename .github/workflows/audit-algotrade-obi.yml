@@ -1,0 +1,63 @@
+name: Audit AlgoTrade OBI tick coverage
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/profile_algotrade_obi_coverage.py"
+      - "scripts/download_algotrade_obi.py"
+      - ".github/workflows/audit-algotrade-obi.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-algotrade-obi-coverage
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Download and verify pinned OBI archive
+        run: python scripts/download_algotrade_obi.py --root staging/algotrade-obi-data
+
+      - name: Profile trade ticks by year, month and session
+        run: |
+          python scripts/profile_algotrade_obi_coverage.py \
+            --raw-root staging/algotrade-obi-data/unpacked/data/raw \
+            --output-dir staging/obi-profile
+
+      - name: Print critical gap audit
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("staging/obi-profile/OBI_TICK_COVERAGE_PROFILE.json").read_text())
+          print(json.dumps({
+            "overall": p["overall"],
+            "interval_audit": p["interval_audit"],
+            "by_year": p["by_year"],
+          }, indent=2))
+          PY
+
+      - name: Upload metadata only (no raw market data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: algotrade-obi-coverage-audit
+          path: staging/obi-profile/
+          if-no-files-found: error
+          retention-days: 30
