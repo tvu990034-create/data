@@ -96,6 +96,15 @@ def main() -> int:
     untracked_files = sorted(actual_paths - expected_paths)
     missing_files = sorted(expected_paths - actual_paths)
     actual_rows = sum(x["rows"] for x in results)
+    warnings = [
+        {
+            "file": item["file"],
+            "invalid_price_rows": item["invalid_price_rows"],
+            "note": "Retained in the candidate archive for audit; exclude these rows from price-based research until resolved.",
+        }
+        for item in results
+        if item.get("invalid_price_rows", 0) > 0
+    ]
     if untracked_files:
         manifest_errors.append(f"{len(untracked_files)} candidate file(s) are not in the manifest")
     if missing_files:
@@ -118,9 +127,15 @@ def main() -> int:
             rows_by_kind["quote_state" if "quote_state" in parts else "tick_candidate"] += item["rows"]
 
     report = {
-        "validation": "passed" if not errors else "failed",
+        "validation": (
+            "failed" if errors else
+            "passed_with_warnings" if warnings else
+            "passed"
+        ),
         "candidate_file_count": len(results),
         "rows": actual_rows,
+        "rows_with_valid_prices": actual_rows - sum(x["invalid_price_rows"] for x in results),
+        "warnings": warnings,
         "manifest": {
             "path": str(manifest_path),
             "entries": len(manifest_paths),
