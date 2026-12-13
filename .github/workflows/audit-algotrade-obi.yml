@@ -52,17 +52,16 @@ jobs:
         run: |
           python scripts/audit_obi_hf_overlap.py --raw-root staging/algotrade-obi-data/unpacked --hf-root data --output staging/obi-profile/OBI_HF_OVERLAP_AUDIT.json
 
-      - name: Print critical gap audit
+      - name: Print critical gap and overlap audit
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          p = json.loads(Path("staging/obi-profile/OBI_TICK_COVERAGE_PROFILE.json").read_text())
-          print(json.dumps({
-            "overall": p["overall"],
-            "interval_audit": p["interval_audit"],
-            "by_year": p["by_year"],
-          }, indent=2))
+          base = Path("staging/obi-profile")
+          for name in ("OBI_TICK_COVERAGE_PROFILE.json", "OBI_HF_OVERLAP_AUDIT.json"):
+              path = base / name
+              print(f"\\n===== {name} =====")
+              print(json.dumps(json.loads(path.read_text()), indent=2))
           PY
 
       - name: Upload metadata only (no raw market data)
