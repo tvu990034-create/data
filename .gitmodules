@@ -1,3 +1,7 @@
 [submodule "data/2023/algotrade-deepmm"]
 	path = data/2023/algotrade-deepmm
 	url = https://github.com/algotrade-plutus/deepmm.git
+
+[submodule "data/external/algotrade-obi-data"]
+	path = data/external/algotrade-obi-data
+	url = https://huggingface.co/datasets/kotorii1/algotrade-obi-data
