@@ -20,9 +20,6 @@ import io
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import TextIO
-
-
 DEFAULT_ROOT = Path("staging")
 SOURCE_PATHS = {
     "group7": [
@@ -36,10 +33,7 @@ SOURCE_PATHS = {
         ("protomarketmaker_f2m_is", DEFAULT_ROOT / "algotrade_protomarketmaker_drive" / "is" / "VN30F2M_data.csv"),
         ("protomarketmaker_f2m_os", DEFAULT_ROOT / "algotrade_protomarketmaker_drive" / "os" / "VN30F2M_data.csv"),
     ],
-    "deepmm-drive": [
-        ("deepmm_train", DEFAULT_ROOT / "algotrade_deepmm_public_drive" / "datasetATDB.zip!datasetATDB/train.csv"),
-        ("deepmm_val", DEFAULT_ROOT / "algotrade_deepmm_public_drive" / "datasetATDB.zip!datasetATDB/val.csv"),
-    ],
+    },
 }
 
 
@@ -58,37 +52,6 @@ def parse_year(value: str) -> int:
     return int(value[:4])
 
 
-def open_source(spec: str):
-    """Yield a text CSV stream for a plain file or a member in a ZIP."""
-    if "!". not in spec:
-        raise ValueError("Invalid ZIP member specification")
-    if ".zip!" not in spec:
-        path = Path(spec)
-        if not path.exists():
-            raise FileNotFoundError(path)
-        return path.open("r", encoding="utf-8-sig", newline="")
-
-    archive_name, member_name = spec.split("!", 1)
-    import zipfile
-    archive = zipfile.ZipFile(archive_name, "r")
-    binary = archive.open(member_name, "r")
-    text = io.TextIOWrapper(binary, encoding="utf-8-sig", newline="")
-    return _ArchiveTextStream(text, archive)
-
-
-class _ArchiveTextStream:
-    def __init__(self, stream: TextIO, archive) -> None:
-        self.stream = stream
-        self.archive = archive
-
-    def __enter__(self):
-        return self.stream
-
-    def __exit__(self, exc_type, exc, tb):
-        self.stream.close()
-        self.archive.close()
-
-
 def partition_one(source_name: str, source_path: Path, output_root: Path, force: bool) -> list[dict]:
     if not source_path.exists():
         raise FileNotFoundError(source_path)
@@ -103,7 +66,7 @@ def partition_one(source_name: str, source_path: Path, output_root: Path, force:
         if dt_col is None:
             raise ValueError(f"No datetime/timestamp column in {source_path}; found {fields}")
 
-        writers: dict[int, tuple[TextIO, csv.DictWriter, Path, object]] = {}
+        writers: dict[int, tuple[io.TextIOWrapper, object, csv.DictWriter, Path, Path]] = {}
         stats: dict[int, dict] = defaultdict(lambda: {
             "rows": 0, "first_timestamp": None, "last_timestamp": None,
             "dates": set(), "symbols": set()
@@ -130,9 +93,9 @@ def partition_one(source_name: str, source_path: Path, output_root: Path, force:
                     text = io.TextIOWrapper(gz, encoding="utf-8", newline="")
                     writer = csv.DictWriter(text, fieldnames=fields, lineterminator="\n")
                     writer.writeheader()
-                    writers[year] = (text, writer, out_path, tmp_path)
+                    writers[year] = (raw, text, writer, out_path, tmp_path)
 
-                text, writer, out_path, tmp_path = writers[year]
+                raw, text, writer, out_path, tmp_path = writers[year]
                 writer.writerow(row)
                 item = stats[year]
                 item["rows"] += 1
@@ -143,8 +106,9 @@ def partition_one(source_name: str, source_path: Path, output_root: Path, force:
                 item["first_timestamp"] = stamp if item["first_timestamp"] is None or stamp < item["first_timestamp"] else item["first_timestamp"]
                 item["last_timestamp"] = stamp if item["last_timestamp"] is None or stamp > item["last_timestamp"] else item["last_timestamp"]
         finally:
-            for text, writer, out_path, tmp_path in writers.values():
+            for raw, text, writer, out_path, tmp_path in writers.values():
                 text.close()
+                raw.close()
                 tmp_path.replace(out_path)
 
     records = []
@@ -171,7 +135,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--source",
-        choices=["group7", "protomarketmaker-f1m", "protomarketmaker-f2m", "deepmm-drive", "all"],
+        choices=["group7", "protomarketmaker-f1m", "protomarketmaker-f2m", "all"],
         default="all",
     )
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
