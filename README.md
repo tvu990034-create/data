@@ -46,6 +46,30 @@ The Group7/DeepMM exact-key audit found 709,675 shared (timestamp, contract, nor
 
 Files are kept source-separated under data/YYYY/tick_candidates/ and data/YYYY/quote_state/. See [the manifest](data/CANDIDATE_MANIFEST.csv), [the overlap/import report](data/CANDIDATE_IMPORT_REPORT.json), and [the validation report](data/CANDIDATE_VALIDATION.json). Licences for these Drive/GitHub sources are not stated; verify permission before commercial use or further redistribution. Exclude the nine invalid quote-state price rows from price-based analysis until resolved.
 
+## Additional VN30F1M OHLCV bars (separate submodule; not raw ticks)
+
+A second public source is linked as a pinned Git submodule:
+
+- Upstream: [tempusoneps/vn-stock-data](https://github.com/tempusoneps/vn-stock-data)
+- Pinned commit: `5c421d8e88eba9653e08c1ffb60fa0ace9d61040`
+- Path after recursive clone: `data/bars/tempusoneps-vn-stock-data/datasets/VN30F1M/`
+- Verified file metadata at the pinned commit:
+
+| File | Rows | First timestamp | Last timestamp |
+|---|---:|---|---|
+| `VN30F1M_1m.csv` | 323,942 | 2018-08-13 09:00 | 2024-06-24 14:45 |
+| `VN30F1M_5m.csv` | 103,064 | 2018-08-13 09:00 | 2026-10-15 14:45 |
+| `VN30F1M_15m.csv` | 28,102 | 2018-08-13 09:00 | 2024-07-23 14:45 |
+| **Total** | **455,108** | | |
+
+Schema: `Date,Open,High,Low,Close,Volume`. These are OHLCV bars, not raw trade events or Level-1 order-book updates; do not add them to tick row counts. The upstream repo documents several supported broker sources, but these committed CSVs do not include per-file broker provenance or a frozen roll methodology. There is no upstream LICENSE file, so rights for redistribution are not established.
+
+The submodule pointer preserves source attribution and avoids copying the raw files into this repository. Initialize it with:
+
+```bash
+git submodule update --init --recursive
+```
+
 ## Layout
 
 ```
@@ -60,6 +84,7 @@ data/
   MANIFEST.csv
   MANIFEST_ALGOTRADE_OBI.csv
   profiles/
+  bars/tempusoneps-vn-stock-data/  # pinned Git submodule, OHLCV bars only
   coverage_report.json
   external/
   YYYY/algotrade_obi/
