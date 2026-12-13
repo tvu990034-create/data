@@ -52,15 +52,48 @@ Last researched: 2026-12-13. Automated mirroring is limited to the daily CSV mir
   https://github.com/vinhqdang/quantitative_trading/blob/main/data/SOURCES.md
 - Mirror policy: the helper can download the public Kaggle archive into ignored staging/ only. Do not publish the extracted data until license and provenance are confirmed.
 
-## 5. Google Drive — local staging only
+## 5. Google Drive — AlgoTrade Group7, directly profiled; local staging only
 
 - Direct public file link: https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf
 - Linked from: https://github.com/algotrade-education/Group7
-- The project's README describes tick-level VN30F1M data covering in-sample 2021–2022 and out-of-sample 2023; it says the raw data contains price, volume, and contract-symbol information and is later resampled to one-minute data by that project.
-- License and independent provenance are not stated in the publishing repository.
-- Mirror policy: download to ignored staging/ only. The source's claimed date range is not treated as validated until file timestamps are inspected.
+- Directly downloaded on 2026-12-13 and parsed from `staging/algotrade_group7/data.csv`.
+- Observed: **2,147,855 rows**, 687 distinct dates, 36 contract symbols; first timestamp `2021-01-15 10:29:55.249470`, last `2023-12-20 14:45:16.676452`.
+- Schema: `datetime,tickersymbol,price,quantity`; zero invalid datetime rows in the profiler. Median positive timestamp gap over the sampled adjacent rows: 4.234 seconds.
+- The Group7 README says its price and quantity were extracted from a private database and then resampled to one-minute bars for that project's strategy. The file itself is event-like and contains actual monthly VN30F contract symbols.
+- Licence and exchange/vendor redistribution rights are not stated. Keep it in staging only.
+- Exact machine-readable profiling: [`data/profiles/drive_tick_candidates_2026-12-13.json`](data/profiles/drive_tick_candidates_2026-12-13.json).
 
-## 6. Additional Google Drive candidates — local staging only
+## 6. Additional AlgoTrade Google Drive sources — local staging only
+
+### DeepMM public dataset folder
+- Folder: https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY
+- Directly profiled: train 599,624 rows / 198 dates; validation 160,556 rows / 51 dates; combined 760,180 rows across 249 dates from 2023-01-03 to 2023-12-29.
+- Schema: `datetime,price,tickersymbol`. The two-row test file starts at the same timestamp as validation and is excluded from the count.
+- These train/validation files are already linked by the `data/2023/algotrade-deepmm` submodule; this Drive copy is an alternative location, not an extra 760k rows.
+
+### Proto/FiboMarketMaker folder
+- Folder: https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF
+- Linked from [algotrade-plutus/FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker).
+- Directly profiled `VN30F1M_data.csv` files:
+  - 2022 IS: 1,173,837 rows, 249 dates, 2022-01-04 to 2022-12-30.
+  - 2024–2025 OS: 1,562,410 rows, 319 dates, 2024-01-02 to 2025-04-28.
+- Also includes VN30F2M companion files: 199,400 rows in 2022 and 240,375 rows in 2024–2025.
+- Schema includes `datetime,tickersymbol,price,best-bid,best-ask,spread,date,close`. The upstream `data_loader.py` performs an outer merge of matched trades and bid/ask updates, forward-fills fields, and joins daily closes. This is a quote-enriched, processed event stream, not untouched matched trades.
+- The 2024–2025 F1M file overlaps in period/date count with the Kaggle `khimduong/vn30-market-making` candidate (reported 1,562,136 rows over 319 days). It may be a related copy; do not add them together until exact timestamp/contract/price de-duplication is done.
+- Licence and original market-data redistribution rights are not stated. Download to ignored staging only.
+
+Download and inspect:
+
+```bash
+python scripts/fetch_staging_sources.py --source google-drive
+python scripts/fetch_staging_sources.py --source deepmm-public-drive
+python scripts/fetch_staging_sources.py --source protomarketmaker-drive
+python scripts/profile_staging.py --root staging --out staging/profile.json
+```
+
+The profile report is an investigation aid, not a coverage certificate.
+
+## 7. Additional Google Drive candidates — local staging only
 
 ### AlgoTrade DeepMM public benchmark folder
 - Folder: https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY
@@ -84,7 +117,7 @@ python scripts/profile_staging.py --root staging --out staging/profile.json
 
 The profile report is an investigation aid, not a coverage certificate. Verify raw event semantics, contract symbols, timezone, duplicates, and HNX session coverage before importing.
 
-## 7. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
+## 8. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
 
 - Official historical trades documentation: https://developers.dnse.com.vn/docs/dnse/get-history-trades/
 - Endpoint: `GET https://openapi.dnse.com.vn/price/{symbol}/trades`
@@ -96,7 +129,12 @@ The profile report is an investigation aid, not a coverage certificate. Verify r
 - Current docs do not state how far back the trade-history endpoint retains data. A request for an old date may return no rows or reject an expired contract. It is therefore an unverified candidate, not counted toward coverage until probed.
 - Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
 
-## 8. Other documented but non-public sources
+## 9. Other documented but non-public sources
+
+### Additional AlgoTrade project references
+- [algotrade-education/Group14](https://github.com/algotrade-education/Group14) reports raw matched trades and volume from the private AlgoTrade PostgreSQL database for 2022-2025. It does not provide a public raw file or Drive link; credentials are required.
+- [algotrade-education/Group17-MeanReversion](https://github.com/algotrade-education/Group17-MeanReversion) reports 196,386 one-minute OHLCV candles from 2023-01-03 to 2026-04-24. This is a useful bar source but not raw ticks.
+- [algotrade-plutus/vnf30basis](https://github.com/algotrade-plutus/vnf30basis) reports its private AlgoTrade DB tick/book queries, including front-month futures and top-three book. Some non-tick helper data begins 2020-06, but raw public files are not present in the repository.
 
 - AlgoTrade database projects document VN30F1M trade/tick extraction from private PostgreSQL tables such as quote.matched and quote.futurecontractcode. These are not public raw archives and require authorized database access.
 - Example project describing tick data from 2021-06-01 to 2024-12-31: https://github.com/algotrade-plutus/Intraday-Momentum
