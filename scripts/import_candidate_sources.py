@@ -355,7 +355,7 @@ def main() -> int:
             for legacy_file in legacy_dir.iterdir():
                 if (
                     legacy_file.is_file()
-                    and re.fullmatch(r"DEEPMM_2023-\\d{2}\\.csv\\.gz", legacy_file.name)
+                    and re.fullmatch(r"DEEPMM_2023-\d{2}\.csv\.gz", legacy_file.name)
                 ):
                     legacy_file.unlink()
                     legacy_duplicates_removed += 1
