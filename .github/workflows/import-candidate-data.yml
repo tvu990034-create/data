@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: vn30f-candidate-import
+  group: vn30f-data-writers
   cancel-in-progress: false
 
 jobs:
