@@ -305,3 +305,8 @@ This creates ignored files in `data/2021/` through `data/2024/`; it does not mer
 
 
 Further review of AlgoTrade repositories found two private-database leads, [Intraday-Momentum](https://github.com/algotrade-plutus/Intraday-Momentum) and [QuarterOscillate](https://github.com/algotrade-education/QuarterOscillate). Their public Git trees do not contain raw trade CSV/Parquet files; both require an authorized PostgreSQL export. The source sweep report records the repositories and exclusions.
+
+
+### DNSE historical tick route — derivative support confirmed, backfill not yet tested
+
+DNSE's current official docs explicitly classify `marketId=DVX` as HNX derivatives and `securityGroupId=FU` as futures, and the historical-trades response includes matched price, matched quantity, side, symbol and millisecond time. This makes DNSE the strongest authenticated route to test for true missing tick intervals. Its retention of expired 2020–2025 contracts is still undocumented; the API key/secret are not configured in this repository, so no historical data have been fetched. The query allows at most one day per request and uses pagination. Start with authenticated instrument discovery and actual contract symbols, not a guessed continuous alias. See [the DNSE source notes](SOURCES.md#19-dnse-derivative-market-support-clarified-historical-retention-still-unknown).

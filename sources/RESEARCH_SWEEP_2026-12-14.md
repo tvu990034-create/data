@@ -51,3 +51,37 @@ This adds an independently sourced candidate across part of 2021–2024, but it 
 ## Further AlgoTrade repository checks
 
 The public [Intraday-Momentum](https://github.com/algotrade-plutus/Intraday-Momentum) README describes 2021-06-01–2024-12-31 matched-price/matched-volume ticks but directs users to query a PostgreSQL database and write local files under `trading-data`; no raw data file is committed in its public Git tree. [QuarterOscillate](https://github.com/algotrade-education/QuarterOscillate) likewise documents queries against `quote.matched` / `quote.total`, but publishes code and local-cache instructions rather than a raw dataset. [Statisical-Arbitrage](https://github.com/algotrade-plutus/Statisical-Arbitrage) has only stock/index daily CSV files and optimization results, not VN30F tick data. These are private-data leads, not new downloadable public archives.
+
+
+## Additional provider checks: DNSE, HNX, Stockup and FinLens
+
+### DNSE: strongest actionable historical trade endpoint
+
+The official DNSE docs now explicitly show:
+- `/market/instruments` supports `marketId=DVX` (HNX derivatives) and `securityGroupId=FU` (futures).
+- `/price/{symbol}/trades` returns `marketId=DVX` for derivatives, with `matchPrice`, `matchQtty`, `side`, and millisecond `time`.
+- Each `from`–`to` request is at most one day; pages use `nextPageToken`.
+- The public market-data WebSocket examples show KRX-style futures identifiers such as `41I1G2000`, so symbol mapping must be discovered rather than assuming old `VN30FYYMM` aliases.
+
+Sources:
+- https://developers.dnse.com.vn/docs/dnse/get-instruments/
+- https://developers.dnse.com.vn/docs/dnse/get-history-trades/
+- https://developers.dnse.com.vn/docs/guide/market-data/connect/
+
+This is confirmed support for derivative trade history at the API schema level, but **not confirmed historical retention**. No authenticated data requests were possible because `DNSE_API_KEY` and `DNSE_API_SECRET` were not configured. The existing workflow skips safely in that case. This should be the next controlled backfill test once authorized credentials and actual contract symbols are available.
+
+### HNX official transaction results
+
+The public HNX derivatives results page is an aggregate daily contract report (high/low/open/close, session volumes, OI and settlement price), not a downloadable trade-by-trade tick feed:
+- https://knowledge.hnx.vn/vi-vn/phai-sinh/ket-qua-giao-dich.html
+
+### Stockup: tick capture exists only recently
+
+Stockup's 2026-11-28 note says it sourced provider 1m candles before 2026-09-14 and began constructing its own 1m candles from matched ticks on 2026-09-14; the comparison runs through 2026-11-12 (44 tick-derived sessions). The public output is bars/statistics; no raw tick export was found. It does not fill the 2020–2025 gaps:
+- https://stockup.vn/nghien-cuu/du-lieu/khoi-luong-lich-su-vn30f1m-doi-nguon-nen/
+
+### FinLens
+
+The current FinLens docs expose VN30F session series and N-minute intraday candles, while its tick-by-tick method is documented for equities. No raw VN30F trade-print export was found:
+- https://docs.finlens.vn/mcp/phai-sinh-hang-hoa
+

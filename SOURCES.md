@@ -93,6 +93,8 @@ The original source links remain useful for provenance and authorized re-downloa
 - Authentication: `X-API-Key` plus `X-Signature` HMAC-SHA256 using the API Secret and a fresh nonce/date on each request. The endpoint documentation uses `X-Aux-Date`.
 - Official authentication details: https://developers.dnse.com.vn/docs/guide/intro/authentication/
 - Instrument discovery: https://developers.dnse.com.vn/docs/dnse/get-instruments/; the result includes `symbolType` for derivative categories such as VN30F1M, but the historical trade endpoint's path parameter still needs an actual symbol that DNSE accepts.
+- Derivatives support is now confirmed in the official schema: the instruments endpoint accepts `marketId=DVX` (HNX derivatives) and `securityGroupId=FU` (futures), and the historical-trades response includes `marketId=DVX`. See https://developers.dnse.com.vn/docs/dnse/get-instruments/ and https://developers.dnse.com.vn/docs/dnse/get-history-trades/.
+- The trade route's `symbol` parameter must use an actual accepted contract symbol. Instrument discovery may return KRX-style contract symbols (for example the market-data docs show a `41I1...` future symbol); do not assume `VN30F1M` or old `VN30FYYMM` aliases are accepted. Historical/expired symbol mapping is not proven.
 - Current docs do not state how far back the trade-history endpoint retains data. The repository's bounded workflow probe on 2026-12-13 was skipped because `DNSE_API_KEY` and `DNSE_API_SECRET` were not configured; no rows were fetched. It remains unverified and is not counted toward coverage.
 - Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
 
@@ -261,3 +263,23 @@ The sources are added to `sources/catalog.json` and can be profiled into ignored
 - [FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker) and [ProtoMarketMaker](https://github.com/algotrade-plutus/ProtoMarketMaker) contain code and refer to Google Drive data already profiled in this repository; no separate committed raw tick archive was found in those public trees.
 
 These projects support the existence of additional private AlgoTrade tick data, but they do not provide another public downloadable file. Obtain an authorized database export or owner-provided archive to extend the missing intervals.
+
+
+## 18. Stockup — recent tick-derived 1m bars (not a raw historical tick archive)
+
+- Research note: https://stockup.vn/nghien-cuu/du-lieu/khoi-luong-lich-su-vn30f1m-doi-nguon-nen/
+- Published 2026-11-28. The article states that prior to 2026-09-14 its VN30F1M 1m candles came from a data provider; from 2026-09-14 Stockup builds the 1m candles from matched trade ticks.
+- It compares 40 provider-bar sessions (2026-07-15 to 2026-09-11) with **44 tick-derived sessions** (2026-09-14 to 2026-11-12).
+- The publicly exposed series is OHLCV bars/derived market-structure statistics, not a downloadable raw tick file. No raw tick CSV/API endpoint was found.
+- Useful evidence for prospective capture after 2026-09-14 only; it does not fill the 2020–2025 gaps and must not count as raw tick rows.
+
+
+## 19. DNSE derivative-market support clarified (historical retention still unknown)
+
+The current official documentation resolves an important ambiguity:
+
+- [Instrument discovery](https://developers.dnse.com.vn/docs/dnse/get-instruments/) accepts `marketId=DVX` for HNX derivatives and `securityGroupId=FU` for futures. It is authenticated.
+- [Historical trades](https://developers.dnse.com.vn/docs/dnse/get-history-trades/) returns `marketId`, `symbol`, `matchPrice`, `matchQtty`, `side`, and millisecond `time`; its schema defines `DVX` as HNX derivatives.
+- The query is limited to at most one day and is paginated by `nextPageToken`.
+- [Market-data WebSocket docs](https://developers.dnse.com.vn/docs/guide/market-data/connect/) show KRX-format derivative symbols such as `41I1G2000`. This is a warning not to blindly assume a legacy alias such as `VN30F1M` is the correct `symbol` path parameter.
+- **Still unknown:** earliest retained date, whether expired VN30F contracts can be queried, and how pre-KRX contract symbols map to the endpoint. The existing DNSE probe workflow skips all requests when the required API key and secret are not configured. No historical rows have been retrieved from this route yet.

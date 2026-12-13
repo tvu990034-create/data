@@ -666,6 +666,22 @@
       "profile_classification": "possibly_sparse_or_bar_data_review_required",
       "median_positive_timestamp_gap_seconds_sample": 54.025649,
       "avg_rows_per_observed_date": 137.8066666667
+    },
+    {
+      "id": "stockup_tick_derived_1m_bars_2026",
+      "kind": "ohlcv_bars_built_from_tick_source",
+      "url": "https://stockup.vn/nghien-cuu/du-lieu/khoi-luong-lich-su-vn30f1m-doi-nguon-nen/",
+      "source_url": "https://stockup.vn/vn30f1m/du-lieu-lich-su/",
+      "reported_tick_derived_period_start": "2026-09-14",
+      "reported_tick_derived_period_through": "2026-11-12",
+      "reported_sessions": 44,
+      "public_output": "1-minute OHLCV bars, not raw tick rows",
+      "raw_tick_download_url": null,
+      "redistribution_rights": "not_verified",
+      "auto_sync": false,
+      "count_toward_raw_tick_coverage": false,
+      "status": "prospective_tick_source_evidence_no_historical_raw_export",
+      "notes": "Stockup article states that before 2026-09-14 its VN30F1M minute bars were provider-sourced; from 2026-09-14 it constructed minute bars from matched ticks. It compares 44 sessions through 2026-11-12. This confirms a short recent tick-derived window but does not expose raw tick files and cannot fill 2020-2025."
     }
   ],
   "uncovered_years_or_periods": [
@@ -875,7 +891,9 @@
     ".",
     "2026-12-14 source sweep: no additional public downloadable multi-year raw VN30F1M tick archive was verified. Newly catalogued SSI and Stockup sources are OHLCV bars only; Vietstock is a licensed real-time per-deal stream without a documented historical date-range export; the Group-11 AlgoTrade source is a private database lead with no raw data files in its public tree.",
     "Further GitHub search located three additional public Google Drive leads, all explicitly reduced to 1-minute bars or a one-record-per-minute sample. They are staging-only and do not count toward tick coverage. The workflow can download/profile them without publishing their raw files.",
-    "2026-12-14: added a pinned upstream Git submodule for a public SearchingTA CSV candidate (124,026 rows; 2021-06-01 to 2024-12-31). It is not copied into the parent repository because no upstream licence is stated. Its volume field comes from quote.total, contract symbols are omitted, and the query filters to depth-1 bid/ask availability."
+    "2026-12-14: added a pinned upstream Git submodule for a public SearchingTA CSV candidate (124,026 rows; 2021-06-01 to 2024-12-31). It is not copied into the parent repository because no upstream licence is stated. Its volume field comes from quote.total, contract symbols are omitted, and the query filters to depth-1 bid/ask availability.",
+    "2026-12-14 provider check: DNSE's official instruments endpoint and historical-trades response schema explicitly identify HNX derivatives as marketId DVX and futures as securityGroupId FU. Retention for expired VN30F contracts is still undocumented and no authenticated historical requests have been run because repository secrets are absent.",
+    "Stockup documents tick-derived 1m candles only from 2026-09-14 through at least 2026-11-12 (44 sessions); raw ticks are not publicly downloadable and no 2020-2025 tick history is claimed."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
