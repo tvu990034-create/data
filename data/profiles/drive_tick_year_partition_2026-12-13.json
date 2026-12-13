@@ -1,0 +1,209 @@
+{
+  "as_of": "2026-12-13",
+  "generated_by": "GitHub Actions run 49135012783",
+  "run_url": "https://github.com/tvu990034-create/data/actions/runs/49135012783",
+  "artifact_url": "https://github.com/tvu990034-create/data/actions/runs/49135012783",
+  "note": "The workflow downloaded each Drive source into an ephemeral runner, partitioned by year, then uploaded only this profile and manifest. Raw rows were not committed or uploaded.",
+  "warnings": [
+    "Source licences and underlying exchange/vendor redistribution rights are unknown; do not re-host the raw Drive files.",
+    "Partition counts are source-specific and overlap across sources; do not sum them as unique observations.",
+    "Group7 is an event-level price/quantity tape; DeepMM lacks quantity; FiboMarketMaker is a quote-enriched event stream created by merging matched trades with bid/ask updates and forward-filling fields.",
+    "This is observed file coverage, not verified 100% HNX session coverage."
+  ],
+  "partitions": [
+    {
+      "year": 2021,
+      "source": "group7",
+      "rows": 664691,
+      "distinct_dates": 216,
+      "distinct_symbols": 13,
+      "first_timestamp": "2021-01-15 10:29:55.249470",
+      "last_timestamp": "2021-12-31 14:46:10.297200",
+      "bytes": 7421894,
+      "sha256": "1c0af6edcdff11ddc32b1d18f36483ca34675fb8c454865a45d9404e4e309d48",
+      "path": "staging/yearly/2021/group7.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "quantity"
+      ]
+    },
+    {
+      "year": 2022,
+      "source": "group7",
+      "rows": 768651,
+      "distinct_dates": 239,
+      "distinct_symbols": 13,
+      "first_timestamp": "2022-01-04 08:45:02.393371",
+      "last_timestamp": "2022-12-30 14:45:30.657235",
+      "bytes": 8644495,
+      "sha256": "dc7e20faa425ce42ee2634d7b61211b7c34169c327c2304d254f913df656f450",
+      "path": "staging/yearly/2022/group7.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "quantity"
+      ]
+    },
+    {
+      "year": 2023,
+      "source": "group7",
+      "rows": 714513,
+      "distinct_dates": 232,
+      "distinct_symbols": 12,
+      "first_timestamp": "2023-01-03 08:45:05.220648",
+      "last_timestamp": "2023-12-20 14:45:16.676452",
+      "bytes": 7872966,
+      "sha256": "b0a6f3dc6472fdcfe3a8febbaa00490b63dfcf7254630723bf1d31c9fc2fa0e2",
+      "path": "staging/yearly/2023/group7.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "quantity"
+      ]
+    },
+    {
+      "year": 2022,
+      "source": "protomarketmaker_f1m_is",
+      "rows": 1173837,
+      "distinct_dates": 249,
+      "distinct_symbols": 13,
+      "first_timestamp": "2022-01-04 09:00:04.456042",
+      "last_timestamp": "2022-12-30 14:30:56.877804",
+      "bytes": 11458003,
+      "sha256": "abc59131275a99c463046d1f06354ffec743175a9fde1cef5c0939321f5d4280",
+      "path": "staging/yearly/2022/protomarketmaker_f1m_is.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    },
+    {
+      "year": 2024,
+      "source": "protomarketmaker_f1m_os",
+      "rows": 1196959,
+      "distinct_dates": 242,
+      "distinct_symbols": 12,
+      "first_timestamp": "2024-01-02 09:00:00.384371",
+      "last_timestamp": "2024-12-19 14:30:59.893649",
+      "bytes": 11053114,
+      "sha256": "79e331769739a6e837bde9100f6d9d207e3cc138cd5f0960db9d16ec3f9173c7",
+      "path": "staging/yearly/2024/protomarketmaker_f1m_os.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    },
+    {
+      "year": 2025,
+      "source": "protomarketmaker_f1m_os",
+      "rows": 365451,
+      "distinct_dates": 77,
+      "distinct_symbols": 5,
+      "first_timestamp": "2025-01-02 09:10:46.524113",
+      "last_timestamp": "2025-04-28 14:30:52.419949",
+      "bytes": 3416348,
+      "sha256": "21a8811a896f527cbd42b4ea5495a4eef1f330cda578723d621181be86535669",
+      "path": "staging/yearly/2025/protomarketmaker_f1m_os.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    },
+    {
+      "year": 2022,
+      "source": "protomarketmaker_f2m_is",
+      "rows": 199400,
+      "distinct_dates": 249,
+      "distinct_symbols": 13,
+      "first_timestamp": "2022-01-04 09:00:04.456042",
+      "last_timestamp": "2022-12-30 14:30:46.724624",
+      "bytes": 2284725,
+      "sha256": "528699cf6663fc30cc853fef13c18545df023e824c3a2e6a1aa698ed9029e4b2",
+      "path": "staging/yearly/2022/protomarketmaker_f2m_is.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    },
+    {
+      "year": 2024,
+      "source": "protomarketmaker_f2m_os",
+      "rows": 173683,
+      "distinct_dates": 222,
+      "distinct_symbols": 11,
+      "first_timestamp": "2024-01-02 09:01:01.565763",
+      "last_timestamp": "2024-11-21 14:30:56.307179",
+      "bytes": 1933333,
+      "sha256": "49a51c174bc26df854561634d336879dff7751c7bd3a16a74595bfe918940998",
+      "path": "staging/yearly/2024/protomarketmaker_f2m_os.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    },
+    {
+      "year": 2025,
+      "source": "protomarketmaker_f2m_os",
+      "rows": 66692,
+      "distinct_dates": 77,
+      "distinct_symbols": 5,
+      "first_timestamp": "2025-01-02 09:10:46.524113",
+      "last_timestamp": "2025-04-28 14:27:55.967366",
+      "bytes": 744717,
+      "sha256": "a440777befbb977b4292dee911c8081ed1ee2a036be6f2d1990003123d5a2504",
+      "path": "staging/yearly/2025/protomarketmaker_f2m_os.csv.gz",
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "best-bid",
+        "best-ask",
+        "spread",
+        "date",
+        "close"
+      ]
+    }
+  ],
+  "deepmm": {
+    "source": "algotrade-plutus/deepmm",
+    "rows_train": 599624,
+    "rows_val": 160556,
+    "rows_test": 2,
+    "counted_rows": 760180,
+    "note": "train/val already tracked through the Git submodule. Two-row test overlaps val start and is excluded."
+  }
+}
