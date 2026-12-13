@@ -159,6 +159,36 @@
       "staging_only": true,
       "downloader": "python scripts/fetch_staging_sources.py --source protomarketmaker-drive",
       "notes": "Range and data frequency are README claims only. Check raw schema and whether any CSVs are resampled before counting them as ticks."
+    },
+    {
+      "id": "dnse_openapi_historical_trades",
+      "kind": "authenticated_matched_trades_api",
+      "url": "https://developers.dnse.com.vn/docs/dnse/get-history-trades/",
+      "endpoint": "https://openapi.dnse.com.vn/price/{symbol}/trades",
+      "fields": [
+        "matchPrice",
+        "matchQtty",
+        "side",
+        "time"
+      ],
+      "timestamp_timezone": "Asia/Ho_Chi_Minh",
+      "max_query_interval_seconds": 86400,
+      "pagination": "nextPageToken",
+      "auth": [
+        "DNSE_API_KEY",
+        "DNSE_API_SECRET",
+        "HMAC-SHA256"
+      ],
+      "historical_retention": "not_documented",
+      "instrument_symbol_mapping": "must use a contract symbol accepted by endpoint; VN30F1M alias not verified",
+      "auto_sync": false,
+      "local_probe": true,
+      "local_output": "staging/dnse/",
+      "scripts": [
+        "scripts/dnse_list_contracts.py",
+        "scripts/dnse_fetch_ticks.py"
+      ],
+      "notes": "Promising route to probe older history, but counts only after successful requests and contract-symbol/date mapping. Credentials never stored in Git."
     }
   ],
   "uncovered_years_or_periods": [
