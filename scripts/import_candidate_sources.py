@@ -347,9 +347,19 @@ def main() -> int:
     try:
         deepmm_files = download_deepmm(args.staging)
         legacy_dir = args.root / "2023" / "tick_candidates" / "deepmm"
+        legacy_duplicates_removed = 0
         if legacy_dir.exists():
-            for legacy_file in legacy_dir.glob("DEEPMM_2023-??.csv.gz"):
-                legacy_file.unlink()
+            # Remove the first-pass generic monthly copies. The current import
+            # preserves train/validation provenance in filenames, so keeping
+            # both would double-count the same event rows in candidate QA.
+            for legacy_file in legacy_dir.iterdir():
+                if (
+                    legacy_file.is_file()
+                    and re.fullmatch(r"DEEPMM_2023-\\d{2}\\.csv\\.gz", legacy_file.name)
+                ):
+                    legacy_file.unlink()
+                    legacy_duplicates_removed += 1
+        print(f"Removed {legacy_duplicates_removed} duplicate legacy DeepMM partitions.")
         for source_file in deepmm_files:
             partition = source_file.stem.upper()
             records += monthly_import(
