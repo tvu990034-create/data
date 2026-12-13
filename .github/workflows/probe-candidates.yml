@@ -19,6 +19,10 @@ on:
         description: "Probe Kaggle candidate (license/provenance unknown)"
         type: boolean
         default: false
+      include_xno:
+        description: "Probe XNO VN30F1M continuous 1m bars (requires XNO_API_KEY secret)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -45,6 +49,11 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Compile and test data utilities
+        run: |
+          python -m compileall -q scripts
+          python -m unittest discover -s tests -v
+
       - name: Download Group7 public tick candidate
         if: github.event_name == 'push' || inputs.include_group7
         continue-on-error: true
@@ -65,6 +74,17 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_staging_sources.py --source kaggle
 
+      - name: Fetch XNO continuous-alias OHLCV bars
+        if: github.event_name == 'workflow_dispatch' && inputs.include_xno
+        env:
+          XNO_API_KEY: ${{ secrets.XNO_API_KEY }}
+        run: |
+          if [ -z "$XNO_API_KEY" ]; then
+            echo "XNO_API_KEY secret is not configured; XNO source was not queried."
+            exit 0
+          fi
+          python scripts/fetch_xno_vn30f1m.py --symbol VN30F1M --frequency 1m
+
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
 
@@ -78,5 +98,7 @@ jobs:
           path: |
             staging/profile.json
             staging/yearly/MANIFEST.csv
+            staging/xno/MANIFEST_VN30F1M_1m.csv
+            staging/xno/PROFILE_VN30F1M_1m.json
           if-no-files-found: warn
           retention-days: 14
