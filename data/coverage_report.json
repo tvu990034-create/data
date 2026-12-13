@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-13T17:00:32Z",
+  "generated_at_utc": "2026-12-13T17:24:30Z",
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "Canonical daily HF mirror rows remain the values in years[]. Additional 2021-2025 candidates are tracked separately and overlap substantially: Group7/DeepMM share 709,675 exact timestamp+contract+price keys. FiboMarketMaker is quote-state data, not matched trades. No HNX calendar coverage percentage is claimed; 2020 raw tick data remains unresolved and 2025-04-29 to 2025-09-14 remains a known gap among the imported public sources. A separate public submodule now links 455,108 OHLCV bars (1m/5m/15m) from 2018-08-13 to 2026-10-15; these bars are not included in raw tick coverage and are not a continuous 1m series through 2026.",
+  "coverage_note": "No HNX session coverage percentage is claimed. Canonical daily HF mirror rows remain in years[]. New SearchingTA candidate: 124,026 timestamped price/best-bid/best-ask rows across 900 dates from 2021-06-01 to 2024-12-31; kept as a separate unlicensed upstream candidate pending overlap/contract audit. 2020 raw ticks remain unresolved and 2025-04-29 to 2025-09-14 remains a gap among the imported public tick sources. Group7/DeepMM overlap substantially; quote-state and OHLCV bars are not equivalent to matched trades.",
   "years": {
     "2020": {
       "files": 0,
@@ -135,6 +135,48 @@
       "license": "no LICENSE file found upstream; rights not verified",
       "count_toward_tick_coverage": false,
       "notes": "Continuous-alias OHLCV bars; not raw matched trades or order-book updates. Source and roll methodology not pinned per file."
+    },
+    "searchingta_candidate": {
+      "status": "pinned_upstream_submodule; no raw CSV mirrored",
+      "repository": "https://github.com/algotrade-plutus/SearchingTA",
+      "revision": "b67851597839f5f1a6753ae8fbe9f24f8e17f939",
+      "submodule_path": "data/external/algotrade-searchingta",
+      "file": "2018-01-01-2025-01-10.csv",
+      "git_blob_sha": "4127f6599989d57915cbae52a3af6cb88c5e7823",
+      "source_bytes": 6973358,
+      "rows": 124026,
+      "unique_dates": 900,
+      "first_timestamp": "2021-06-01T09:00:33.039040",
+      "last_timestamp": "2024-12-31T14:24:35.032528",
+      "rows_by_year": {
+        "2021": 33704,
+        "2022": 35550,
+        "2023": 28084,
+        "2024": 26688
+      },
+      "duplicate_timestamps": 0,
+      "missing_volume_rows": 36,
+      "missing_bid_rows": 0,
+      "missing_ask_rows": 0,
+      "schema": [
+        "datetime",
+        "price",
+        "bid_price",
+        "ask_price",
+        "volume"
+      ],
+      "caveats": [
+        "No LICENSE file found upstream; redistribution rights unverified. The raw CSV is not copied into this repository.",
+        "volume comes from quote.total, not quote.matchedvolume; do not use as per-trade quantity.",
+        "The CSV does not preserve actual monthly contract symbols; it is fetched through the VN30F1M alias.",
+        "The upstream query filters to rows with depth-1 bid and ask; the downloader also filters session time to 09:00–14:30.",
+        "README states the range ends 2024-11-01, while the file actually ends 2024-12-31.",
+        "Potential overlap with Group7/DeepMM/OBI not audited; do not add rows to existing counts as independent executions."
+      ],
+      "counts_toward_canonical_tick_rows": false,
+      "local_partition_script": "scripts/partition_searchingta_ticks.py",
+      "local_partition_path": "data/{year}/tick_candidates/searchingta/",
+      "local_manifest": "data/MANIFEST_SEARCHINGTA_LOCAL.csv"
     }
   },
   "profiles": {
