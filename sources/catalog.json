@@ -344,6 +344,45 @@
       "license": "not verified",
       "count_toward_public_archive": false,
       "notes": "Public code includes a CSV bridge and tests; the raw CSV itself is not present in the public GitHub tree and is described as owner-provided. Do not count until actual file is available."
+    },
+    {
+      "id": "github_tempusoneps_vn_stock_data_1m",
+      "kind": "one_minute_ohlcv_bars",
+      "url": "https://github.com/tempusoneps/vn-stock-data",
+      "revision": "68f03b8398516b57414a18da5aebe8ae7c079a82",
+      "file_path": "datasets/VN30F1M/VN30F1M_1m.csv",
+      "raw_url": "https://raw.githubusercontent.com/tempusoneps/vn-stock-data/68f03b8398516b57414a18da5aebe8ae7c079a82/datasets/VN30F1M/VN30F1M_1m.csv",
+      "source_bytes": 16316112,
+      "observed_start": "2018-08-13T09:00:00",
+      "observed_end": "2024-06-24T14:45:00",
+      "reported_rows": 323942,
+      "rows_by_year": {
+        "2018": 23804,
+        "2019": 60547,
+        "2020": 60378,
+        "2021": 60654,
+        "2022": 60488,
+        "2023": 30615,
+        "2024": 27456
+      },
+      "unique_timestamps": 323942,
+      "duplicate_timestamps": 0,
+      "invalid_ohlcv_rows": 0,
+      "fields": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume"
+      ],
+      "declared_license": "not_declared",
+      "redistributable": false,
+      "local_download_script": "scripts/fetch_partition_vn30f_1m_bars.py",
+      "local_output": "data/{year}/bars_1m/tempusoneps/",
+      "auto_sync": false,
+      "counts_toward_tick_coverage": false,
+      "notes": "One-minute OHLCV supplement only; not raw matched trades. The source repository has no declared licence. 2023-2024 are partial years."
     }
   ],
   "uncovered_years_or_periods": [
