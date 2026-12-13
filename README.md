@@ -67,11 +67,19 @@ scripts/
   profile_staging.py
   sync_hf.py
   validate.py
+  validate_candidate_sources.py
+  import_candidate_sources.py
   fetch_staging_sources.py
+  partition_staging_candidates.py
   download_algotrade_obi.py
   partition_algotrade_obi.py
   dnse_list_contracts.py
   dnse_fetch_ticks.py
+  summarize_dnse_probe.py
+  fetch_xno_vn30f1m.py
+tests/
+  test_partition_staging_candidates.py
+  test_xno_fetcher.py
 sources/
   catalog.json
 ```
@@ -135,7 +143,7 @@ The sync script only downloads files matching the daily contract/date naming con
 
 DNSE documents a `GET /price/{symbol}/trades` endpoint with matched price, matched quantity, aggressor side and millisecond timestamp in GMT+7. The documented `from`–`to` interval may not exceed one day; responses can be paginated using `nextPageToken`. The docs do **not** guarantee that old data back to 2020 is retained, and the trade endpoint needs a concrete symbol/contract code — do not assume the `VN30F1M` alias is accepted.
 
-The API uses HMAC-SHA256 and requires both an API key and API secret. Set them only in your local shell; never commit them to `.env`, GitHub Actions, this repository, or a chat:
+The API uses HMAC-SHA256 and requires both an API key and API secret. The bounded GitHub probe workflow was skipped on 2026-12-13 because these two repository secrets were not configured; no DNSE historical data rows were retrieved. This does not prove the provider has no history. Set credentials only in your local shell or the repository's secret store; never commit them to source files:
 
 ```bash
 # Set these in your local shell, not in a tracked file.
