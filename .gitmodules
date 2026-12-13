@@ -8,3 +8,6 @@
 [submodule "data/bars/tempusoneps-vn-stock-data"]
 	path = data/bars/tempusoneps-vn-stock-data
 	url = https://github.com/tempusoneps/vn-stock-data.git
+[submodule "data/minute_price/algotrade-group9"]
+	path = data/minute_price/algotrade-group9
+	url = https://github.com/thachnhb/group9.git
