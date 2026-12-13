@@ -158,9 +158,12 @@ Download the two Drive folders and inspect their contents in ignored staging (no
 python scripts/fetch_staging_sources.py --source deepmm-public-drive
 python scripts/fetch_staging_sources.py --source protomarketmaker-drive
 python scripts/profile_staging.py --root staging --out staging/profile.json
+python scripts/partition_staging_candidates.py --source all
 ```
 
 The profiler reports row counts, timestamp ranges, distinct dates/contracts, schema, and a rough timestamp-gap classification. Review its output before deciding which files are raw ticks; minute OHLC files are explicitly classified as bars, not ticks.
+
+The partitioner writes source-separated, compressed CSVs under `staging/yearly/YYYY/` and a SHA-256 manifest. It preserves original columns and contract symbols, and does not merge overlapping sources or upload files to Git. The Google Drive data remains local-only until licence and market-data redistribution rights are checked.
 
 ## Data integrity rules
 
@@ -173,7 +176,7 @@ The profiler reports row counts, timestamp ranges, distinct dates/contracts, sch
 
 ## Known gaps
 
-- 2020: no public raw VN30F trade-tick source found.
+- 2020: no public raw VN30F trade-tick source found. 2021-01-01 to 2021-01-14 is also not present in the Group7 file.
 - 2021-01-15 to 2023-12-20: Group7 Drive file has 2,147,855 timestamped price/quantity rows across 687 distinct dates and 36 actual contracts. The licence is unknown; staging-only.
 - 2022: FiboMarketMaker Drive file has 1,173,837 quote-enriched F1M events across 249 dates; it overlaps Group7 and must be deduplicated.
 - 2023-01-03 to 2026-06-22: the pinned Hugging Face archive provides matched trades and two order-book streams; download and partition it locally.
