@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "scripts/profile_algotrade_obi_coverage.py"
+      - "scripts/audit_obi_hf_overlap.py"
+      - "tests/test_obi_hf_overlap.py"
       - "scripts/download_algotrade_obi.py"
       - ".github/workflows/audit-algotrade-obi.yml"
 
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +34,11 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Compile and test OBI audit utilities
+        run: |
+          python -m compileall -q scripts
+          python -m unittest tests.test_obi_hf_overlap -v
+
       - name: Download and verify pinned OBI archive
         run: python scripts/download_algotrade_obi.py --root staging/algotrade-obi-data
 
@@ -43,10 +50,7 @@ jobs:
 
       - name: Audit overlap with the daily Hugging Face mirror
         run: |
-          python scripts/audit_obi_hf_overlap.py \\
-            --raw-root staging/algotrade-obi-data/unpacked \\
-            --hf-root data \\
-            --output staging/obi-profile/OBI_HF_OVERLAP_AUDIT.json
+          python scripts/audit_obi_hf_overlap.py --raw-root staging/algotrade-obi-data/unpacked --hf-root data --output staging/obi-profile/OBI_HF_OVERLAP_AUDIT.json
 
       - name: Print critical gap audit
         run: |
