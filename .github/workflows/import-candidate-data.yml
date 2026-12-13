@@ -1,0 +1,58 @@
+name: Import additional VN30F candidate datasets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-candidate-data.yml"
+      - "scripts/import_candidate_sources.py"
+      - "scripts/validate_candidate_sources.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vn30f-candidate-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Import Group7, DeepMM and AlgoTrade Drive candidates
+        run: python scripts/import_candidate_sources.py --root data --staging staging/candidate_import
+
+      - name: Validate candidate files
+        run: python scripts/validate_candidate_sources.py --root data
+
+      - name: Validate canonical Hugging Face archive
+        run: python scripts/validate.py --root data
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new candidate records."
+            exit 0
+          fi
+          git commit -m "data: import additional VN30F historical candidates"
+          git fetch origin main
+          git rebase FETCH_HEAD
+          git push origin HEAD:main
