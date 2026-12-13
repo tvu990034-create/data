@@ -6,6 +6,7 @@ This repository is a year-partitioned archive of raw VN30 index-futures trade/ti
 
 | Source | Observed period | Granularity | Redistribution status |
 |---|---|---|---|
+| Hugging Face: kotorii1/algotrade-obi-data | 2023-01-03 to 2026-06-23 (last complete common session 2026-06-22) | 7,904,081 matched trades + 69,847,631 order-book rows + 80,731,171 order-book-size rows | 542,962,104-byte archive pinned by SHA-256; local download only because redistribution rights are unverified |
 | Hugging Face: smtrading/VN30F1M_CSV | 2025-09-15 onward; the companion viewer currently shows records through 2026-12-11 | Trade-level: DateTime, Volume, Price, MarketOrderType | Dataset page declares Apache-2.0; underlying exchange/vendor rights still need independent confirmation |
 | Kaggle: khimduong/vn30-market-making | 2024-01-02 to 2025-04-28 | Quote-bearing VN30F1M ticks | License and provenance not established; downloaded only to ignored staging |
 | Public Google Drive linked by algotrade-education/Group7 | Project describes tick-level data for 2021–2023 | Raw trade ticks, later resampled by that project to 1 minute | License not stated; downloaded only to ignored staging |
@@ -13,7 +14,9 @@ This repository is a year-partitioned archive of raw VN30 index-futures trade/ti
 
 The Kaggle range and row statistics are reported by a public research repository, not independently re-counted here. Its report states 1,562,136 quote-bearing ticks over 319 trading days. The Google Drive source is linked from the Group7 project README; the project describes in-sample 2021–2022 and out-of-sample 2023. See SOURCES.md for direct references and caveats.
 
-**100% coverage is not established.** The repository does not label weekdays as trading sessions or fill missing sessions with fabricated data. A complete coverage claim requires an authoritative HNX trading calendar and a complete source for every session and contract.
+The larger AlgoTrade archive was profiled by a separate public research project. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The data is hosted upstream on Hugging Face and is materialized locally by the scripts below, not copied into this public repository.
+
+**100% coverage is not established.** The 2020–2022 tick period remains unresolved. For 2023–2026, the archive provides substantial matched-trade and order-book coverage, but a full 100% claim still requires checking all sessions against an authoritative HNX calendar and validating missing/duplicate sessions and contract rollovers.
 
 
 ## Latest import (verified)
@@ -26,7 +29,7 @@ The initial Hugging Face mirror has been committed to `main`:
 | 2026 | 231 | 21,893,178 | 2026-01-05 to 2026-12-11 |
 | **Total** | **305** | **28,570,664** | **2025-09-15 to 2026-12-11** |
 
-The archive validator passed for all imported files. These counts describe dates actually present in the source, not the percentage of all HNX trading sessions. Years 2020–2024 remain unfilled in the public archive pending usable, verifiable tick files and redistribution rights.
+The archive validator passed for all imported files. These counts describe dates actually present in the source, not the percentage of all HNX trading sessions. The additional 2023–2026 AlgoTrade raw archive can be materialized locally using the instructions below; 2020–2022 remain the main unresolved tick-data gap.
 
 ## Layout
 
@@ -40,11 +43,16 @@ data/
   2025/
   2026/
   MANIFEST.csv
+  MANIFEST_ALGOTRADE_OBI.csv
   coverage_report.json
+  external/
+  YYYY/algotrade_obi/
 scripts/
   sync_hf.py
   validate.py
   fetch_staging_sources.py
+  download_algotrade_obi.py
+  partition_algotrade_obi.py
 sources/
   catalog.json
 ```
@@ -55,6 +63,34 @@ Daily Hugging Face files are stored unchanged under the year of their trading da
 data/2025/VN30F2509_20250915.csv.gz
 data/2026/VN30F...._20260102.csv.gz
 ```
+
+
+## Expanded raw archive: AlgoTrade 2023–2026
+
+The pinned Hugging Face archive `kotorii1/algotrade-obi-data` is a much larger source than the daily CSV mirror:
+
+| Stream | Rows | First event | Last event |
+|---|---:|---|---|
+| Derivatives matched trades | 7,904,081 | 2023-01-03 08:45:05.220648 | 2026-06-23 13:15:34.386344 |
+| Derivatives order book | 69,847,631 | 2023-01-03 08:45:02.681637 | 2026-06-23 13:15:38.883250 |
+| Derivatives order-book size | 80,731,171 | 2023-01-03 08:45:02.681637 | 2026-06-23 13:38:27.913996 |
+| VN30 underlying | 2,218,593 | 2023-01-03 09:00:22.249581 | 2026-06-22 14:45:10.394666 |
+
+The source profile reports 862 sessions, of which 861 are complete; the partial 2026-06-23 session is excluded from the complete-session history. The archive is 542,962,104 bytes and expands to about 703 MiB. Its SHA-256 is pinned in `sources/catalog.json`.
+
+The archive is deliberately **not committed to this public repository** because its upstream licence and underlying market-data redistribution rights have not been independently confirmed. Download it into the ignored `data/external/` directory, then partition all streams into year folders:
+
+```bash
+git clone --recurse-submodules https://github.com/tvu990034-create/data.git
+cd data
+python -m pip install -r requirements.txt
+python scripts/download_algotrade_obi.py
+python scripts/partition_algotrade_obi.py --years 2023-2026
+```
+
+The script creates local files such as `data/2023/algotrade_obi/derivatives_matched.parquet`, `data/2024/algotrade_obi/derivatives_orderbook.parquet`, and a SHA-256 manifest at `data/MANIFEST_ALGOTRADE_OBI.csv`. It preserves actual contract symbols and does not create a synthetic continuous contract.
+
+For a second independent 2023 reference, `data/2023/algotrade-deepmm` is a Git submodule pointing to a public repository containing 760,180 raw price/timestamp/symbol events across 249 sessions. Initialize it with `git submodule update --init --recursive`. Its source licence is also not stated.
 
 ## Automatic sync
 
@@ -95,9 +131,10 @@ These downloads go under `staging/`, which is excluded from Git. Do not move the
 
 ## Known gaps
 
-- 2020: no public raw VN30F tick file located yet.
-- 2021–2023: a public Drive link is described as tick-level by its publishing project, but its license and exact raw date coverage have not been independently established.
-- 2024–2025: the Kaggle dataset is a strong candidate, but its license and provenance are not documented in the research source; it is not automatically re-hosted.
-- 2025–2026: Hugging Face provides daily compressed trade records from 2025-09-15 through the latest date shown by its viewer. This is partial calendar coverage, not a 100%-complete historical archive.
+- 2020–2022: no independently verified public raw VN30F tick archive has been located.
+- 2023–2026-06-22: a large raw AlgoTrade matched-trade and order-book archive is available on Hugging Face; download and partition it locally using the scripts above.
+- 2026-06-23: the AlgoTrade archive contains a partial session only.
+- 2025-09-15 to 2026-12-11: the separate daily Hugging Face CSV mirror extends the recent trade tape beyond the AlgoTrade archive.
+- Kaggle and Google Drive candidates may add more dates, but their provenance/licences and exact overlap are not established; they remain staging-only.
 
 See [SOURCES.md](SOURCES.md) before using or redistributing any data.
