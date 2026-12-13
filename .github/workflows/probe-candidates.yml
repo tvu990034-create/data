@@ -23,6 +23,18 @@ on:
         description: "Probe XNO VN30F1M continuous 1m bars (requires XNO_API_KEY secret)"
         type: boolean
         default: false
+      include_mvp_momentum:
+        description: "Profile public 1m OHLCV candidate (2021–2026); not ticks"
+        type: boolean
+        default: true
+      include_group9_minute_sample:
+        description: "Profile lossy one-record-per-minute candidate (2021–2025); not ticks"
+        type: boolean
+        default: true
+      include_zbounce_ohlc:
+        description: "Profile 1m OHLC candidate (2022–2025); not ticks"
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
@@ -85,8 +97,26 @@ jobs:
           fi
           python scripts/fetch_xno_vn30f1m.py --symbol VN30F1M --frequency 1m
 
+      - name: Download MVP Momentum 1m aggregate candidate (not ticks)
+        if: github.event_name == 'push' || inputs.include_mvp_momentum
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source mvp-momentum-drive
+
+      - name: Download Group9 one-record-per-minute candidate (not ticks)
+        if: github.event_name == 'push' || inputs.include_group9_minute_sample
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source group9-minute-sample-drive
+
+      - name: Download Z-Bounce 1m OHLC candidate (not ticks)
+        if: github.event_name == 'push' || inputs.include_zbounce_ohlc
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source zbounce-ohlc-drive
+
       - name: Profile downloaded candidate files
         run: python scripts/profile_staging.py --root staging --out staging/profile.json
+
+      - name: Print candidate profile for audit
+        run: cat staging/profile.json
 
       - name: Partition each candidate separately by year
         run: python scripts/partition_staging_candidates.py --source all --root staging --output staging/yearly
