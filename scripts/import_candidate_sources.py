@@ -19,8 +19,10 @@ import io
 import json
 import re
 import shutil
+import sqlite3
 from collections import defaultdict
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -222,6 +224,106 @@ def monthly_import(
     return records
 
 
+
+def compare_trade_candidate_keys(root: Path, staging: Path) -> dict:
+    """Measure exact timestamp+contract+price key overlap between Group7 and DeepMM.
+
+    This is a conservative duplicate-key check, not a guarantee that every key
+    maps to one unique exchange execution (a feed may contain same-time prints).
+    """
+    group7_files = sorted((root / "2021" / "tick_candidates" / "group7").glob("*.csv.gz"))
+    group7_files += sorted((root / "2022" / "tick_candidates" / "group7").glob("*.csv.gz"))
+    group7_files += sorted((root / "2023" / "tick_candidates" / "group7").glob("*.csv.gz"))
+    deepmm_files = sorted((root / "2023" / "tick_candidates" / "deepmm").glob("DEEPMM_*.csv.gz"))
+    if not group7_files or not deepmm_files:
+        return {"status": "not_run", "reason": "Group7 or DeepMM candidate files are absent"}
+
+    staging.mkdir(parents=True, exist_ok=True)
+    db_path = staging / "candidate_overlap.sqlite3"
+    db_path.unlink(missing_ok=True)
+    connection = sqlite3.connect(db_path)
+    connection.execute("PRAGMA journal_mode=OFF")
+    connection.execute("PRAGMA synchronous=OFF")
+    connection.execute("PRAGMA temp_store=FILE")
+    connection.execute(
+        "CREATE TABLE group7 (ts TEXT NOT NULL, symbol TEXT NOT NULL, price TEXT NOT NULL, "
+        "PRIMARY KEY (ts, symbol, price)) WITHOUT ROWID"
+    )
+    connection.execute(
+        "CREATE TABLE deepmm (ts TEXT NOT NULL, symbol TEXT NOT NULL, price TEXT NOT NULL, "
+        "PRIMARY KEY (ts, symbol, price)) WITHOUT ROWID"
+    )
+
+    def ingest(paths: list[Path], table: str) -> dict:
+        total_rows = 0
+        invalid_rows = 0
+        batch = []
+        for path in paths:
+            with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                if not reader.fieldnames:
+                    raise ValueError(f"{path}: missing header for overlap audit")
+                columns = {str(x).strip().lower(): x for x in reader.fieldnames}
+                time_col = columns.get("datetime") or columns.get("timestamp")
+                symbol_col = columns.get("tickersymbol") or columns.get("symbol")
+                price_col = columns.get("price")
+                if not time_col or not symbol_col or not price_col:
+                    raise ValueError(f"{path}: overlap audit requires timestamp, symbol and price")
+                for row in reader:
+                    total_rows += 1
+                    try:
+                        timestamp = str(row.get(time_col, "")).strip()
+                        symbol = str(row.get(symbol_col, "")).strip()
+                        raw_price = str(row.get(price_col, "")).strip()
+                        if not timestamp or not symbol or not raw_price:
+                            raise ValueError("empty key field")
+                        price = format(Decimal(raw_price).normalize(), "f")
+                    except (InvalidOperation, ValueError):
+                        invalid_rows += 1
+                        continue
+                    batch.append((timestamp, symbol, price))
+                    if len(batch) >= 50000:
+                        connection.executemany(
+                            f"INSERT OR IGNORE INTO {table}(ts,symbol,price) VALUES (?,?,?)", batch
+                        )
+                        connection.commit()
+                        batch.clear()
+        if batch:
+            connection.executemany(
+                f"INSERT OR IGNORE INTO {table}(ts,symbol,price) VALUES (?,?,?)", batch
+            )
+            connection.commit()
+        distinct = connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        return {"rows": total_rows, "distinct_keys": distinct, "invalid_key_rows": invalid_rows}
+
+    try:
+        group7 = ingest(group7_files, "group7")
+        deepmm = ingest(deepmm_files, "deepmm")
+        overlap = connection.execute(
+            "SELECT COUNT(*) FROM group7 g INNER JOIN deepmm d "
+            "ON g.ts=d.ts AND g.symbol=d.symbol AND g.price=d.price"
+        ).fetchone()[0]
+        group7_only = group7["distinct_keys"] - overlap
+        deepmm_only = deepmm["distinct_keys"] - overlap
+        union = group7_only + deepmm["distinct_keys"]
+        return {
+            "status": "completed",
+            "key_definition": ["exact timestamp string", "contract symbol", "normalized decimal price"],
+            "group7": group7,
+            "deepmm": deepmm,
+            "exact_shared_keys": overlap,
+            "group7_keys_not_in_deepmm": group7_only,
+            "deepmm_keys_not_in_group7": deepmm_only,
+            "distinct_key_union": union,
+            "shared_fraction_of_deepmm_keys": round(overlap / deepmm["distinct_keys"], 6) if deepmm["distinct_keys"] else None,
+            "shared_fraction_of_group7_keys": round(overlap / group7["distinct_keys"], 6) if group7["distinct_keys"] else None,
+            "caveat": "Exact key overlap is a duplicate indicator, not a unique exchange execution ID. Same-time same-price executions may be distinct; timestamps are compared as source strings because source timezone metadata is unresolved."
+        }
+    finally:
+        connection.close()
+        db_path.unlink(missing_ok=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("data"))
@@ -281,9 +383,16 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(records)
 
+    overlap_report = {}
+    try:
+        overlap_report = compare_trade_candidate_keys(args.root, args.staging)
+    except Exception as exc:
+        overlap_report = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
+
     report = {
         "generated_at_utc": datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "sources": SOURCES,
+        "group7_vs_deepmm_overlap": overlap_report,
         "files_written": len(records),
         "rows_written_by_source": {
             source: sum(x["rows"] for x in records if x["source_id"] == source)
