@@ -1,0 +1,66 @@
+{
+  "generated_at_utc": "2026-12-13T16:05:14Z",
+  "validation": "passed",
+  "calendar_coverage_verified": false,
+  "coverage_percent": null,
+  "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar.",
+  "years": {
+    "2020": {
+      "files": 0,
+      "rows": 0,
+      "unique_trading_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "status": "missing"
+    },
+    "2021": {
+      "files": 0,
+      "rows": 0,
+      "unique_trading_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "status": "missing"
+    },
+    "2022": {
+      "files": 0,
+      "rows": 0,
+      "unique_trading_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "status": "missing"
+    },
+    "2023": {
+      "files": 0,
+      "rows": 0,
+      "unique_trading_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "status": "missing"
+    },
+    "2024": {
+      "files": 0,
+      "rows": 0,
+      "unique_trading_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "status": "missing"
+    },
+    "2025": {
+      "files": 74,
+      "rows": 6677486,
+      "unique_trading_dates": 74,
+      "first_date": "2025-09-15",
+      "last_date": "2025-12-31",
+      "status": "data_present"
+    },
+    "2026": {
+      "files": 231,
+      "rows": 21893178,
+      "unique_trading_dates": 231,
+      "first_date": "2026-01-05",
+      "last_date": "2026-12-11",
+      "status": "data_present"
+    }
+  },
+  "errors": []
+}
