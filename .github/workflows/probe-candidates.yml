@@ -1,0 +1,77 @@
+name: Probe additional public VN30F data sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_group7:
+        description: "Probe Group7 public Drive tick file (claimed 2021–2023)"
+        type: boolean
+        default: true
+      include_deepmm_drive:
+        description: "Probe DeepMM public Drive folder"
+        type: boolean
+        default: true
+      include_protomarketmaker:
+        description: "Probe Proto/FiboMarketMaker Drive folder (claimed 2022–2025)"
+        type: boolean
+        default: true
+      include_kaggle:
+        description: "Probe Kaggle candidate (license/provenance unknown)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_staging_sources.py"
+      - "scripts/profile_staging.py"
+      - ".github/workflows/probe-candidates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Download Group7 public tick candidate
+        if: github.event_name == 'push' || inputs.include_group7
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source google-drive
+
+      - name: Download DeepMM public Drive candidate
+        if: github.event_name == 'push' || inputs.include_deepmm_drive
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source deepmm-public-drive
+
+      - name: Download Proto/FiboMarketMaker candidate
+        if: github.event_name == 'push' || inputs.include_protomarketmaker
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source protomarketmaker-drive
+
+      - name: Download Kaggle candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.include_kaggle
+        continue-on-error: true
+        run: python scripts/fetch_staging_sources.py --source kaggle
+
+      - name: Profile downloaded candidate files
+        run: python scripts/profile_staging.py --root staging --out staging/profile.json
+
+      - name: Upload only the profile report (never upload raw candidate data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f-candidate-source-profile
+          path: staging/profile.json
+          if-no-files-found: warn
+          retention-days: 14
