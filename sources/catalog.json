@@ -239,6 +239,44 @@
       "auto_sync": false,
       "staging_only": true,
       "notes": "README reports raw tick-level matched trades for 497 IS days and 498 OOS days, but requires api.algotrade.vn PostgreSQL credentials and provides no public raw file/download link. Not counted."
+    },
+    {
+      "id": "xno_vn30f1m_continuous_ohlcv",
+      "kind": "continuous_alias_ohlcv_bars",
+      "url": "https://github.com/xno-quant/xnoapi",
+      "docs_url": "https://xnoapi.readthedocs.io/vi/latest/quickstart.html",
+      "pypi_url": "https://pypi.org/project/xnoapi/",
+      "endpoint": "https://d16sdkoet71cxx.cloudfront.net/data-derivates",
+      "symbol": "VN30F1M",
+      "frequencies": [
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1H",
+        "1D"
+      ],
+      "documented_sample_first_bar": "2018-08-13T09:01:00",
+      "auth": "XNO_API_KEY",
+      "retention": "not_verified",
+      "auto_sync": false,
+      "local_script": "scripts/fetch_xno_vn30f1m.py",
+      "local_output": "staging/xno/",
+      "license": "SDK is open source; source market-data redistribution rights not independently verified",
+      "notes": "Continuous provider-alias OHLCV only. Public documentation sample shows a 2018-08-13 1m bar but does not prove complete history. Keep separate from raw tick coverage."
+    },
+    {
+      "id": "bobbyaxerol_owner_vn30f1m_raw_1m",
+      "kind": "owner_provided_raw_ohlcv_bars",
+      "url": "https://github.com/BobbyAxerol/trading-historical-data",
+      "observed_period_claim": "2018 through 2026-08-18",
+      "resolution": "1m",
+      "public_download_url": null,
+      "source_status": "owner_provided_not_in_public_repo_tree",
+      "auto_sync": false,
+      "license": "not verified",
+      "count_toward_public_archive": false,
+      "notes": "Public code includes a CSV bridge and tests; the raw CSV itself is not present in the public GitHub tree and is described as owner-provided. Do not count until actual file is available."
     }
   ],
   "uncovered_years_or_periods": [
