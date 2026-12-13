@@ -3,7 +3,7 @@
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "Canonical daily HF mirror rows remain the values in years[]. Additional 2021-2025 candidates are tracked separately and overlap substantially: Group7/DeepMM share 709,675 exact timestamp+contract+price keys. FiboMarketMaker is quote-state data, not matched trades. No HNX calendar coverage percentage is claimed; 2020 raw tick data remains unresolved and 2025-04-29 to 2025-09-14 remains a known gap among the imported public sources.",
+  "coverage_note": "Canonical daily HF mirror rows remain the values in years[]. Additional 2021-2025 candidates are tracked separately and overlap substantially: Group7/DeepMM share 709,675 exact timestamp+contract+price keys. FiboMarketMaker is quote-state data, not matched trades. No HNX calendar coverage percentage is claimed; 2020 raw tick data remains unresolved and 2025-04-29 to 2025-09-14 remains a known gap among the imported public sources. A separate public submodule now links 455,108 OHLCV bars (1m/5m/15m) from 2018-08-13 to 2026-10-15; these bars are not included in raw tick coverage and are not a continuous 1m series through 2026.",
   "years": {
     "2020": {
       "files": 0,
@@ -109,6 +109,32 @@
       "status": "not_fetched_no_xno_api_key",
       "historical_trade_rows": 0,
       "meaning": "Separate API key required; documented OHLCV sample is not part of the tick archive."
+    },
+    "tempusoneps_vn_stock_data_bars": {
+      "status": "linked_by_git_submodule",
+      "submodule_path": "data/bars/tempusoneps-vn-stock-data",
+      "revision": "5c421d8e88eba9653e08c1ffb60fa0ace9d61040",
+      "total_rows": 455108,
+      "files": {
+        "1m": {
+          "rows": 323942,
+          "first": "2018-08-13 09:00:00",
+          "last": "2024-06-24 14:45:00"
+        },
+        "5m": {
+          "rows": 103064,
+          "first": "2018-08-13 09:00:00",
+          "last": "2026-10-15 14:45:00"
+        },
+        "15m": {
+          "rows": 28102,
+          "first": "2018-08-13 09:00:00",
+          "last": "2024-07-23 14:45:00"
+        }
+      },
+      "license": "no LICENSE file found upstream; rights not verified",
+      "count_toward_tick_coverage": false,
+      "notes": "Continuous-alias OHLCV bars; not raw matched trades or order-book updates. Source and roll methodology not pinned per file."
     }
   },
   "profiles": {
