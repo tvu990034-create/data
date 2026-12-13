@@ -105,7 +105,27 @@ The profile report is an investigation aid, not a coverage certificate.
 - Current docs do not state how far back the trade-history endpoint retains data. A request for an old date may return no rows or reject an expired contract. It is therefore an unverified candidate, not counted toward coverage until probed.
 - Local scripts: `scripts/dnse_list_contracts.py` and `scripts/dnse_fetch_ticks.py`. Credentials must remain in environment variables `DNSE_API_KEY` and `DNSE_API_SECRET`; the scripts write raw responses into ignored `staging/dnse/` only.
 
-## 8. Other documented but non-public sources
+## 8. XNO API — historical continuous-alias OHLCV bars (API key required)
+
+- Official SDK: https://github.com/xno-quant/xnoapi
+- PyPI: https://pypi.org/project/xnoapi/
+- Documentation: https://xnoapi.readthedocs.io/vi/latest/quickstart.html
+- The SDK exposes `get_derivatives_hist("VN30F1M", "1m")`; its current source posts to the XNO derivatives history endpoint and requires an XNO API key.
+- Public documentation includes an example whose first displayed VN30F1M 1m bar is `2018-08-13 09:01:00`. This is a sample row, not evidence that the full dataset begins there or has complete coverage to today.
+- Supported frequencies documented by the current source include 1m, 5m, 15m, 30m, 1H and 1D.
+- Local script: `scripts/fetch_xno_vn30f1m.py`. Set `XNO_API_KEY` in the local environment. It writes year-partitioned compressed OHLCV files and SHA-256 manifests under ignored `staging/xno/`.
+- Data type: provider continuous-alias OHLCV bars. It is not matched-trade tick data or order-book data and must not be included in tick coverage totals.
+- Coverage retention, continuous contract roll construction, volume units, gaps and commercial redistribution terms require independent verification before research/production use.
+
+## 9. BobbyAxerol — owner-provided 1m CSV bridge (not publicly downloadable)
+
+- Project: https://github.com/BobbyAxerol/trading-historical-data
+- Its public source inventory documents a raw VN30F1M historical 1m CSV bridge from 2018 through 2026-08-18, plus a separately derived/adjusted reference file.
+- The bridge expects the CSV inputs mounted from a separate owner-provided input directory; the repository's public tree contains the bridge code and tests, but no raw CSV files or public download URL.
+- The project explicitly keeps raw OHLCV distinct from the adjusted analytical series. Do not conflate this with the XNO continuous alias, with matched trade events, or with 1m OHLCV generated from ticks.
+- Not counted in coverage until the owner-provided files are actually obtained and independently profiled.
+
+## 10. Other documented but non-public sources
 
 ### Additional AlgoTrade project references
 - [algotrade-education/Group14](https://github.com/algotrade-education/Group14) reports raw matched trades and volume from the private AlgoTrade PostgreSQL database for 2022-2025. It does not provide a public raw file or Drive link; credentials are required.
