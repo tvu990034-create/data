@@ -39,9 +39,10 @@ class SearchingTAPartitionTests(unittest.TestCase):
             root = Path(temp_dir)
             source = root / "source.csv"
             source.write_text(
-                "datetime,price,bid_price,ask_price,volume\n"
-                "2022-01-03 09:00:00.000002,1500,1500,1500.1,100\n"
-                "2021-12-31 14:20:00.000001,1500,1499.9,1500,110\n",
+                """datetime,price,bid_price,ask_price,volume
+2022-01-03 09:00:00.000002,1500,1500,1500.1,100
+2021-12-31 14:20:00.000001,1500,1499.9,1500,110
+""",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "not chronological"):
