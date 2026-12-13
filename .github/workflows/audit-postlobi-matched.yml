@@ -1,0 +1,71 @@
+name: Audit PostLOBI VN30F matched-trade history
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sources/POSTLOBI_MATCHED_MANIFEST_2026-12-14.json"
+      - "scripts/fetch_postlobi_matched.py"
+      - "scripts/profile_postlobi_matched.py"
+      - "tests/test_postlobi_profile.py"
+      - ".github/workflows/audit-postlobi-matched.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: postlobi-matched-history-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile and test PostLOBI audit utilities
+        run: |
+          python -m compileall -q scripts
+          python -m unittest tests.test_postlobi_profile -v
+
+      - name: Download and verify pinned PostLOBI matched Parquet files
+        run: python scripts/fetch_postlobi_matched.py --workers 4 --root staging/postlobi
+
+      - name: Profile matched events by day, month and year
+        run: |
+          python scripts/profile_postlobi_matched.py \
+            --root staging/postlobi \
+            --output-dir staging/postlobi-profile
+
+      - name: Print verified coverage profile
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("staging/postlobi-profile/POSTLOBI_MATCHED_TICK_PROFILE.json").read_text())
+          print(json.dumps({
+            "schema": p["schema"],
+            "overall": p["overall"],
+            "by_year": p["by_year"],
+            "by_month": p["by_month"],
+          }, indent=2))
+          PY
+
+      - name: Upload metadata only (never upload raw market data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: postlobi-matched-tick-coverage
+          path: staging/postlobi-profile/
+          if-no-files-found: error
+          retention-days: 30
