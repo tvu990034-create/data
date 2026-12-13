@@ -68,7 +68,7 @@ def parse_year(timestamp: str) -> int:
 
 
 def close_writers(writers: dict, commit: bool) -> None:
-    for raw, text, output_path, temp_path in writers.values():
+    for raw, text, output_path, temp_path, writer in writers.values():
         try:
             text.close()
         finally:
