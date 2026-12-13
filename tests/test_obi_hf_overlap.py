@@ -19,7 +19,7 @@ class OBIHFOverlapTests(unittest.TestCase):
             db = duckdb.connect()
             try:
                 db.execute(
-                    """
+                    f"""
                     COPY (
                       SELECT TIMESTAMP '2025-09-15 09:00:00.000001' AS datetime,
                              'VN30F2509' AS tickersymbol, 1800.0 AS matched_price,
@@ -27,9 +27,8 @@ class OBIHFOverlapTests(unittest.TestCase):
                       UNION ALL
                       SELECT TIMESTAMP '2025-09-15 09:00:01.000001',
                              'VN30F2509', 1800.1, 3.0
-                    ) TO ? (FORMAT PARQUET)
-                    """,
-                    [str(matched / "part.parquet")],
+                    ) TO '{(matched / "part.parquet").as_posix()}' (FORMAT PARQUET)
+                    """
                 )
             finally:
                 db.close()
