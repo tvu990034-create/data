@@ -118,9 +118,7 @@ jobs:
       - name: Fetch pinned SearchingTA raw-tick candidate (temporary only)
         run: |
           mkdir -p staging/searchingta
-          curl --fail --location --retry 3 \\
-            "https://raw.githubusercontent.com/algotrade-plutus/SearchingTA/b67851597839f5f1a6753ae8fbe9f24f8e17f939/2018-01-01-2025-01-10.csv" \\
-            -o staging/searchingta/source.csv
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/algotrade-plutus/SearchingTA/b67851597839f5f1a6753ae8fbe9f24f8e17f939/2018-01-01-2025-01-10.csv" -o staging/searchingta/source.csv
 
       - name: Validate and partition SearchingTA candidate locally (do not upload raw partitions)
         run: python scripts/partition_searchingta_ticks.py --source staging/searchingta/source.csv --output-root staging/searchingta_yearly --force
