@@ -56,7 +56,7 @@ Last researched: 2026-12-13. The public parent repository contains the HF daily 
 
 - Direct public file link: https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf
 - Linked from: https://github.com/algotrade-education/Group7
-- Directly downloaded on 2026-12-13 and parsed from `staging/algotrade_group7/data.csv`.
+- Directly downloaded on 2026-12-13, profiled, then committed as source-separated monthly candidate partitions under `data/YYYY/tick_candidates/group7/`.
 - Observed: **2,147,855 rows**, 687 distinct dates, 36 contract symbols; first timestamp `2021-01-15 10:29:55.249470`, last `2023-12-20 14:45:16.676452`.
 - Schema: `datetime,tickersymbol,price,quantity`; zero invalid datetime rows in the profiler. Median positive timestamp gap over the sampled adjacent rows: 4.234 seconds.
 - The Group7 README says its price and quantity were extracted from a private database and then resampled to one-minute bars for that project's strategy. The file itself is event-like and contains actual monthly VN30F contract symbols.
@@ -74,7 +74,7 @@ Last researched: 2026-12-13. The public parent repository contains the HF daily 
 ### Proto/FiboMarketMaker folder
 - Folder: https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF
 - Linked from [algotrade-plutus/FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker).
-- Directly profiled `VN30F1M_data.csv` files:
+- Directly profiled and imported as `quote_state` files (not matched trades) under `data/YYYY/quote_state/algotrade_drive/`:
   - 2022 IS: 1,173,837 rows, 249 dates, 2022-01-04 to 2022-12-30.
   - 2024–2025 OS: 1,562,410 rows, 319 dates, 2024-01-02 to 2025-04-28.
 - Also includes VN30F2M companion files: 199,400 rows in 2022 and 240,375 rows in 2024–2025.
@@ -82,16 +82,7 @@ Last researched: 2026-12-13. The public parent repository contains the HF daily 
 - The 2024–2025 F1M file overlaps in period/date count with the Kaggle `khimduong/vn30-market-making` candidate (reported 1,562,136 rows over 319 days). It may be a related copy; do not add them together until exact timestamp/contract/price de-duplication is done.
 - Monthly files are committed under `data/YYYY/quote_state/algotrade_drive/`. They are quote-enriched processed market-state rows, not untouched matched trades. Licence and original market-data redistribution rights are not stated.
 
-Download and inspect:
-
-```bash
-python scripts/fetch_staging_sources.py --source google-drive
-python scripts/fetch_staging_sources.py --source deepmm-public-drive
-python scripts/fetch_staging_sources.py --source protomarketmaker-drive
-python scripts/profile_staging.py --root staging --out staging/profile.json
-```
-
-The profile report is an investigation aid, not a coverage certificate.
+The original source links remain useful for provenance and authorized re-download. The committed file receipt is `data/CANDIDATE_MANIFEST.csv`; the exact Group7/DeepMM overlap audit is `data/CANDIDATE_IMPORT_REPORT.json`; and per-file validation is `data/CANDIDATE_VALIDATION.json`. The import keeps source families separate and does not silently deduplicate same-time, same-price records.
 
 ## 7. DNSE LightSpeed OpenAPI — direct historical trades (credentialed candidate)
 
@@ -148,6 +139,22 @@ The profile report is an investigation aid, not a coverage certificate.
 - The channel is a real-time SignalR/WebSocket feed that requires Vietstock authentication and a product entitlement. It is not a public historical dump and cannot backfill 2020–2026 by itself.
 - Vietstock also documents `GET /demo/derivativedeals?code=VN30F2M&package=0` and a history endpoint for OHLC bars. The demo deals endpoint is package/sequence-based intraday data, not a multi-year historical trade archive.
 - Data status: useful prospective live capture source if a licensed account is available; no data imported or counted toward historical coverage.
+
+## Candidate import and deduplication status
+
+The 2026-12-13 candidate import wrote **104 files / 6,084,057 rows**:
+- Group7: 2,147,855 event rows in 36 files.
+- DeepMM: 760,180 price/contract rows in 13 files.
+- FiboMarketMaker: 3,176,022 quote-state rows in 55 files.
+
+The Group7/DeepMM exact-key audit used `(timestamp string, contract symbol, normalized decimal price)`:
+- 709,675 shared keys.
+- 93.3562% of DeepMM keys also occur in Group7.
+- Exact-key union: 2,198,360.
+
+This does not prove unique execution identity: same-time, same-price executions may be distinct, and source timezone semantics have not been verified. Therefore the archive keeps the source families separate; use an explicit deduplication policy before deriving a combined tape. The quote-state files are not classified as matched trades. Their nine invalid prices remain present for audit but must be excluded from price-based processing.
+
+All Drive/GitHub candidate source licences are unknown or unstated. Do not redistribute outside this repository until the data owner and original exchange/vendor terms permit it.
 
 ## Coverage interpretation
 
