@@ -18,6 +18,9 @@ DRIVE_FOLDERS = {
     # Proto/FiboMarketMaker data folder. README describes matched, bid/ask and
     # daily-close data for VN30F1M/F2M from 2022-01-01 to 2025-08-01.
     "protomarketmaker": "181d7JcfHilIvviLgEuaDt2VqwZLYnYUF",
+    "mvp-momentum": "1GLcpnhK_eUb9Qnp_T-4Z_VrZWR1185Ta",
+    "group9-minute-sample": "1bK3aXEVfabASZs2xV8VBXYA0mXjQtB-A",
+    "zbounce-ohlc": "1R84iCUwO-t_aQxzGqmNYGrtEezPttzSK",
 }
 KAGGLE_URL = "https://www.kaggle.com/api/v1/datasets/download/khimduong/vn30-market-making"
 
@@ -82,6 +85,9 @@ def main() -> int:
             "google-drive",
             "deepmm-public-drive",
             "protomarketmaker-drive",
+            "mvp-momentum-drive",
+            "group9-minute-sample-drive",
+            "zbounce-ohlc-drive",
             "kaggle",
         ],
     )
@@ -94,6 +100,12 @@ def main() -> int:
         fetch_drive_folder("deepmm-public", args.staging / "algotrade_deepmm_public_drive")
     elif args.source == "protomarketmaker-drive":
         fetch_drive_folder("protomarketmaker", args.staging / "algotrade_protomarketmaker_drive")
+    elif args.source == "mvp-momentum-drive":
+        fetch_drive_folder("mvp-momentum", args.staging / "mvp_momentum_drive")
+    elif args.source == "group9-minute-sample-drive":
+        fetch_drive_folder("group9-minute-sample", args.staging / "group9_minute_sample_drive")
+    elif args.source == "zbounce-ohlc-drive":
+        fetch_drive_folder("zbounce-ohlc", args.staging / "zbounce_ohlc_drive")
     else:
         fetch_kaggle(args.staging / "kaggle" / "khimduong-vn30-market-making.zip")
     return 0
