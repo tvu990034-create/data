@@ -38,8 +38,7 @@
       "kind": "trade_ticks",
       "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
       "project_url": "https://github.com/algotrade-education/Group7",
-      "claimed_start": "2021-01-01",
-      "claimed_end": "2023-12-31",
+      "claimed_years": ["2021", "2022", "2023"],
       "license": "unknown",
       "auto_sync": false,
       "staging_only": true,
@@ -59,7 +58,7 @@
   ],
   "uncovered_years_or_periods": [
     "2020",
-    "2021-01-01 through 2021-05-31",
+    "2021-2023 candidate Drive files not yet imported or calendar-validated",
     "2024 periods outside the candidate Kaggle archive",
     "2025-04-29 through 2025-09-14",
     "Any session missing from the daily source files"
