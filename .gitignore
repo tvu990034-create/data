@@ -12,3 +12,9 @@ venv/
 __pycache__/
 *.py[cod]
 .hf-cache/
+
+
+# Large locally materialized market-data archives (source URLs + hashes are tracked)
+data/external/
+data/*/algotrade_obi/
+data/MANIFEST_ALGOTRADE_OBI.csv
