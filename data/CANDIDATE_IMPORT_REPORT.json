@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T16:43:31Z",
+  "generated_at_utc": "2026-12-13T16:50:14Z",
   "sources": {
     "group7": {
       "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
@@ -19,6 +19,31 @@
       "license": "not stated",
       "note": "Quote-bearing market-state rows with bid/ask/spread fields. Price column does not prove each row is a matched trade; timestamps are timezone-naive."
     }
+  },
+  "group7_vs_deepmm_overlap": {
+    "status": "completed",
+    "key_definition": [
+      "exact timestamp string",
+      "contract symbol",
+      "normalized decimal price"
+    ],
+    "group7": {
+      "rows": 2147855,
+      "distinct_keys": 2147855,
+      "invalid_key_rows": 0
+    },
+    "deepmm": {
+      "rows": 760180,
+      "distinct_keys": 760180,
+      "invalid_key_rows": 0
+    },
+    "exact_shared_keys": 709675,
+    "group7_keys_not_in_deepmm": 1438180,
+    "deepmm_keys_not_in_group7": 50505,
+    "distinct_key_union": 2198360,
+    "shared_fraction_of_deepmm_keys": 0.933562,
+    "shared_fraction_of_group7_keys": 0.330411,
+    "caveat": "Exact key overlap is a duplicate indicator, not a unique exchange execution ID. Same-time same-price executions may be distinct; timestamps are compared as source strings because source timezone metadata is unresolved."
   },
   "files_written": 104,
   "rows_written_by_source": {
