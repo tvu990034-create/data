@@ -90,14 +90,23 @@ def main() -> int:
                 output_dir = args.output_root / str(year) / "algotrade_obi"
                 output_dir.mkdir(parents=True, exist_ok=True)
                 output_path = output_dir / f"{stream_name}.parquet"
-                output_sql = sql_string(str(output_path))
-                connection.execute(
-                    f"COPY ("
-                    f"SELECT * FROM read_parquet({pattern_sql}) "
-                    f"WHERE year(datetime) = {year}"
-                    f") TO {output_sql} "
-                    f"(FORMAT PARQUET, COMPRESSION ZSTD)"
-                )
+                temp_path = output_path.with_name(output_path.name + ".part")
+                temp_path.unlink(missing_ok=True)
+                output_sql = sql_string(str(temp_path))
+                try:
+                    connection.execute(
+                        f"COPY ("
+                        f"SELECT * FROM read_parquet({pattern_sql}) "
+                        f"WHERE year(datetime) = {year}"
+                        f") TO {output_sql} "
+                        f"(FORMAT PARQUET, COMPRESSION ZSTD)"
+                    )
+                    if temp_path.stat().st_size == 0:
+                        raise RuntimeError(f"DuckDB wrote an empty partition: {temp_path}")
+                    temp_path.replace(output_path)
+                except Exception:
+                    temp_path.unlink(missing_ok=True)
+                    raise
 
                 records.append({
                     "year": year,
