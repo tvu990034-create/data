@@ -1,8 +1,200 @@
 {
   "validation": "passed",
-  "candidate_file_count": 12,
-  "rows": 714021,
+  "candidate_file_count": 115,
+  "rows": 6773637,
   "files": [
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-01.csv.gz",
+      "rows": 41,
+      "first_timestamp": "2021-01-15T10:29:55.249470",
+      "last_timestamp": "2021-01-15T10:36:38.985439",
+      "invalid_price_rows": 0,
+      "bytes": 455
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-02.csv.gz",
+      "rows": 26000,
+      "first_timestamp": "2021-02-08T08:45:01.399294",
+      "last_timestamp": "2021-02-26T14:45:51.312642",
+      "invalid_price_rows": 0,
+      "bytes": 318067
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-03.csv.gz",
+      "rows": 58661,
+      "first_timestamp": "2021-03-01T08:45:05.391659",
+      "last_timestamp": "2021-03-31T14:45:52.693532",
+      "invalid_price_rows": 0,
+      "bytes": 708003
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-04.csv.gz",
+      "rows": 51695,
+      "first_timestamp": "2021-04-01T08:45:03.489041",
+      "last_timestamp": "2021-04-29T14:46:03.825899",
+      "invalid_price_rows": 0,
+      "bytes": 634364
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-05.csv.gz",
+      "rows": 67102,
+      "first_timestamp": "2021-05-04T08:45:04.430726",
+      "last_timestamp": "2021-05-31T14:45:00.661564",
+      "invalid_price_rows": 0,
+      "bytes": 815455
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-06.csv.gz",
+      "rows": 73262,
+      "first_timestamp": "2021-06-01T08:45:04.529363",
+      "last_timestamp": "2021-06-30T14:47:09.593733",
+      "invalid_price_rows": 0,
+      "bytes": 889623
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-07.csv.gz",
+      "rows": 73323,
+      "first_timestamp": "2021-07-01T08:45:08.969875",
+      "last_timestamp": "2021-07-30T14:48:59",
+      "invalid_price_rows": 0,
+      "bytes": 888664
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-08.csv.gz",
+      "rows": 68192,
+      "first_timestamp": "2021-08-02T08:45:10.673332",
+      "last_timestamp": "2021-08-31T14:46:27.471444",
+      "invalid_price_rows": 0,
+      "bytes": 827999
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-09.csv.gz",
+      "rows": 56447,
+      "first_timestamp": "2021-09-01T08:45:04.684720",
+      "last_timestamp": "2021-09-30T14:44:58.830232",
+      "invalid_price_rows": 0,
+      "bytes": 673577
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-10.csv.gz",
+      "rows": 62100,
+      "first_timestamp": "2021-10-01T08:45:04.981438",
+      "last_timestamp": "2021-10-29T14:46:41.535841",
+      "invalid_price_rows": 0,
+      "bytes": 742113
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-11.csv.gz",
+      "rows": 61194,
+      "first_timestamp": "2021-11-01T08:45:02.704775",
+      "last_timestamp": "2021-11-30T14:47:46.765039",
+      "invalid_price_rows": 0,
+      "bytes": 734101
+    },
+    {
+      "file": "data/2021/tick_candidates/group7/GROUP7_2021-12.csv.gz",
+      "rows": 66674,
+      "first_timestamp": "2021-12-01T08:45:03.583911",
+      "last_timestamp": "2021-12-31T14:46:10.297200",
+      "invalid_price_rows": 0,
+      "bytes": 796979
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-01.csv.gz",
+      "rows": 58059,
+      "first_timestamp": "2022-01-04T08:45:02.393371",
+      "last_timestamp": "2022-01-28T14:46:05.225615",
+      "invalid_price_rows": 0,
+      "bytes": 698262
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-02.csv.gz",
+      "rows": 46834,
+      "first_timestamp": "2022-02-07T08:49:56.079823",
+      "last_timestamp": "2022-02-28T14:45:49.601371",
+      "invalid_price_rows": 0,
+      "bytes": 559627
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-03.csv.gz",
+      "rows": 61735,
+      "first_timestamp": "2022-03-01T08:45:08.563631",
+      "last_timestamp": "2022-03-31T14:46:20.222049",
+      "invalid_price_rows": 0,
+      "bytes": 732713
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-04.csv.gz",
+      "rows": 71017,
+      "first_timestamp": "2022-04-01T08:45:04.700501",
+      "last_timestamp": "2022-04-29T14:45:54.239337",
+      "invalid_price_rows": 0,
+      "bytes": 861472
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-05.csv.gz",
+      "rows": 68586,
+      "first_timestamp": "2022-05-04T08:45:04.423202",
+      "last_timestamp": "2022-05-31T14:46:10.336537",
+      "invalid_price_rows": 0,
+      "bytes": 846231
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-06.csv.gz",
+      "rows": 70210,
+      "first_timestamp": "2022-06-01T08:45:02.945125",
+      "last_timestamp": "2022-06-30T14:46:23.126472",
+      "invalid_price_rows": 0,
+      "bytes": 856926
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-07.csv.gz",
+      "rows": 65712,
+      "first_timestamp": "2022-07-01T08:45:10.692211",
+      "last_timestamp": "2022-07-29T14:45:24.902709",
+      "invalid_price_rows": 0,
+      "bytes": 785881
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-08.csv.gz",
+      "rows": 64522,
+      "first_timestamp": "2022-08-01T08:45:05.098561",
+      "last_timestamp": "2022-08-31T14:45:35.321703",
+      "invalid_price_rows": 0,
+      "bytes": 768137
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-09.csv.gz",
+      "rows": 58262,
+      "first_timestamp": "2022-09-05T08:45:11.172947",
+      "last_timestamp": "2022-09-30T14:45:28.186502",
+      "invalid_price_rows": 0,
+      "bytes": 700593
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-10.csv.gz",
+      "rows": 67549,
+      "first_timestamp": "2022-10-03T08:45:11.029298",
+      "last_timestamp": "2022-10-31T14:45:15.706967",
+      "invalid_price_rows": 0,
+      "bytes": 836076
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-11.csv.gz",
+      "rows": 67668,
+      "first_timestamp": "2022-11-01T08:45:04.856858",
+      "last_timestamp": "2022-11-30T14:45:12.917127",
+      "invalid_price_rows": 0,
+      "bytes": 837845
+    },
+    {
+      "file": "data/2022/tick_candidates/group7/GROUP7_2022-12.csv.gz",
+      "rows": 68497,
+      "first_timestamp": "2022-12-01T08:45:02.933068",
+      "last_timestamp": "2022-12-30T14:45:30.657235",
+      "invalid_price_rows": 0,
+      "bytes": 848426
+    },
     {
       "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-01.csv.gz",
       "rows": 53720,
@@ -76,14 +268,6 @@
       "bytes": 531081
     },
     {
-      "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-10.csv.gz",
-      "rows": 24441,
-      "first_timestamp": "2023-10-20T08:45:03.347394",
-      "last_timestamp": "2023-10-31T14:45:23.112309",
-      "invalid_price_rows": 0,
-      "bytes": 206465
-    },
-    {
       "file": "data/2023/tick_candidates/deepmm/DEEPMM_2023-11.csv.gz",
       "rows": 70957,
       "first_timestamp": "2023-11-01T08:45:07.000816",
@@ -98,6 +282,646 @@
       "last_timestamp": "2023-12-29T14:45:50.527736",
       "invalid_price_rows": 0,
       "bytes": 535014
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-01.csv.gz",
+      "rows": 53720,
+      "first_timestamp": "2023-01-03T08:45:05.220648",
+      "last_timestamp": "2023-01-31T14:45:48.869713",
+      "invalid_price_rows": 0,
+      "bytes": 449397
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-02.csv.gz",
+      "rows": 63894,
+      "first_timestamp": "2023-02-01T08:45:04.488664",
+      "last_timestamp": "2023-02-28T14:45:39.884649",
+      "invalid_price_rows": 0,
+      "bytes": 538932
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-03.csv.gz",
+      "rows": 69937,
+      "first_timestamp": "2023-03-01T08:45:04.992571",
+      "last_timestamp": "2023-03-31T14:45:49.130794",
+      "invalid_price_rows": 0,
+      "bytes": 585661
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-04.csv.gz",
+      "rows": 52919,
+      "first_timestamp": "2023-04-03T08:45:05.009560",
+      "last_timestamp": "2023-04-28T14:45:43.826314",
+      "invalid_price_rows": 0,
+      "bytes": 432635
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-05.csv.gz",
+      "rows": 53378,
+      "first_timestamp": "2023-05-04T08:45:05.084301",
+      "last_timestamp": "2023-05-31T14:45:42.017978",
+      "invalid_price_rows": 0,
+      "bytes": 436249
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-06.csv.gz",
+      "rows": 62787,
+      "first_timestamp": "2023-06-01T08:45:08.755956",
+      "last_timestamp": "2023-06-30T14:45:36.995164",
+      "invalid_price_rows": 0,
+      "bytes": 517428
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-07.csv.gz",
+      "rows": 58507,
+      "first_timestamp": "2023-07-03T08:45:04.804182",
+      "last_timestamp": "2023-07-31T14:45:29.561529",
+      "invalid_price_rows": 0,
+      "bytes": 474910
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-08.csv.gz",
+      "rows": 73973,
+      "first_timestamp": "2023-08-01T08:45:05.186509",
+      "last_timestamp": "2023-08-31T14:45:36.162478",
+      "invalid_price_rows": 0,
+      "bytes": 614056
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-09.csv.gz",
+      "rows": 64350,
+      "first_timestamp": "2023-09-05T08:45:06.666243",
+      "last_timestamp": "2023-09-29T14:45:42.073250",
+      "invalid_price_rows": 0,
+      "bytes": 531081
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_TRAIN_2023-10.csv.gz",
+      "rows": 46159,
+      "first_timestamp": "2023-10-02T08:45:05.258308",
+      "last_timestamp": "2023-10-19T14:45:43.775583",
+      "invalid_price_rows": 0,
+      "bytes": 381310
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_VAL_2023-10.csv.gz",
+      "rows": 24441,
+      "first_timestamp": "2023-10-20T08:45:03.347394",
+      "last_timestamp": "2023-10-31T14:45:23.112309",
+      "invalid_price_rows": 0,
+      "bytes": 206465
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_VAL_2023-11.csv.gz",
+      "rows": 70957,
+      "first_timestamp": "2023-11-01T08:45:07.000816",
+      "last_timestamp": "2023-11-30T14:46:01.647618",
+      "invalid_price_rows": 0,
+      "bytes": 593382
+    },
+    {
+      "file": "data/2023/tick_candidates/deepmm/DEEPMM_VAL_2023-12.csv.gz",
+      "rows": 65158,
+      "first_timestamp": "2023-12-01T08:45:08.317990",
+      "last_timestamp": "2023-12-29T14:45:50.527736",
+      "invalid_price_rows": 0,
+      "bytes": 535014
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-01.csv.gz",
+      "rows": 50829,
+      "first_timestamp": "2023-01-03T08:45:05.220648",
+      "last_timestamp": "2023-01-31T14:45:48.869713",
+      "invalid_price_rows": 0,
+      "bytes": 614114
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-02.csv.gz",
+      "rows": 61108,
+      "first_timestamp": "2023-02-01T08:45:04.488664",
+      "last_timestamp": "2023-02-28T14:45:39.884649",
+      "invalid_price_rows": 0,
+      "bytes": 743922
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-03.csv.gz",
+      "rows": 67217,
+      "first_timestamp": "2023-03-01T08:45:04.992571",
+      "last_timestamp": "2023-03-31T14:45:49.130794",
+      "invalid_price_rows": 0,
+      "bytes": 815964
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-04.csv.gz",
+      "rows": 50715,
+      "first_timestamp": "2023-04-03T08:45:05.009560",
+      "last_timestamp": "2023-04-28T14:45:43.826314",
+      "invalid_price_rows": 0,
+      "bytes": 598077
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-05.csv.gz",
+      "rows": 50956,
+      "first_timestamp": "2023-05-04T08:45:05.084301",
+      "last_timestamp": "2023-05-31T14:45:42.017978",
+      "invalid_price_rows": 0,
+      "bytes": 599846
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-06.csv.gz",
+      "rows": 60156,
+      "first_timestamp": "2023-06-01T08:45:08.755956",
+      "last_timestamp": "2023-06-30T14:45:36.995164",
+      "invalid_price_rows": 0,
+      "bytes": 712708
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-07.csv.gz",
+      "rows": 56029,
+      "first_timestamp": "2023-07-03T08:45:04.804182",
+      "last_timestamp": "2023-07-31T14:45:29.561529",
+      "invalid_price_rows": 0,
+      "bytes": 655271
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-08.csv.gz",
+      "rows": 71011,
+      "first_timestamp": "2023-08-01T08:45:05.186509",
+      "last_timestamp": "2023-08-31T14:45:36.162478",
+      "invalid_price_rows": 0,
+      "bytes": 850200
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-09.csv.gz",
+      "rows": 66303,
+      "first_timestamp": "2023-09-05T08:45:06.666243",
+      "last_timestamp": "2023-09-29T14:45:42.073250",
+      "invalid_price_rows": 0,
+      "bytes": 792112
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-10.csv.gz",
+      "rows": 67262,
+      "first_timestamp": "2023-10-02T08:45:05.258308",
+      "last_timestamp": "2023-10-31T14:45:23.112309",
+      "invalid_price_rows": 0,
+      "bytes": 806297
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-11.csv.gz",
+      "rows": 68109,
+      "first_timestamp": "2023-11-01T08:45:07.000816",
+      "last_timestamp": "2023-11-30T14:46:01.647618",
+      "invalid_price_rows": 0,
+      "bytes": 821254
+    },
+    {
+      "file": "data/2023/tick_candidates/group7/GROUP7_2023-12.csv.gz",
+      "rows": 44818,
+      "first_timestamp": "2023-12-01T08:45:08.317990",
+      "last_timestamp": "2023-12-20T14:45:16.676452",
+      "invalid_price_rows": 0,
+      "bytes": 532738
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-01.csv.gz",
+      "rows": 87820,
+      "first_timestamp": "2022-01-04T09:00:04.456042",
+      "last_timestamp": "2022-01-28T14:30:53.527704",
+      "invalid_price_rows": 0,
+      "bytes": 917081
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-02.csv.gz",
+      "rows": 70550,
+      "first_timestamp": "2022-02-07T09:00:02.091638",
+      "last_timestamp": "2022-02-28T14:30:55.205330",
+      "invalid_price_rows": 0,
+      "bytes": 723102
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-03.csv.gz",
+      "rows": 89287,
+      "first_timestamp": "2022-03-01T09:00:05.826908",
+      "last_timestamp": "2022-03-31T14:30:52.255527",
+      "invalid_price_rows": 0,
+      "bytes": 898534
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-04.csv.gz",
+      "rows": 101382,
+      "first_timestamp": "2022-04-01T09:00:05.447114",
+      "last_timestamp": "2022-04-29T14:30:31.324352",
+      "invalid_price_rows": 0,
+      "bytes": 1070230
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-05.csv.gz",
+      "rows": 109894,
+      "first_timestamp": "2022-05-04T09:00:00.798938",
+      "last_timestamp": "2022-05-31T14:30:56.351008",
+      "invalid_price_rows": 0,
+      "bytes": 1197358
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-06.csv.gz",
+      "rows": 109650,
+      "first_timestamp": "2022-06-01T09:00:04.915418",
+      "last_timestamp": "2022-06-30T14:30:58.363537",
+      "invalid_price_rows": 0,
+      "bytes": 1150309
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-07.csv.gz",
+      "rows": 90154,
+      "first_timestamp": "2022-07-01T09:00:05.593479",
+      "last_timestamp": "2022-07-29T14:30:35.707885",
+      "invalid_price_rows": 0,
+      "bytes": 898551
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-08.csv.gz",
+      "rows": 93239,
+      "first_timestamp": "2022-08-01T09:00:06.026955",
+      "last_timestamp": "2022-08-31T14:30:59.770704",
+      "invalid_price_rows": 0,
+      "bytes": 923040
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-09.csv.gz",
+      "rows": 86619,
+      "first_timestamp": "2022-09-05T09:00:06.901359",
+      "last_timestamp": "2022-09-30T14:30:55.124228",
+      "invalid_price_rows": 0,
+      "bytes": 877425
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-10.csv.gz",
+      "rows": 110316,
+      "first_timestamp": "2022-10-03T09:00:07.073997",
+      "last_timestamp": "2022-10-31T14:30:38.437676",
+      "invalid_price_rows": 0,
+      "bytes": 1190001
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-11.csv.gz",
+      "rows": 113145,
+      "first_timestamp": "2022-11-01T09:00:06.219675",
+      "last_timestamp": "2022-11-30T14:30:41.625529",
+      "invalid_price_rows": 0,
+      "bytes": 1219932
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F1M_2022-12.csv.gz",
+      "rows": 111781,
+      "first_timestamp": "2022-12-01T09:00:05.421443",
+      "last_timestamp": "2022-12-30T14:30:56.877804",
+      "invalid_price_rows": 0,
+      "bytes": 1213937
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-01.csv.gz",
+      "rows": 13546,
+      "first_timestamp": "2022-01-04T09:00:04.456042",
+      "last_timestamp": "2022-01-28T14:28:53.105286",
+      "invalid_price_rows": 7,
+      "bytes": 168036
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-02.csv.gz",
+      "rows": 10079,
+      "first_timestamp": "2022-02-07T09:00:02.091638",
+      "last_timestamp": "2022-02-28T14:29:51.027620",
+      "invalid_price_rows": 0,
+      "bytes": 120052
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-03.csv.gz",
+      "rows": 9764,
+      "first_timestamp": "2022-03-01T09:00:47.782804",
+      "last_timestamp": "2022-03-31T14:29:56.873269",
+      "invalid_price_rows": 0,
+      "bytes": 117353
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-04.csv.gz",
+      "rows": 17106,
+      "first_timestamp": "2022-04-01T09:01:55.220372",
+      "last_timestamp": "2022-04-29T14:30:50.904270",
+      "invalid_price_rows": 0,
+      "bytes": 207516
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-05.csv.gz",
+      "rows": 22516,
+      "first_timestamp": "2022-05-04T09:00:05.812399",
+      "last_timestamp": "2022-05-31T14:29:34.030622",
+      "invalid_price_rows": 0,
+      "bytes": 280722
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-06.csv.gz",
+      "rows": 18305,
+      "first_timestamp": "2022-06-01T09:00:16.177426",
+      "last_timestamp": "2022-06-30T14:30:58.363537",
+      "invalid_price_rows": 0,
+      "bytes": 221642
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-07.csv.gz",
+      "rows": 12273,
+      "first_timestamp": "2022-07-01T09:00:05.593479",
+      "last_timestamp": "2022-07-29T14:29:46.192708",
+      "invalid_price_rows": 0,
+      "bytes": 143493
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-08.csv.gz",
+      "rows": 11121,
+      "first_timestamp": "2022-08-01T09:18:59.377752",
+      "last_timestamp": "2022-08-31T14:30:29.698297",
+      "invalid_price_rows": 0,
+      "bytes": 129493
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-09.csv.gz",
+      "rows": 13409,
+      "first_timestamp": "2022-09-05T09:00:03.654177",
+      "last_timestamp": "2022-09-30T14:30:03.074436",
+      "invalid_price_rows": 0,
+      "bytes": 156894
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-10.csv.gz",
+      "rows": 22705,
+      "first_timestamp": "2022-10-03T09:00:07.073997",
+      "last_timestamp": "2022-10-31T14:30:06.275102",
+      "invalid_price_rows": 0,
+      "bytes": 273983
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-11.csv.gz",
+      "rows": 25376,
+      "first_timestamp": "2022-11-01T09:00:00.600106",
+      "last_timestamp": "2022-11-30T14:29:35.526937",
+      "invalid_price_rows": 0,
+      "bytes": 300971
+    },
+    {
+      "file": "data/2022/quote_state/algotrade_drive/VN30F2M_2022-12.csv.gz",
+      "rows": 23200,
+      "first_timestamp": "2022-12-01T09:00:00.356221",
+      "last_timestamp": "2022-12-30T14:30:46.724624",
+      "invalid_price_rows": 0,
+      "bytes": 282458
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-01.csv.gz",
+      "rows": 94190,
+      "first_timestamp": "2024-01-02T09:00:00.384371",
+      "last_timestamp": "2024-01-31T14:30:46.560988",
+      "invalid_price_rows": 0,
+      "bytes": 938168
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-02.csv.gz",
+      "rows": 72276,
+      "first_timestamp": "2024-02-01T09:00:03.736023",
+      "last_timestamp": "2024-02-29T14:30:44.144578",
+      "invalid_price_rows": 0,
+      "bytes": 717736
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-03.csv.gz",
+      "rows": 113043,
+      "first_timestamp": "2024-03-01T09:00:00.011315",
+      "last_timestamp": "2024-03-29T14:30:57.661928",
+      "invalid_price_rows": 0,
+      "bytes": 1158564
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-04.csv.gz",
+      "rows": 102617,
+      "first_timestamp": "2024-04-01T09:00:00.377169",
+      "last_timestamp": "2024-04-26T14:30:45.887850",
+      "invalid_price_rows": 0,
+      "bytes": 1050162
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-05.csv.gz",
+      "rows": 112812,
+      "first_timestamp": "2024-05-02T09:00:05.343546",
+      "last_timestamp": "2024-05-31T14:30:57.715140",
+      "invalid_price_rows": 0,
+      "bytes": 1130184
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-06.csv.gz",
+      "rows": 102741,
+      "first_timestamp": "2024-06-03T09:00:00.909971",
+      "last_timestamp": "2024-06-28T14:30:47.325995",
+      "invalid_price_rows": 0,
+      "bytes": 1034477
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-07.csv.gz",
+      "rows": 113210,
+      "first_timestamp": "2024-07-01T09:00:06.177158",
+      "last_timestamp": "2024-07-31T14:30:54.527914",
+      "invalid_price_rows": 0,
+      "bytes": 1127891
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-08.csv.gz",
+      "rows": 105699,
+      "first_timestamp": "2024-08-01T09:00:06.413088",
+      "last_timestamp": "2024-08-30T14:30:54.396939",
+      "invalid_price_rows": 0,
+      "bytes": 1050092
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-09.csv.gz",
+      "rows": 89365,
+      "first_timestamp": "2024-09-04T09:00:06.659394",
+      "last_timestamp": "2024-09-30T14:30:37.425805",
+      "invalid_price_rows": 0,
+      "bytes": 880108
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-10.csv.gz",
+      "rows": 114443,
+      "first_timestamp": "2024-10-01T09:00:00.744183",
+      "last_timestamp": "2024-10-31T14:30:38.277269",
+      "invalid_price_rows": 0,
+      "bytes": 1137686
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-11.csv.gz",
+      "rows": 107371,
+      "first_timestamp": "2024-11-01T09:00:06.663972",
+      "last_timestamp": "2024-11-29T14:30:38.810932",
+      "invalid_price_rows": 0,
+      "bytes": 1076180
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F1M_2024-12.csv.gz",
+      "rows": 69192,
+      "first_timestamp": "2024-12-02T09:00:00.009853",
+      "last_timestamp": "2024-12-19T14:30:59.893649",
+      "invalid_price_rows": 0,
+      "bytes": 690548
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-01.csv.gz",
+      "rows": 14994,
+      "first_timestamp": "2024-01-02T09:01:01.565763",
+      "last_timestamp": "2024-01-31T14:30:46.560988",
+      "invalid_price_rows": 2,
+      "bytes": 177009
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-02.csv.gz",
+      "rows": 9865,
+      "first_timestamp": "2024-02-01T09:00:03.736023",
+      "last_timestamp": "2024-02-29T14:30:03.917224",
+      "invalid_price_rows": 0,
+      "bytes": 116411
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-03.csv.gz",
+      "rows": 20574,
+      "first_timestamp": "2024-03-01T09:00:00.011315",
+      "last_timestamp": "2024-03-29T14:30:28.769271",
+      "invalid_price_rows": 0,
+      "bytes": 247490
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-04.csv.gz",
+      "rows": 19309,
+      "first_timestamp": "2024-04-01T09:00:04.122254",
+      "last_timestamp": "2024-04-26T14:29:55.351305",
+      "invalid_price_rows": 0,
+      "bytes": 231895
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-05.csv.gz",
+      "rows": 17528,
+      "first_timestamp": "2024-05-02T09:00:05.343546",
+      "last_timestamp": "2024-05-31T14:30:04.068676",
+      "invalid_price_rows": 0,
+      "bytes": 208212
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-06.csv.gz",
+      "rows": 15379,
+      "first_timestamp": "2024-06-03T09:00:00.909971",
+      "last_timestamp": "2024-06-28T14:30:43.256971",
+      "invalid_price_rows": 0,
+      "bytes": 182702
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-07.csv.gz",
+      "rows": 14988,
+      "first_timestamp": "2024-07-01T09:00:06.177158",
+      "last_timestamp": "2024-07-31T14:30:55.577639",
+      "invalid_price_rows": 0,
+      "bytes": 179472
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-08.csv.gz",
+      "rows": 14484,
+      "first_timestamp": "2024-08-01T09:00:06.413088",
+      "last_timestamp": "2024-08-30T14:30:57.460383",
+      "invalid_price_rows": 0,
+      "bytes": 173563
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-09.csv.gz",
+      "rows": 14361,
+      "first_timestamp": "2024-09-04T09:00:07.210137",
+      "last_timestamp": "2024-09-30T14:29:27.861589",
+      "invalid_price_rows": 0,
+      "bytes": 164635
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-10.csv.gz",
+      "rows": 16855,
+      "first_timestamp": "2024-10-01T09:00:00.744183",
+      "last_timestamp": "2024-10-31T14:29:05.686474",
+      "invalid_price_rows": 0,
+      "bytes": 197569
+    },
+    {
+      "file": "data/2024/quote_state/algotrade_drive/VN30F2M_2024-11.csv.gz",
+      "rows": 15346,
+      "first_timestamp": "2024-11-01T09:00:06.663972",
+      "last_timestamp": "2024-11-21T14:30:56.307179",
+      "invalid_price_rows": 0,
+      "bytes": 177854
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F1M_2025-01.csv.gz",
+      "rows": 73478,
+      "first_timestamp": "2025-01-02T09:10:46.524113",
+      "last_timestamp": "2025-01-24T14:30:51.583749",
+      "invalid_price_rows": 0,
+      "bytes": 737387
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F1M_2025-02.csv.gz",
+      "rows": 92541,
+      "first_timestamp": "2025-02-03T09:00:03.927337",
+      "last_timestamp": "2025-02-28T14:30:58.053854",
+      "invalid_price_rows": 0,
+      "bytes": 919347
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F1M_2025-03.csv.gz",
+      "rows": 97750,
+      "first_timestamp": "2025-03-03T09:00:00.646778",
+      "last_timestamp": "2025-03-31T14:30:56.811926",
+      "invalid_price_rows": 0,
+      "bytes": 968696
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F1M_2025-04.csv.gz",
+      "rows": 101682,
+      "first_timestamp": "2025-04-01T09:00:06.463939",
+      "last_timestamp": "2025-04-28T14:30:52.419949",
+      "invalid_price_rows": 0,
+      "bytes": 1071168
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F2M_2025-01.csv.gz",
+      "rows": 12780,
+      "first_timestamp": "2025-01-02T09:10:46.524113",
+      "last_timestamp": "2025-01-24T14:29:56.111134",
+      "invalid_price_rows": 0,
+      "bytes": 148825
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F2M_2025-02.csv.gz",
+      "rows": 13357,
+      "first_timestamp": "2025-02-03T09:00:03.927337",
+      "last_timestamp": "2025-02-28T14:29:05.820321",
+      "invalid_price_rows": 0,
+      "bytes": 154999
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F2M_2025-03.csv.gz",
+      "rows": 15286,
+      "first_timestamp": "2025-03-03T09:00:06.263440",
+      "last_timestamp": "2025-03-31T14:29:37.807394",
+      "invalid_price_rows": 0,
+      "bytes": 180183
+    },
+    {
+      "file": "data/2025/quote_state/algotrade_drive/VN30F2M_2025-04.csv.gz",
+      "rows": 25269,
+      "first_timestamp": "2025-04-01T09:00:06.463939",
+      "last_timestamp": "2025-04-28T14:27:55.967366",
+      "invalid_price_rows": 0,
+      "bytes": 308413
     }
   ],
   "errors": [],

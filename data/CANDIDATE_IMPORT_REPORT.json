@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T16:40:18Z",
+  "generated_at_utc": "2026-12-13T16:43:31Z",
   "sources": {
     "group7": {
       "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
@@ -20,16 +20,13 @@
       "note": "Quote-bearing market-state rows with bid/ask/spread fields. Price column does not prove each row is a matched trade; timestamps are timezone-naive."
     }
   },
-  "files_written": 13,
+  "files_written": 104,
   "rows_written_by_source": {
-    "group7": 0,
+    "group7": 2147855,
     "deepmm": 760180,
-    "algotrade_drive": 0
+    "algotrade_drive": 3176022
   },
-  "failures": {
-    "group7": "TypeError: download() got an unexpected keyword argument 'fuzzy'",
-    "algotrade_drive": "TypeError: download_folder() got an unexpected keyword argument 'remaining_ok'"
-  },
+  "failures": {},
   "interpretation": {
     "group7": "Tick-level candidate; preserve missing quantity and unsorted rows; timezone/roll still unverified.",
     "deepmm": "Tick-level price prints with contract symbols; no quantity field; keep separate from Group7 pending overlap test.",
