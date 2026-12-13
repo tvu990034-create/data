@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-13T16:05:14Z",
+  "generated_at_utc": "2026-12-13T16:24:04Z",
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar. Separate external raw sources now provide substantial 2023–2026 data, but the archive is not mirrored into Git-tracked files and 2020–2022 remain unresolved.",
+  "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar.",
   "years": {
     "2020": {
       "files": 0,
@@ -62,46 +62,5 @@
       "status": "data_present"
     }
   },
-  "errors": [],
-  "external_sources": {
-    "hf_kotorii_algotrade_obi": {
-      "status": "available_upstream_not_yet_materialized_locally",
-      "first_event": "2023-01-03T08:45:05.220648",
-      "last_event": "2026-06-23T13:38:27.913996",
-      "last_complete_common_session": "2026-06-22",
-      "reported_complete_sessions": 861,
-      "reported_sessions_including_partial": 862,
-      "rows": {
-        "derivatives_matched": 7904081,
-        "derivatives_orderbook": 69847631,
-        "derivatives_orderbook_size": 80731171,
-        "underlying_vn30": 2218593
-      },
-      "archive_bytes": 542962104,
-      "archive_sha256": "0864bdefef5050ccb8dcb7c2fed1ee966d379ef681b3be08c340bfbff4c98bc3",
-      "materialize_command": "python scripts/download_algotrade_obi.py && python scripts/partition_algotrade_obi.py --years 2023-2026",
-      "licence": "not verified; local-only"
-    },
-    "github_algotrade_deepmm_2023": {
-      "status": "submodule_linked",
-      "rows": 760180,
-      "trading_dates": 249,
-      "first_date": "2023-01-03",
-      "last_date": "2023-12-29",
-      "licence": "not stated"
-    },
-    "dnse_openapi_historical_trades": {
-      "status": "credentialed_candidate_not_probed",
-      "endpoint": "https://openapi.dnse.com.vn/price/{symbol}/trades",
-      "query_window_seconds": 86400,
-      "fields": [
-        "matchPrice",
-        "matchQtty",
-        "side",
-        "time"
-      ],
-      "retention": "not_documented",
-      "notes": "Requires API key and API secret, HMAC-SHA256 signature. Probe actual historical contracts before counting coverage."
-    }
-  }
+  "errors": []
 }
