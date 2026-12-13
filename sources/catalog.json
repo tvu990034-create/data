@@ -838,6 +838,59 @@
       "count_toward_tick_coverage": false,
       "status": "historical_daily_summary_not_ticks",
       "notes": "Public API documentation example includes a dated VN30F2009 daily HNX derivatives result from 2020-03-17. This may help verify daily contract/calendar summaries and historical contract names, but MatchVolume/TotalMatchVolume are daily aggregates, not individual matched trades."
+    },
+    {
+      "id": "github_hieuqcao_vn30f1m_tick_samples",
+      "kind": "sparse_matched_trade_event_samples",
+      "url": "https://github.com/HieuQCao/Mean-Reversion-on-VN30F1M",
+      "revision": "a5935ebff2c8b18cae25781fd88eb5dd573eff96",
+      "files": [
+        {
+          "path": "img/Data/free.csv",
+          "git_blob_sha": "512e56fa3b2b141bb46801e49407f21df73c612a",
+          "rows": 3312,
+          "dates": 2,
+          "by_date": {
+            "2024-12-30": 1786,
+            "2024-12-31": 1526
+          },
+          "first": "2024-12-30T09:00:46.610671",
+          "last": "2024-12-31T14:29:52.348997"
+        },
+        {
+          "path": "img/Data/free_2.csv",
+          "git_blob_sha": "acc596a81668a213ec94874f59c368c643857e66",
+          "rows": 6946,
+          "dates": 4,
+          "by_date": {
+            "2025-01-02": 980,
+            "2025-01-03": 2210,
+            "2025-01-06": 1796,
+            "2025-01-07": 1960
+          },
+          "first": "2025-01-02T09:10:46.524113",
+          "last": "2025-01-07T14:45:19.685476"
+        }
+      ],
+      "total_rows": 10258,
+      "observed_dates": 6,
+      "contracts": [
+        "VN30F2501"
+      ],
+      "fields": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "volume"
+      ],
+      "licence": "no LICENSE file found",
+      "redistribution_rights": "not_verified",
+      "auto_sync": false,
+      "local_partition_script": "scripts/partition_hieuqcao_sample.py",
+      "local_partition_pattern": "data/{year}/tick_candidates/hieuqcao_sample/",
+      "count_toward_full_tick_coverage": false,
+      "status": "sparse_sample_only_not_backfill",
+      "notes": "Microsecond-timestamp event-like samples, but only 10,258 rows across six observed dates and the README does not state provenance or completeness. Keep as a separate sample; do not interpret as complete sessions, count toward 100% coverage, or merge with OBI/Group7/SearchingTA without overlap audit."
     }
   ],
   "uncovered_years_or_periods": [
@@ -1052,7 +1105,8 @@
     "Stockup documents tick-derived 1m candles only from 2026-09-14 through at least 2026-11-12 (44 sessions); raw ticks are not publicly downloadable and no 2020-2025 tick history is claimed.",
     "2026-12-14: ICE's public HNX catalogue states HNX futures/derivatives history from February 2020 and offers ICE Consolidated History tick-by-tick Level 1/2/3 archives. This is the strongest paid archive lead for the 2020 gap; exact VN30 futures instrument coverage, expired contracts and export fields need vendor confirmation. Not acquired or counted.",
     "2026-12-14: FireAnt MetaKit documents each tick as a matched deal for Vietnamese derivatives including VN30F1M; AmiBroker capacity limits this to roughly one week at one million tick records. Not a multi-year archive and not counted.",
-    "2026-12-14: Fiin Group HNX derivatives API docs show 2020 VN30F daily summary rows, but its documented MatchVolume/TotalMatchVolume are daily aggregates, not tick records. Not counted."
+    "2026-12-14: Fiin Group HNX derivatives API docs show 2020 VN30F daily summary rows, but its documented MatchVolume/TotalMatchVolume are daily aggregates, not tick records. Not counted.",
+    "2026-12-14: added HieuQCao/Mean-Reversion-on-VN30F1M as a pinned sparse event sample (10,258 rows / 6 dates / VN30F2501), not a historical coverage source."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
