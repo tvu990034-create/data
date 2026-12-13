@@ -8,11 +8,13 @@ This repository is a year-partitioned archive of raw VN30 index-futures trade/ti
 |---|---|---|---|
 | Hugging Face: kotorii1/algotrade-obi-data | 2023-01-03 to 2026-06-23 (last complete common session 2026-06-22) | 7,904,081 matched trades + 69,847,631 order-book rows + 80,731,171 order-book-size rows | 542,962,104-byte archive pinned by SHA-256; local download only because redistribution rights are unverified |
 | Hugging Face: smtrading/VN30F1M_CSV | 2025-09-15 onward; the companion viewer currently shows records through 2026-12-11 | Trade-level: DateTime, Volume, Price, MarketOrderType | Dataset page declares Apache-2.0; underlying exchange/vendor rights still need independent confirmation |
-| Kaggle: khimduong/vn30-market-making | 2024-01-02 to 2025-04-28 | Quote-bearing VN30F1M ticks | License and provenance not established; downloaded only to ignored staging |
-| Public Google Drive linked by algotrade-education/Group7 | Project describes tick-level data for 2021–2023 | Raw trade ticks, later resampled by that project to 1 minute | License not stated; downloaded only to ignored staging |
+| Google Drive: AlgoTrade FiboMarketMaker | 2022-01-04 to 2025-04-28 (two separate blocks) | F1M: 1,173,837 rows in 2022 + 1,562,410 rows in 2024–2025; enriched with best bid/ask | Downloaded and profiled; derived/forward-filled fields; licence unknown; staging-only |
+| Google Drive: AlgoTrade Group7 | 2021-01-15 to 2023-12-20 | 2,147,855 rows; datetime, contract, price, quantity; 687 observed dates | Downloaded and profiled; licence unknown; staging-only |
 | 2020 | No verifiable public raw VN30F tick source identified in this research pass | — | Missing |
+| GitHub: AlgoTrade DeepMM | 2023-01-03 to 2023-12-29 | 760,180 rows across train/validation; timestamp, price, contract | Linked by submodule; overlaps other 2023 sources; licence unknown |
+| Kaggle: khimduong/vn30-market-making | Reported 2024-01-02 to 2025-04-28 | 1,562,136 quote-bearing ticks reported by another research repo | Potentially overlaps FiboMarketMaker Drive file (1,562,410 rows); staging-only until compared |
 
-The Kaggle range and row statistics are reported by a public research repository, not independently re-counted here. Its report states 1,562,136 quote-bearing ticks over 319 trading days. The Google Drive source is linked from the Group7 project README; the project describes in-sample 2021–2022 and out-of-sample 2023. See SOURCES.md for direct references and caveats.
+The Group7 and FiboMarketMaker Google Drive folders were downloaded and parsed in a GitHub Actions probe on 2026-12-13. Exact row counts, schemas, timestamp ranges and contract counts are recorded in [the machine-readable profile](data/profiles/drive_tick_candidates_2026-12-13.json). The Kaggle source reports a nearly identical 2024–2025 range and date count to the FiboMarketMaker Drive file, so these must not be added together without event-level deduplication. See SOURCES.md for source lineage and caveats.
 
 The larger AlgoTrade archive was profiled by a separate public research project. It contains 7.90M matched trades and two order-book streams with 69.8M and 80.7M rows across 2023–2026. Its 2026-06-23 session is partial; 2026-06-22 is the last complete common session. The data is hosted upstream on Hugging Face and is materialized locally by the scripts below, not copied into this public repository.
 
@@ -171,10 +173,14 @@ The profiler reports row counts, timestamp ranges, distinct dates/contracts, sch
 
 ## Known gaps
 
-- 2020–2022: no independently verified public raw VN30F tick archive has been located.
-- 2023–2026-06-22: a large raw AlgoTrade matched-trade and order-book archive is available on Hugging Face; download and partition it locally using the scripts above.
-- 2026-06-23: the AlgoTrade archive contains a partial session only.
-- 2025-09-15 to 2026-12-11: the separate daily Hugging Face CSV mirror extends the recent trade tape beyond the AlgoTrade archive.
-- Kaggle and Google Drive candidates may add more dates, but their provenance/licences and exact overlap are not established; they remain staging-only.
+- 2020: no public raw VN30F trade-tick source found.
+- 2021-01-15 to 2023-12-20: Group7 Drive file has 2,147,855 timestamped price/quantity rows across 687 distinct dates and 36 actual contracts. The licence is unknown; staging-only.
+- 2022: FiboMarketMaker Drive file has 1,173,837 quote-enriched F1M events across 249 dates; it overlaps Group7 and must be deduplicated.
+- 2023-01-03 to 2026-06-22: the pinned Hugging Face archive provides matched trades and two order-book streams; download and partition it locally.
+- 2024-01-02 to 2025-04-28: FiboMarketMaker Drive has 1,562,410 quote-enriched F1M rows across 319 dates. The Kaggle candidate reports a similar but not identical row count and is likely overlapping.
+- 2025-09-15 to 2026-12-11: the daily Hugging Face CSV mirror extends the recent trade tape.
+- 2026-06-23: the AlgoTrade archive has a partial session; the later HF mirror continues through December.
+- 2025-04-29 to 2025-09-14 is not filled by the verified sources currently profiled. This is a known interval gap.
+- The files contain observed data only; none of the above establishes 100% HNX trading-session coverage.
 
 See [SOURCES.md](SOURCES.md) before using or redistributing any data.
