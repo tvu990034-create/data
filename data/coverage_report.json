@@ -3,7 +3,7 @@
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "No percentage is claimed until compared with an authoritative HNX session calendar.",
+  "coverage_note": "Canonical daily HF mirror rows remain the values in years[]. Additional 2021-2025 candidates are tracked separately and overlap substantially: Group7/DeepMM share 709,675 exact timestamp+contract+price keys. FiboMarketMaker is quote-state data, not matched trades. No HNX calendar coverage percentage is claimed; 2020 raw tick data remains unresolved and 2025-04-29 to 2025-09-14 remains a known gap among the imported public sources.",
   "years": {
     "2020": {
       "files": 0,
@@ -62,5 +62,59 @@
       "status": "data_present"
     }
   },
-  "errors": []
+  "errors": [],
+  "external_sources": {
+    "candidate_import": {
+      "status": "committed_candidate_partitions",
+      "files": 104,
+      "rows": 6084057,
+      "rows_by_kind": {
+        "tick_candidate": 2908035,
+        "quote_state": 3176022
+      },
+      "rows_by_source": {
+        "group7": 2147855,
+        "deepmm": 760180,
+        "algotrade_drive_quote_state": 3176022
+      },
+      "first_candidate_timestamp": "2021-01-15T10:29:55.249470",
+      "last_candidate_timestamp": "2025-04-28T14:30:59.893649",
+      "candidate_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "manifest": "data/CANDIDATE_MANIFEST.csv",
+      "import_report": "data/CANDIDATE_IMPORT_REPORT.json",
+      "validation_report": "data/CANDIDATE_VALIDATION.json",
+      "group7_deepmm_overlap": {
+        "exact_shared_keys": 709675,
+        "shared_fraction_of_deepmm_keys": 0.933562,
+        "distinct_key_union": 2198360,
+        "caveat": "timestamp+symbol+normalized-price duplicate indicator, not a unique exchange execution ID"
+      },
+      "invalid_quote_state_price_rows": 9,
+      "licences": "unknown/not stated for candidate source families"
+    },
+    "dnse_historical_probe": {
+      "status": "skipped_no_credentials",
+      "workflow_run": "https://github.com/tvu990034-create/data/actions/runs/49136695202",
+      "credentials_present": false,
+      "historical_trade_rows": 0,
+      "meaning": "No API request was made because DNSE_API_KEY / DNSE_API_SECRET repository secrets were absent; this is not evidence of no retained history."
+    },
+    "xno_vn30f1m_ohlcv": {
+      "status": "not_fetched_no_xno_api_key",
+      "historical_trade_rows": 0,
+      "meaning": "Separate API key required; documented OHLCV sample is not part of the tick archive."
+    }
+  },
+  "profiles": {
+    "candidate_manifest": "data/CANDIDATE_MANIFEST.csv",
+    "candidate_import_report": "data/CANDIDATE_IMPORT_REPORT.json",
+    "candidate_validation": "data/CANDIDATE_VALIDATION.json",
+    "overlap_audit": "data/CANDIDATE_IMPORT_REPORT.json#group7_vs_deepmm_overlap"
+  }
 }
