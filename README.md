@@ -310,3 +310,8 @@ Further review of AlgoTrade repositories found two private-database leads, [Intr
 ### DNSE historical tick route — derivative support confirmed, backfill not yet tested
 
 DNSE's current official docs explicitly classify `marketId=DVX` as HNX derivatives and `securityGroupId=FU` as futures, and the historical-trades response includes matched price, matched quantity, side, symbol and millisecond time. This makes DNSE the strongest authenticated route to test for true missing tick intervals. Its retention of expired 2020–2025 contracts is still undocumented; the API key/secret are not configured in this repository, so no historical data have been fetched. The query allows at most one day per request and uses pagination. Start with authenticated instrument discovery and actual contract symbols, not a guessed continuous alias. See [the DNSE source notes](SOURCES.md#19-dnse-derivative-market-support-clarified-historical-retention-still-unknown).
+
+
+### Best newly found route for the 2020 tick gap: ICE HNX historical feed
+
+ICE's public HNX catalogue lists derivatives/futures coverage, history from February 2020, and tick-by-tick historical archives through ICE Consolidated History (up to 15 years of tick-by-tick Level 1/2/3 files). This is a paid/licensed provider lead, not a downloaded dataset. Before counting it, confirm VN30 index-futures contracts, expired-contract history, trade vs order-book event fields, and sample-day coverage with ICE. FireAnt separately documents actual VN30F1M matched-trade ticks but only about one week fits its 1m-tick AmiBroker cap. FIIN Group's 2020 VN30F API example is daily summary only, not ticks. Details are in [SOURCES.md](SOURCES.md).

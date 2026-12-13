@@ -283,3 +283,34 @@ The current official documentation resolves an important ambiguity:
 - The query is limited to at most one day and is paginated by `nextPageToken`.
 - [Market-data WebSocket docs](https://developers.dnse.com.vn/docs/guide/market-data/connect/) show KRX-format derivative symbols such as `41I1G2000`. This is a warning not to blindly assume a legacy alias such as `VN30F1M` is the correct `symbol` path parameter.
 - **Still unknown:** earliest retained date, whether expired VN30F contracts can be queried, and how pre-KRX contract symbols map to the endpoint. The existing DNSE probe workflow skips all requests when the required API key and secret are not configured. No historical rows have been retrieved from this route yet.
+
+
+## 20. Commercial/provider leads with potential tick history
+
+### 20.1 ICE — strongest candidate for 2020 onward
+
+- HNX coverage catalogue: https://developer.ice.com/fixed-income-data-services/catalog/hanoi-stock-exchange-hnx
+- ICE states HNX data include Level 1 and Level 2 market and derivatives data, with streaming, historical and end-of-day access.
+- Catalogue history start: **February 2020**; asset classes include futures.
+- ICE says HNX timestamps are available in native exchange time zones and granularity, alongside ICE UTC timestamps.
+- The product page links to ICE Consolidated History, described by ICE as a bulk archive with up to 15 years of tick-by-tick Level 1/2/3 market data files.
+- **Not yet verified:** whether the specific VN30 index-futures contracts are present for every session from 2020; whether expired contracts are retained; whether the extract includes raw matched trades, only market-by-price snapshots, or both; per-event fields; price/licensing terms; and redistribution permission.
+- Next action: request a one-day sample for an actual VN30 futures contract from 2020, a 2025-05 date, and a current 2026 contract; ask ICE to confirm contract identifiers, tick/trade event types, order-book depth, native timestamps, and bulk export options.
+- Status: high-priority paid data-vendor lead; no data received or counted toward coverage.
+
+### 20.2 FireAnt MetaKit — true derivative ticks, very short retained window in AmiBroker
+
+- Documentation: https://help.fireant.vn/fireant-metakit/cac-loai-du-lieu/
+- FireAnt explicitly supports Vietnamese derivatives such as `VN30F1M` with intraday tick mode; each tick corresponds to one matched trade.
+- Requires at least the Professional plan.
+- FireAnt notes AmiBroker can store 500,000 ticks in version 6.2 or 1,000,000 in version 6.3+; for a heavily traded symbol such as VN30F1M, one million ticks represent only about one week.
+- This may be useful for short-window cross-validation or forward capture, but it is not evidence of a 2020–2025 bulk archive. No public raw download URL/API was found.
+- Do not count toward historical tick coverage.
+
+### 20.3 FIIN Group — daily HNX derivatives summaries (not ticks)
+
+- API documentation: https://datafeed.fiingroup.vn/api-giao-dich/phai-sinh/phai-sinh/phai-sinh-san-hnx
+- API name: `/Market/GetHnxDerivative`.
+- The public example contains a daily row for contract `VN30F2009` on 2020-03-17, including matched price/volume, total daily matched volume, OHLC and foreign-trade aggregates.
+- Useful for verifying historical contract codes, dates and daily volume totals, subject to account access.
+- It is one row per contract/day, not the underlying transaction-by-transaction feed. Do not count it as ticks.

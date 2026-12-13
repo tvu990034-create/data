@@ -85,3 +85,28 @@ Stockup's 2026-11-28 note says it sourced provider 1m candles before 2026-09-14 
 The current FinLens docs expose VN30F session series and N-minute intraday candles, while its tick-by-tick method is documented for equities. No raw VN30F trade-print export was found:
 - https://docs.finlens.vn/mcp/phai-sinh-hang-hoa
 
+
+
+## Newly identified paid tick providers and 2020 historical leads
+
+### ICE HNX feed
+
+ICE's HNX catalogue now provides the strongest route to the missing 2020 period:
+- HNX feed includes Level 1 and Level 2 market and derivatives data.
+- Historical coverage is listed from February 2020.
+- ICE Consolidated History is described as a bulk archive of up to 15 years of tick-by-tick Level 1/2/3 market data.
+- HNX exchange timestamps are available in native timezone/granularity alongside UTC timestamps.
+Source: https://developer.ice.com/fixed-income-data-services/catalog/hanoi-stock-exchange-hnx
+
+This is not a public free download. We have not acquired data or verified that every VN30 index-futures contract (including expired contracts) is included. Ask ICE for samples covering a 2020 session, the 2025 gap and a 2026 session, with exact instrument mapping and both trade events and market-by-price depth.
+
+### FireAnt MetaKit
+
+FireAnt explicitly documents intraday tick mode for Vietnamese derivatives including VN30F1M, with each tick representing a matched trade. It requires a Professional plan, and its AmiBroker 1-million-tick storage cap equates to about one week for VN30F1M. This is a short-window/forward-capture source, not a multi-year bulk archive:
+https://help.fireant.vn/fireant-metakit/cac-loai-du-lieu/
+
+### FIIN Group
+
+FIIN Group's public HNX derivatives endpoint shows a 2020 daily row for `VN30F2009` (2020-03-17) with matched price/volume and daily aggregate fields. It may help reconstruct a date/contract cross-check, but this is a daily summary endpoint, not individual tick events:
+https://datafeed.fiingroup.vn/api-giao-dich/phai-sinh/phai-sinh/phai-sinh-san-hnx
+

@@ -3,7 +3,7 @@
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "No HNX session coverage percentage is claimed. The SearchingTA file is a sparse matched-price/best-quote candidate only: 124,026 rows over 900 dates, median sampled positive gap 54.025649 seconds, no contract symbols and 36 blank volume values. It is not a complete tick tape and is kept separate pending overlap and rights review. 2020 raw ticks remain unresolved; 2025-04-29 to 2025-09-14 remains a gap among imported public tick sources.",
+  "coverage_note": "No HNX session coverage percentage is claimed. The SearchingTA file is a sparse matched-price/best-quote candidate only: 124,026 rows over 900 dates, median sampled positive gap 54.025649 seconds, no contract symbols and 36 blank volume values. It is not a complete tick tape and is kept separate pending overlap and rights review. 2020 raw ticks remain unresolved; 2025-04-29 to 2025-09-14 remains a gap among imported public tick sources. New paid-provider leads were catalogued but not acquired: ICE HNX derivatives historical feed (history from 2020-02; tick-by-tick ICE Consolidated History product; exact VN30F contract coverage must be confirmed), FireAnt derivative tick mode (about one week in AmiBroker), and FIIN daily summaries (not ticks). These do not change observed tick coverage.",
   "years": {
     "2020": {
       "files": 0,
@@ -182,6 +182,28 @@
       "profile_classification": "possibly_sparse_or_bar_data_review_required",
       "median_positive_timestamp_gap_seconds_sample": 54.025649,
       "avg_rows_per_observed_date": 137.8066666667
+    },
+    "ice_hnx_derivatives": {
+      "status": "paid_provider_lead_not_acquired",
+      "history_start": "2020-02",
+      "products": [
+        "HNX Level 1/2 derivatives feed",
+        "ICE Consolidated History tick-by-tick L1/L2/L3"
+      ],
+      "instrument_coverage": "VN30 index futures exact contract coverage needs ICE confirmation",
+      "counts_toward_tick_coverage": false
+    },
+    "fireant_metakit": {
+      "status": "paid_short_window_tick_feed_not_acquired",
+      "symbol": "VN30F1M",
+      "granularity": "each tick is a matched trade",
+      "one_million_tick_limit_estimate": "about one week",
+      "counts_toward_tick_coverage": false
+    },
+    "fiingroup_daily_derivatives": {
+      "status": "daily_aggregate_only",
+      "first_example": "2020-03-17 VN30F2009",
+      "counts_toward_tick_coverage": false
     }
   },
   "profiles": {

@@ -695,6 +695,90 @@
       "count_toward_raw_tick_coverage": false,
       "status": "prospective_tick_source_evidence_no_historical_raw_export",
       "notes": "Stockup article states that before 2026-09-14 its VN30F1M minute bars were provider-sourced; from 2026-09-14 it constructed minute bars from matched ticks. It compares 44 sessions through 2026-11-12. This confirms a short recent tick-derived window but does not expose raw tick files and cannot fill 2020-2025."
+    },
+    {
+      "id": "ice_hnx_derivatives_tick_history",
+      "kind": "commercial_exchange_licensed_historical_tick_and_orderbook_feed",
+      "vendor": "Intercontinental Exchange (ICE)",
+      "url": "https://developer.ice.com/fixed-income-data-services/catalog/hanoi-stock-exchange-hnx",
+      "history_start": "2020-02",
+      "asset_classes": [
+        "futures",
+        "options",
+        "equities",
+        "fixed_income",
+        "indices"
+      ],
+      "hnx_feed_levels": [
+        "Level 1",
+        "Level 2"
+      ],
+      "delivery": [
+        "ICE Consolidated History",
+        "ICE Data Files",
+        "ICE Consolidated Feed",
+        "ICE Connect"
+      ],
+      "historical_tick_product": "ICE Consolidated History — up to 15 years of tick-by-tick Level 1/2/3 market data",
+      "native_timestamps": true,
+      "actual_hnx_timestamps_and_timezone": "documented as available in native format, alongside ICE UTC system timestamps",
+      "exact_vn30_index_future_instrument_coverage": "must be confirmed with ICE",
+      "expired_contract_availability": "must be confirmed with ICE",
+      "raw_trade_fields": "must be confirmed with ICE",
+      "license": "commercial_subscription_required",
+      "access": "contact_vendor_or_request_enterprise_access",
+      "redistribution_rights": "contract_dependent",
+      "public_download": false,
+      "auto_sync": false,
+      "count_toward_tick_coverage": false,
+      "status": "highest_priority_paid_historical_tick_lead_not_yet_acquired",
+      "notes": "ICE's HNX product page says HNX futures/derivatives are available, historical data exists from February 2020, and ICE Consolidated History provides tick-by-tick Level 1/2/3 archive files. This is a strong route for the 2020 gap, but public catalogue access does not prove the exact VN30 index-futures contract codes, expired-contract continuity, trade-only vs MBP data fields, or redistribution rights. Request a sample day and confirm native HNX symbol mapping, trade/quote event types, contract history and export format before purchasing."
+    },
+    {
+      "id": "fireant_metakit_vn30f1m_ticks",
+      "kind": "licensed_intraday_tick_feed",
+      "vendor": "FireAnt MetaKit",
+      "url": "https://help.fireant.vn/fireant-metakit/cac-loai-du-lieu/",
+      "symbol": "VN30F1M",
+      "access_plan": "Professional",
+      "granularity": "each tick is a matched trade",
+      "intraday_history_limit": "AmiBroker capacity limit; provider says 1,000,000 ticks gives about one week for VN30F1M",
+      "fields": "AmiBroker O/H/L/C/V plus intraday trade-type code in OI field",
+      "license": "paid_subscription",
+      "redistribution_rights": "not_verified",
+      "public_raw_export": false,
+      "auto_sync": false,
+      "count_toward_tick_coverage": false,
+      "status": "licensed_short_window_tick_feed_not_multi_year_archive",
+      "notes": "FireAnt documents true tick-mode for Vietnamese derivatives, each tick is one matched deal. The documentation explicitly says the AmiBroker limit (1m ticks) only shows about a week for VN30F1M. Useful for short-window validation or prospective capture, not a 2020–2025 backfill."
+    },
+    {
+      "id": "fiingroup_hnx_derivative_daily_api",
+      "kind": "daily_derivative_trade_summary",
+      "vendor": "FIIN Group",
+      "url": "https://datafeed.fiingroup.vn/api-giao-dich/phai-sinh/phai-sinh/phai-sinh-san-hnx",
+      "api_name": "/Market/GetHnxDerivative",
+      "observed_example_date": "2020-03-17",
+      "sample_contract": "VN30F2009",
+      "fields": [
+        "DerivativeCode",
+        "TradingDate",
+        "MatchPrice",
+        "MatchVolume",
+        "TotalMatchVolume",
+        "HighestPrice",
+        "LowestPrice",
+        "OpenPrice",
+        "ClosePrice",
+        "OI and foreign-trade aggregates"
+      ],
+      "granularity": "daily contract summary",
+      "license": "commercial_or_account_access_to_confirm",
+      "raw_tick_data": false,
+      "auto_sync": false,
+      "count_toward_tick_coverage": false,
+      "status": "historical_daily_summary_not_ticks",
+      "notes": "Public API documentation example includes a dated VN30F2009 daily HNX derivatives result from 2020-03-17. This may help verify daily contract/calendar summaries and historical contract names, but MatchVolume/TotalMatchVolume are daily aggregates, not individual matched trades."
     }
   ],
   "uncovered_years_or_periods": [
@@ -906,7 +990,10 @@
     "Further GitHub search located three additional public Google Drive leads, all explicitly reduced to 1-minute bars or a one-record-per-minute sample. They are staging-only and do not count toward tick coverage. The workflow can download/profile them without publishing their raw files.",
     "2026-12-14: added a pinned upstream Git submodule for a public SearchingTA CSV candidate (124,026 rows; 2021-06-01 to 2024-12-31). It is not copied into the parent repository because no upstream licence is stated. Its volume field comes from quote.total, contract symbols are omitted, and the query filters to depth-1 bid/ask availability.",
     "2026-12-14 provider check: DNSE's official instruments endpoint and historical-trades response schema explicitly identify HNX derivatives as marketId DVX and futures as securityGroupId FU. Retention for expired VN30F contracts is still undocumented and no authenticated historical requests have been run because repository secrets are absent.",
-    "Stockup documents tick-derived 1m candles only from 2026-09-14 through at least 2026-11-12 (44 sessions); raw ticks are not publicly downloadable and no 2020-2025 tick history is claimed."
+    "Stockup documents tick-derived 1m candles only from 2026-09-14 through at least 2026-11-12 (44 sessions); raw ticks are not publicly downloadable and no 2020-2025 tick history is claimed.",
+    "2026-12-14: ICE's public HNX catalogue states HNX futures/derivatives history from February 2020 and offers ICE Consolidated History tick-by-tick Level 1/2/3 archives. This is the strongest paid archive lead for the 2020 gap; exact VN30 futures instrument coverage, expired contracts and export fields need vendor confirmation. Not acquired or counted.",
+    "2026-12-14: FireAnt MetaKit documents each tick as a matched deal for Vietnamese derivatives including VN30F1M; AmiBroker capacity limits this to roughly one week at one million tick records. Not a multi-year archive and not counted.",
+    "2026-12-14: Fiin Group HNX derivatives API docs show 2020 VN30F daily summary rows, but its documented MatchVolume/TotalMatchVolume are daily aggregates, not tick records. Not counted."
   ],
   "candidate_import": {
     "generated_at_utc": "2026-12-13T16:50:14Z",
