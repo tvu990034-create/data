@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-13",
   "instrument": "VN30 index futures front-month (VN30F1M continuous alias only where explicitly identified by source)",
   "target_range": {
     "start": "2020-01-01",
@@ -478,6 +478,63 @@
       "count_toward_tick_coverage": false,
       "status": "private_data_lead_not_a_public_dataset",
       "notes": "Additional evidence that AlgoTrade holds price-tick history overlapping the 2022-2025 gap, but the public repository does not contain the underlying data. Requires authorized PaperBroker/database export."
+    },
+    {
+      "id": "github_tempusoneps_vn_stock_data_vn30f1m_ohlcv",
+      "kind": "continuous_alias_ohlcv_bars",
+      "url": "https://github.com/tempusoneps/vn-stock-data",
+      "revision": "5c421d8e88eba9653e08c1ffb60fa0ace9d61040",
+      "submodule_path": "data/bars/tempusoneps-vn-stock-data",
+      "files": {
+        "datasets/VN30F1M/VN30F1M_1m.csv": {
+          "rows": 323942,
+          "first_timestamp": "2018-08-13 09:00:00",
+          "last_timestamp": "2024-06-24 14:45:00",
+          "bytes": 16316112,
+          "schema": [
+            "Date",
+            "Open",
+            "High",
+            "Low",
+            "Close",
+            "Volume"
+          ]
+        },
+        "datasets/VN30F1M/VN30F1M_5m.csv": {
+          "rows": 103064,
+          "first_timestamp": "2018-08-13 09:00:00",
+          "last_timestamp": "2026-10-15 14:45:00",
+          "bytes": 5330965,
+          "schema": [
+            "Date",
+            "Open",
+            "High",
+            "Low",
+            "Close",
+            "Volume"
+          ]
+        },
+        "datasets/VN30F1M/VN30F1M_15m.csv": {
+          "rows": 28102,
+          "first_timestamp": "2018-08-13 09:00:00",
+          "last_timestamp": "2024-07-23 14:45:00",
+          "bytes": 1449348,
+          "schema": [
+            "Date",
+            "Open",
+            "High",
+            "Low",
+            "Close",
+            "Volume"
+          ]
+        }
+      },
+      "reported_total_rows": 455108,
+      "auto_sync": false,
+      "license": "no LICENSE file found in upstream repo; data redistribution rights not established",
+      "committed_as": "git submodule pointer; raw data remains upstream",
+      "count_toward_tick_coverage": false,
+      "notes": "OHLCV bars, not trade-by-trade ticks, not Level-1 quotes, and not individual contract history. Upstream readme says broker providers DNSE/SSI/VPS/VNDirect and includes a public data sync tool, but no per-file source provenance is frozen. Keep separate from raw event candidates."
     }
   ],
   "uncovered_years_or_periods": [
@@ -716,6 +773,20 @@
       "caveat": "Key overlap is not a unique execution ID."
     },
     "licenses": "unknown for all candidate Drive/GitHub sources; no right to redistribute is implied",
-    "hnx_calendar_coverage_verified": false
+    "hnx_calendar_coverage_verified": false,
+    "bars": {
+      "source": "tempusoneps/vn-stock-data",
+      "submodule_path": "data/bars/tempusoneps-vn-stock-data",
+      "revision": "5c421d8e88eba9653e08c1ffb60fa0ace9d61040",
+      "rows": 455108,
+      "files": 3,
+      "frequencies": [
+        "1m",
+        "5m",
+        "15m"
+      ],
+      "type": "continuous_alias_OHLCV_not_ticks",
+      "license": "no upstream LICENSE file; rights not verified"
+    }
   }
 }
