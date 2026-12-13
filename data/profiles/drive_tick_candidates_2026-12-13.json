@@ -1,0 +1,202 @@
+{
+  "as_of": "2026-12-13",
+  "collection_method": "Public Google Drive folders were downloaded in a one-shot GitHub Actions run; CSVs/ZIP members were streamed through scripts/profile_staging.py. Raw candidate files were not committed or uploaded as artifacts.",
+  "warnings": [
+    "Source licences and underlying exchange/vendor redistribution rights are not verified; do not re-host these raw files.",
+    "Rows and distinct timestamps are source-file statistics, not proof of complete HNX-session coverage.",
+    "Multiple sources cover overlapping periods and likely share the same AlgoTrade database lineage; never sum row counts until exact keys are deduplicated.",
+    "The profiler's median timestamp gap is a sample over adjacent file rows; it is a granularity clue, not an exchange-feed guarantee."
+  ],
+  "sources": [
+    {
+      "id": "google_drive_algotrade_group7",
+      "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
+      "project_url": "https://github.com/algotrade-education/Group7",
+      "path": "staging/algotrade_group7/data.csv",
+      "rows": 2147855,
+      "columns": [
+        "datetime",
+        "tickersymbol",
+        "price",
+        "quantity"
+      ],
+      "first_timestamp": "2021-01-15T10:29:55.249470",
+      "last_timestamp": "2023-12-20T14:45:16.676452",
+      "distinct_dates": 687,
+      "distinct_contracts": 36,
+      "contract_symbols": [
+        "VN30F2101",
+        "VN30F2102",
+        "VN30F2103",
+        "VN30F2104",
+        "VN30F2105",
+        "VN30F2106",
+        "VN30F2107",
+        "VN30F2108",
+        "VN30F2109",
+        "VN30F2110",
+        "VN30F2111",
+        "VN30F2112",
+        "VN30F2201",
+        "VN30F2202",
+        "VN30F2203",
+        "VN30F2204",
+        "VN30F2205",
+        "VN30F2206",
+        "VN30F2207",
+        "VN30F2208",
+        "VN30F2209",
+        "VN30F2210",
+        "VN30F2211",
+        "VN30F2212",
+        "VN30F2301",
+        "VN30F2302",
+        "VN30F2303",
+        "VN30F2304",
+        "VN30F2305",
+        "VN30F2306",
+        "VN30F2307",
+        "VN30F2308",
+        "VN30F2309",
+        "VN30F2310",
+        "VN30F2311",
+        "VN30F2312"
+      ],
+      "bad_datetime_rows": 0,
+      "median_positive_timestamp_gap_seconds_sample": 4.234186,
+      "classification": "trade_event_candidate",
+      "license": "unknown",
+      "note": "Project README says tick price/quantity were fetched from a private database; the public file contains actual contract identifiers and quantity, with no OHLC columns."
+    },
+    {
+      "id": "google_drive_algotrade_deepmm",
+      "url": "https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY",
+      "project_url": "https://github.com/algotrade-plutus/deepmm",
+      "files": [
+        {
+          "name": "train.csv",
+          "rows": 599624,
+          "first_timestamp": "2023-01-03T08:45:05.220648",
+          "last_timestamp": "2023-10-19T14:45:43.775583",
+          "distinct_dates": 198,
+          "distinct_contracts": 10,
+          "median_positive_timestamp_gap_seconds_sample": 3.674468
+        },
+        {
+          "name": "val.csv",
+          "rows": 160556,
+          "first_timestamp": "2023-10-20T08:45:03.347394",
+          "last_timestamp": "2023-12-29T14:45:50.527736",
+          "distinct_dates": 51,
+          "distinct_contracts": 3,
+          "median_positive_timestamp_gap_seconds_sample": 3.808629
+        },
+        {
+          "name": "test.csv",
+          "rows": 2,
+          "first_timestamp": "2023-10-20T08:45:03.347394",
+          "last_timestamp": "2023-10-20T08:45:12.691622",
+          "distinct_dates": 1,
+          "distinct_contracts": 1,
+          "note": "Overlaps start of val.csv; excluded from combined count."
+        }
+      ],
+      "combined_rows_excluding_overlapping_test": 760180,
+      "combined_distinct_dates": 249,
+      "columns": [
+        "datetime",
+        "price",
+        "tickersymbol"
+      ],
+      "bad_datetime_rows": 0,
+      "classification": "trade_event_candidate",
+      "license": "unknown",
+      "note": "Same train/validation files are linked by a pinned GitHub submodule in data/2023/algotrade-deepmm; do not count them a second time."
+    },
+    {
+      "id": "google_drive_algotrade_protomarketmaker",
+      "url": "https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF",
+      "project_url": "https://github.com/algotrade-plutus/FiboMarketMaker",
+      "files": [
+        {
+          "name": "is/VN30F1M_data.csv",
+          "rows": 1173837,
+          "first_timestamp": "2022-01-04T09:00:04.456042",
+          "last_timestamp": "2022-12-30T14:30:56.877804",
+          "distinct_dates": 249,
+          "distinct_contracts": 13,
+          "median_positive_timestamp_gap_seconds_sample": 2.117574,
+          "columns": [
+            "datetime",
+            "tickersymbol",
+            "price",
+            "best-bid",
+            "best-ask",
+            "spread",
+            "date",
+            "close"
+          ]
+        },
+        {
+          "name": "os/VN30F1M_data.csv",
+          "rows": 1562410,
+          "first_timestamp": "2024-01-02T09:00:00.384371",
+          "last_timestamp": "2025-04-28T14:30:52.419949",
+          "distinct_dates": 319,
+          "distinct_contracts": 17,
+          "median_positive_timestamp_gap_seconds_sample": 2.2437125,
+          "columns": [
+            "datetime",
+            "tickersymbol",
+            "price",
+            "best-bid",
+            "best-ask",
+            "spread",
+            "date",
+            "close"
+          ]
+        },
+        {
+          "name": "is/VN30F2M_data.csv",
+          "rows": 199400,
+          "first_timestamp": "2022-01-04T09:00:04.456042",
+          "last_timestamp": "2022-12-30T14:30:46.724624",
+          "distinct_dates": 249,
+          "distinct_contracts": 13,
+          "median_positive_timestamp_gap_seconds_sample": 6.812608
+        },
+        {
+          "name": "os/VN30F2M_data.csv",
+          "rows": 240375,
+          "first_timestamp": "2024-01-02T09:01:01.565763",
+          "last_timestamp": "2025-04-28T14:27:55.967366",
+          "distinct_dates": 299,
+          "distinct_contracts": 16,
+          "median_positive_timestamp_gap_seconds_sample": 5.935679
+        }
+      ],
+      "license": "unknown",
+      "classification": "quote_enriched_trade_event_candidate",
+      "note": "FiboMarketMaker README says data were produced by merging quote.matched with bid/ask updates, then forward-filling values and joining daily close. Treat as a derived quote-enriched event tape, not untouched raw trade prints. The VN30F1M 2024-2025 date range and 319 dates closely match the Kaggle candidate reported elsewhere; do not count both until exact de-duplication."
+    }
+  ],
+  "non_tick_references": [
+    {
+      "id": "algotrade_group17_1m",
+      "url": "https://github.com/algotrade-education/Group17-MeanReversion",
+      "observed_period": "2023-01-03 to 2026-04-24",
+      "reported_rows": 196386,
+      "granularity": "1-minute OHLCV candles",
+      "classification": "bars_not_ticks",
+      "note": "Useful for bar-based benchmarks, not added to raw tick coverage."
+    },
+    {
+      "id": "algotrade_group14_private_db",
+      "url": "https://github.com/algotrade-education/Group14",
+      "observed_period": "2022-01-01 to 2025-12-31",
+      "raw_source": "AlgoTrade PostgreSQL quote.matched + quote.matchedvolume",
+      "classification": "private_database_no_public_export",
+      "note": "No public raw data file or download URL found in repository; not counted."
+    }
+  ]
+}
