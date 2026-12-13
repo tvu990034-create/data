@@ -111,6 +111,54 @@
       "auto_sync": false,
       "staging_only": true,
       "notes": "Project describes collection from a private database; raw database records are not included in the repository."
+    },
+    {
+      "id": "google_drive_algotrade_deepmm",
+      "kind": "raw_trade_events_candidate",
+      "url": "https://drive.google.com/drive/folders/1ZJzFUcxd5mdt8MA9r7lhx3MY1zw1uqdY",
+      "project_url": "https://github.com/algotrade-plutus/deepmm",
+      "claimed_fields": [
+        "datetime",
+        "price",
+        "tickersymbol"
+      ],
+      "claimed_files": [
+        "train.csv",
+        "test.csv",
+        "val.csv"
+      ],
+      "observed_period": "unverified; the public GitHub sample covers 2023-01-03 to 2023-12-29",
+      "license": "unknown",
+      "auto_sync": false,
+      "staging_only": true,
+      "downloader": "python scripts/fetch_staging_sources.py --source deepmm-public-drive",
+      "notes": "Do not assume it adds unique rows beyond the GitHub submodule or pinned HF archive; inspect timestamps and hashes."
+    },
+    {
+      "id": "google_drive_algotrade_protomarketmaker",
+      "kind": "matched_ticks_quotes_and_daily_close_candidate",
+      "url": "https://drive.google.com/drive/folders/181d7JcfHilIvviLgEuaDt2VqwZLYnYUF",
+      "project_urls": [
+        "https://github.com/algotrade-plutus/FiboMarketMaker",
+        "https://github.com/algotrade-plutus/ProtoMarketMaker",
+        "https://github.com/hdkhoaapcs22/CS408-22125009-22125038-Mean-Reversion"
+      ],
+      "claimed_start": "2022-01-01",
+      "claimed_end": "2025-08-01",
+      "claimed_instruments": [
+        "VN30F1M",
+        "VN30F2M"
+      ],
+      "claimed_contents": [
+        "matched tick data",
+        "bid/ask data",
+        "daily close"
+      ],
+      "license": "unknown",
+      "auto_sync": false,
+      "staging_only": true,
+      "downloader": "python scripts/fetch_staging_sources.py --source protomarketmaker-drive",
+      "notes": "Range and data frequency are README claims only. Check raw schema and whether any CSVs are resampled before counting them as ticks."
     }
   ],
   "uncovered_years_or_periods": [
