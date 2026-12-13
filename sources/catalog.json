@@ -8,13 +8,66 @@
   "coverage_claim": "not_complete",
   "sources": [
     {
+      "id": "hf_kotorii_algotrade_obi",
+      "kind": "raw_matched_trades_orderbook",
+      "url": "https://huggingface.co/datasets/kotorii1/algotrade-obi-data",
+      "revision": "5b7973e3bdbea1c599267ec77aa2dad934ed1242",
+      "archive_url": "https://huggingface.co/datasets/kotorii1/algotrade-obi-data/resolve/5b7973e3bdbea1c599267ec77aa2dad934ed1242/data_raw.zip",
+      "archive_bytes": 542962104,
+      "archive_sha256": "0864bdefef5050ccb8dcb7c2fed1ee966d379ef681b3be08c340bfbff4c98bc3",
+      "observed_start": "2023-01-03T08:45:02.681637",
+      "observed_end": "2026-06-23T13:38:27.913996",
+      "last_complete_common_session": "2026-06-22",
+      "reported_complete_sessions": 861,
+      "reported_sessions_including_partial": 862,
+      "reported_rows": {
+        "derivatives_matched": 7904081,
+        "derivatives_orderbook": 69847631,
+        "derivatives_orderbook_size": 80731171,
+        "underlying_vn30": 2218593
+      },
+      "source_profile_url": "https://github.com/Viendeptrai1/vn30f-grid/blob/main/doc/data/vn30f-huggingface-v1-profile.md",
+      "source_license": "not_verified",
+      "redistribution_rights": "not_verified",
+      "auto_sync": false,
+      "local_download": true,
+      "local_path": "data/external/algotrade-obi-data/",
+      "partitioned_path": "data/{year}/algotrade_obi/",
+      "notes": "Pinned archive; 42 monthly files per stream; extracted archive about 703 MiB. Matched volume has 2,539,637 null rows; volume semantics unresolved. Do not infer quantity or redistribute without licence review."
+    },
+    {
+      "id": "github_algotrade_deepmm_raw_2023",
+      "kind": "trade_ticks",
+      "url": "https://github.com/algotrade-plutus/deepmm",
+      "revision": "f20cc49afa0a4c3f1dbc97b7d0677677443c369a",
+      "mirror_path": "data/2023/algotrade-deepmm",
+      "claimed_start": "2023-01-03",
+      "observed_end": "2023-12-29",
+      "reported_rows": 760180,
+      "reported_trading_dates": 249,
+      "fields": [
+        "datetime",
+        "price",
+        "tickersymbol"
+      ],
+      "licence": "not_stated",
+      "auto_sync": false,
+      "submodule": true,
+      "notes": "Train and validation files only; test.csv has two rows overlapping validation. Microsecond timestamps and actual contract symbols retained; no trade volume or order-book fields."
+    },
+    {
       "id": "hf_smtrading_vn30f1m_csv",
       "kind": "trade_ticks",
       "url": "https://huggingface.co/datasets/smtrading/VN30F1M_CSV",
       "viewer_url": "https://huggingface.co/datasets/smtrading/VN30F1M/viewer",
       "observed_start": "2025-09-15",
       "observed_end": "2026-12-11",
-      "fields": ["DateTime", "Volume", "Price", "MarketOrderType"],
+      "fields": [
+        "DateTime",
+        "Volume",
+        "Price",
+        "MarketOrderType"
+      ],
       "declared_license": "Apache-2.0",
       "auto_sync": true,
       "mirror_path": "data/{year}/",
@@ -38,7 +91,11 @@
       "kind": "trade_ticks",
       "url": "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf",
       "project_url": "https://github.com/algotrade-education/Group7",
-      "claimed_years": ["2021", "2022", "2023"],
+      "claimed_years": [
+        "2021",
+        "2022",
+        "2023"
+      ],
       "license": "unknown",
       "auto_sync": false,
       "staging_only": true,
@@ -58,9 +115,8 @@
   ],
   "uncovered_years_or_periods": [
     "2020",
-    "2021-2023 candidate Drive files not yet imported or calendar-validated",
-    "2024 periods outside the candidate Kaggle archive",
-    "2025-04-29 through 2025-09-14",
-    "Any session missing from the daily source files"
+    "2021-2022: no independently verified public raw VN30F tick archive found",
+    "2026-06-23: partial session in the AlgoTrade archive; exclude from complete-session statistics",
+    "Holidays, suspensions, missing sessions and contract rollover completeness still require comparison with an authoritative HNX calendar"
   ]
 }
