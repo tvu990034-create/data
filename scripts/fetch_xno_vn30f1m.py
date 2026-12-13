@@ -71,8 +71,20 @@ def parse_response(content: bytes, content_type: str) -> tuple[list[dict[str, st
         rows = payload.get("data")
         if rows is None and isinstance(payload.get("result"), list):
             rows = payload["result"]
+        if rows is None and payload:
+            # The current SDK also passes dict-of-columns responses to
+            # pandas.DataFrame. Support the equivalent JSON shape here.
+            values = list(payload.values())
+            if all(isinstance(value, list) for value in values):
+                lengths = {len(value) for value in values}
+                if len(lengths) == 1:
+                    keys = list(payload.keys())
+                    rows = [
+                        {key: payload[key][index] for key in keys}
+                        for index in range(next(iter(lengths)))
+                    ]
         if rows is None:
-            raise RuntimeError("XNO response object has neither base64 nor a data array")
+            raise RuntimeError("XNO response object has neither base64, data, nor column arrays")
     else:
         rows = payload
 
