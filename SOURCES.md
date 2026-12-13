@@ -156,6 +156,27 @@ This does not prove unique execution identity: same-time, same-price executions 
 
 All Drive/GitHub candidate source licences are unknown or unstated. Do not redistribute outside this repository until the data owner and original exchange/vendor terms permit it.
 
+
+## 12. GitHub — tempusoneps/vn-stock-data (VN30F1M one-minute OHLCV supplement)
+
+- Repository: https://github.com/tempusoneps/vn-stock-data
+- Pinned source commit: `68f03b8398516b57414a18da5aebe8ae7c079a82`
+- File: `datasets/VN30F1M/VN30F1M_1m.csv` (16,316,112 bytes).
+- Raw URL: https://raw.githubusercontent.com/tempusoneps/vn-stock-data/68f03b8398516b57414a18da5aebe8ae7c079a82/datasets/VN30F1M/VN30F1M_1m.csv
+- Schema: `Date,Open,High,Low,Close,Volume`.
+- Observed range: 2018-08-13 09:00 to 2024-06-24 14:45.
+- Total: 323,942 one-minute bars. Per year:
+  - 2018: 23,804 rows / 98 dates.
+  - 2019: 60,547 / 250 dates.
+  - 2020: 60,378 / 249 dates.
+  - 2021: 60,654 / 250 dates.
+  - 2022: 60,488 / 249 dates.
+  - 2023: 30,615 / 126 dates.
+  - 2024: 27,456 / 113 dates.
+- A direct inspection found zero duplicate timestamps and zero invalid OHLCV rows using positive-price, nonnegative-volume and OHLC range checks. The file is chronological.
+- The public GitHub repository does not declare a licence. The source is therefore not re-hosted in the parent repository; `scripts/fetch_partition_vn30f_1m_bars.py` downloads the pinned raw file to ignored local storage and partitions it under `data/YYYY/bars_1m/tempusoneps/`.
+- This is 1-minute OHLCV, not raw matched trades, not order-book data and not tick-level data. Do not add its row count to any tick coverage total. 2023 and 2024 are partial years in this file.
+
 ## Coverage interpretation
 
 A daily file count is not a complete-market-calendar coverage percentage. Before publishing any 100% claim, compare actual timestamps with an authoritative HNX trading calendar, check all sessions and contract rollovers, validate duplicate/missing timestamps, and distinguish trade prints from quote updates and aggregated bars.
