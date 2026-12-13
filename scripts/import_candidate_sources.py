@@ -244,9 +244,10 @@ def main() -> int:
 
     try:
         deepmm_files = download_deepmm(args.staging)
-        legacy_file = args.root / "2023" / "tick_candidates" / "deepmm" / "DEEPMM_2023-10.csv.gz"
-        if legacy_file.exists():
-            legacy_file.unlink()
+        legacy_dir = args.root / "2023" / "tick_candidates" / "deepmm"
+        if legacy_dir.exists():
+            for legacy_file in legacy_dir.glob("DEEPMM_2023-??.csv.gz"):
+                legacy_file.unlink()
         for source_file in deepmm_files:
             partition = source_file.stem.upper()
             records += monthly_import(
