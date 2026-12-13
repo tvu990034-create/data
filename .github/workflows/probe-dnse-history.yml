@@ -1,0 +1,92 @@
+name: Probe DNSE historical VN30F matched trades
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/dnse_fetch_ticks.py"
+      - "scripts/dnse_list_contracts.py"
+      - "scripts/summarize_dnse_probe.py"
+      - ".github/workflows/probe-dnse-history.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dnse-historical-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check credentials without exposing them
+        id: auth
+        env:
+          DNSE_API_KEY: ${{ secrets.DNSE_API_KEY }}
+          DNSE_API_SECRET: ${{ secrets.DNSE_API_SECRET }}
+        run: |
+          if [ -z "$DNSE_API_KEY" ] || [ -z "$DNSE_API_SECRET" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "DNSE_API_KEY / DNSE_API_SECRET repository secrets are not configured; skipping authenticated probes."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "DNSE credentials are present; secret values are not printed."
+          fi
+
+      - name: Discover listed derivative symbols
+        if: steps.auth.outputs.available == 'true'
+        env:
+          DNSE_API_KEY: ${{ secrets.DNSE_API_KEY }}
+          DNSE_API_SECRET: ${{ secrets.DNSE_API_SECRET }}
+          DNSE_API_VERSION: "2026-07-23"
+        continue-on-error: true
+        run: python scripts/dnse_list_contracts.py --root staging/dnse
+
+      - name: Probe historical trade availability on representative dates
+        if: steps.auth.outputs.available == 'true'
+        env:
+          DNSE_API_KEY: ${{ secrets.DNSE_API_KEY }}
+          DNSE_API_SECRET: ${{ secrets.DNSE_API_SECRET }}
+          DNSE_API_VERSION: "2026-07-23"
+        continue-on-error: true
+        run: |
+          set +e
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2001 --start 2020-01-02 --end 2020-01-02 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2101 --start 2021-01-04 --end 2021-01-04 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2201 --start 2022-01-04 --end 2022-01-04 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2301 --start 2023-01-03 --end 2023-01-03 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2401 --start 2024-01-02 --end 2024-01-02 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2501 --start 2025-01-02 --end 2025-01-02 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F2612 --start 2026-12-11 --end 2026-12-11 --root staging/dnse
+          python scripts/dnse_fetch_ticks.py --symbol VN30F1M --start 2026-12-11 --end 2026-12-11 --root staging/dnse
+          true
+
+      - name: Summarize bounded probe (no trade rows)
+        if: always() && steps.auth.outputs.available == 'true'
+        run: python scripts/summarize_dnse_probe.py --root staging/dnse
+
+      - name: Upload probe metadata only
+        if: always() && steps.auth.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dnse-vn30f-historical-probe
+          path: |
+            staging/dnse/DNSE_PROBE_SUMMARY.json
+            staging/dnse/dnse_vn30f_contracts.json
+            staging/dnse/MANIFEST_DNSE_*.csv
+          if-no-files-found: warn
+          retention-days: 14
