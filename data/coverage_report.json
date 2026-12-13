@@ -3,7 +3,7 @@
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
-  "coverage_note": "No HNX session coverage percentage is claimed. Canonical daily HF mirror rows remain in years[]. New SearchingTA candidate: 124,026 timestamped price/best-bid/best-ask rows across 900 dates from 2021-06-01 to 2024-12-31; kept as a separate unlicensed upstream candidate pending overlap/contract audit. 2020 raw ticks remain unresolved and 2025-04-29 to 2025-09-14 remains a gap among the imported public tick sources. Group7/DeepMM overlap substantially; quote-state and OHLCV bars are not equivalent to matched trades.",
+  "coverage_note": "No HNX session coverage percentage is claimed. The SearchingTA file is a sparse matched-price/best-quote candidate only: 124,026 rows over 900 dates, median sampled positive gap 54.025649 seconds, no contract symbols and 36 blank volume values. It is not a complete tick tape and is kept separate pending overlap and rights review. 2020 raw ticks remain unresolved; 2025-04-29 to 2025-09-14 remains a gap among imported public tick sources.",
   "years": {
     "2020": {
       "files": 0,
@@ -176,7 +176,12 @@
       "counts_toward_canonical_tick_rows": false,
       "local_partition_script": "scripts/partition_searchingta_ticks.py",
       "local_partition_path": "data/{year}/tick_candidates/searchingta/",
-      "local_manifest": "data/MANIFEST_SEARCHINGTA_LOCAL.csv"
+      "local_manifest": "data/MANIFEST_SEARCHINGTA_LOCAL.csv",
+      "kind": "sparse_matched_price_quote_sample_candidate",
+      "source_sha256": "e36146273fccb7fe557601ccdabd511f0ef9b382eef3430cbe2f5b7771026f23",
+      "profile_classification": "possibly_sparse_or_bar_data_review_required",
+      "median_positive_timestamp_gap_seconds_sample": 54.025649,
+      "avg_rows_per_observed_date": 137.8066666667
     }
   },
   "profiles": {

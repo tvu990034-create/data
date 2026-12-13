@@ -614,7 +614,7 @@
     },
     {
       "id": "github_algotrade_searchingta_tick_csv_2021_2024",
-      "kind": "matched_trade_events_with_top_of_book_candidate",
+      "kind": "sparse_matched_price_quote_sample_candidate",
       "url": "https://github.com/algotrade-plutus/SearchingTA",
       "file_path": "2018-01-01-2025-01-10.csv",
       "revision": "b67851597839f5f1a6753ae8fbe9f24f8e17f939",
@@ -657,11 +657,15 @@
       "local_partition_script": "scripts/partition_searchingta_ticks.py",
       "local_partition_pattern": "data/{year}/tick_candidates/searchingta/",
       "count_toward_full_tick_coverage": false,
-      "status": "public_upstream_file_pinned_unlicensed_candidate_overlap_audit_required",
-      "notes": "Public raw CSV candidate with timestamped matched-price/bid/ask data. Source remains linked as a submodule instead of copied into this public repository because redistribution rights are not stated. Keep source-separated; this is not a complete HNX tick tape. The inspected file contains 36 blank volume values; the partitioner preserves them as blank and never fills them with zero.",
+      "status": "pinned_unlicensed_sparse_candidate_not_complete_tick_tape",
+      "notes": "Public raw CSV candidate with timestamped matched-price/bid/ask data. Source remains linked as a submodule instead of copied into this public repository because redistribution rights are not stated. Keep source-separated; this is not a complete HNX tick tape. The inspected file contains 36 blank volume values; the partitioner preserves them as blank and never fills them with zero. Automated staging profiling classified the source as possibly sparse/bar-like: median positive timestamp gap sample is 54.025649 seconds and it averages about 138 rows per observed date. Do not treat as complete raw tick coverage.",
       "missing_volume_rows": 36,
       "missing_bid_rows": 0,
-      "missing_ask_rows": 0
+      "missing_ask_rows": 0,
+      "source_sha256": "e36146273fccb7fe557601ccdabd511f0ef9b382eef3430cbe2f5b7771026f23",
+      "profile_classification": "possibly_sparse_or_bar_data_review_required",
+      "median_positive_timestamp_gap_seconds_sample": 54.025649,
+      "avg_rows_per_observed_date": 137.8066666667
     }
   ],
   "uncovered_years_or_periods": [

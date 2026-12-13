@@ -241,6 +241,8 @@ The sources are added to `sources/catalog.json` and can be profiled into ignored
 - The downloader query selects `quote.matched` and joins `quote.futurecontractcode` to the `VN30F1M` alias, plus `quote.total` and depth-1 `quote.bidprice`/`quote.askprice`. It filters to rows with both depth-1 bid and ask and the downloader then filters session time to 09:00–14:30.
 - **Important limitations:** actual monthly contract symbols are not preserved in the output. The `volume` field is sourced from `quote.total`, not `quote.matchedvolume`; do not treat it as per-trade matched quantity. Because the query requires best bid and ask at depth 1, it is not a complete, unfiltered trade tape.
 - The inspected CSV has 36 blank `volume` values (no blank `price`, `bid_price`, or `ask_price` values). The local partitioner preserves these blanks and reports them in its manifest; it does not fill them with zero.
+- Automated profiling classifies the file as `possibly_sparse_or_bar_data_review_required`: the median sampled positive timestamp gap is **54.025649 seconds**, averaging about **138 rows per observed date**. Treat it as a sparse matched-price/quote sample, not a full tick tape.
+- SHA-256 of the upstream CSV at the pinned revision: `e36146273fccb7fe557601ccdabd511f0ef9b382eef3430cbe2f5b7771026f23`.
 - The public repository has no LICENSE file. For that reason the parent repo links the source as a pinned Git submodule at `data/external/algotrade-searchingta`, but does not copy or redistribute its CSV into the public archive.
 - To fetch and partition locally after cloning:
   ```bash
@@ -249,3 +251,13 @@ The sources are added to `sources/catalog.json` and can be profiled into ignored
   ```
   The script writes separate gzip files to `data/YYYY/tick_candidates/searchingta/` and a local manifest `data/MANIFEST_SEARCHINGTA_LOCAL.csv`. These outputs are git-ignored pending a rights review. No sources are merged or deduplicated automatically.
 - This source overlaps in time with Group7/DeepMM and the AlgoTrade OBI archive; exact deduplication and contract-level validation are still required before combining. Do not add its 124,026 rows to other source totals as if they were independent executions.
+
+
+## 17. Other AlgoTrade projects checked for raw exports (no additional public tick file)
+
+- [Intraday-Momentum](https://github.com/algotrade-plutus/Intraday-Momentum) describes VN30F1M matched price/volume ticks from 2021-06-01 to 2024-12-31, but its README says data are created by querying a configured PostgreSQL database into a local `trading-data` folder. Its public Git tree contains no raw CSV/Parquet file (only a small report-form ZIP). It is a private-database export lead, not a downloadable archive.
+- [QuarterOscillate](https://github.com/algotrade-education/QuarterOscillate) documents `quote.matched` and `quote.total` tick queries and local pickle cache files, but its public tree contains no tick CSV/Parquet export. It requires the Algotrade PostgreSQL configuration.
+- [Statisical-Arbitrage](https://github.com/algotrade-plutus/Statisical-Arbitrage) contains daily stock/index CSVs and optimization outputs; no VN30F matched-trade tick file was present in its public tree.
+- [FiboMarketMaker](https://github.com/algotrade-plutus/FiboMarketMaker) and [ProtoMarketMaker](https://github.com/algotrade-plutus/ProtoMarketMaker) contain code and refer to Google Drive data already profiled in this repository; no separate committed raw tick archive was found in those public trees.
+
+These projects support the existence of additional private AlgoTrade tick data, but they do not provide another public downloadable file. Obtain an authorized database export or owner-provided archive to extend the missing intervals.
