@@ -26,3 +26,7 @@ data/VN30F1M_1M_BARS_SOURCE_MANIFEST.json
 # Local partitions of public but unlicensed SearchingTA market data
 data/*/tick_candidates/searchingta/
 data/MANIFEST_SEARCHINGTA_LOCAL.csv
+
+# Local partitions of the HieuQCao tick-event sample (unlicensed)
+data/*/tick_candidates/hieuqcao_sample/
+data/MANIFEST_HIEUQCAO_SAMPLE_LOCAL.csv
