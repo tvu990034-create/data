@@ -75,7 +75,7 @@ def download_http(url: str, dest: Path) -> None:
 def download_group7(staging: Path) -> Path:
     dest = staging / "group7_vn30f1m_ticks.csv"
     if not dest.exists() or dest.stat().st_size == 0:
-        result = gdown.download(id=GROUP7_FILE_ID, output=str(dest), quiet=False, fuzzy=True)
+        result = gdown.download(id=GROUP7_FILE_ID, output=str(dest), quiet=False)
         if not result:
             raise RuntimeError("gdown could not download the public Group7 Drive file")
     # Verify that it is a text CSV rather than a Drive HTML interstitial.
@@ -95,8 +95,6 @@ def download_algotrade_folder(staging: Path) -> list[Path]:
         url=ALGOTRADE_DRIVE_FOLDER,
         output=str(dest),
         quiet=False,
-        use_cookies=False,
-        remaining_ok=True,
     )
     candidates = list(dest.rglob("VN30F1M_data.csv")) + list(dest.rglob("VN30F2M_data.csv"))
     if len(candidates) < 2:
@@ -246,9 +244,13 @@ def main() -> int:
 
     try:
         deepmm_files = download_deepmm(args.staging)
+        legacy_file = args.root / "2023" / "tick_candidates" / "deepmm" / "DEEPMM_2023-10.csv.gz"
+        if legacy_file.exists():
+            legacy_file.unlink()
         for source_file in deepmm_files:
+            partition = source_file.stem.upper()
             records += monthly_import(
-                source_file, args.root, "deepmm", "tick_candidates", "DEEPMM",
+                source_file, args.root, "deepmm", "tick_candidates", f"DEEPMM_{partition}",
                 {"datetime", "tickersymbol", "price"}, split_by_symbol=False,
             )
     except Exception as exc:
