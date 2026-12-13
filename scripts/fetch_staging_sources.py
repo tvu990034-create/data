@@ -90,7 +90,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.source == "google-drive":
-        fetch_google_drive(args.staging / "algotrade_group7" / "source_download")
+        fetch_google_drive(args.staging / "algotrade_group7" / "data.csv")
     elif args.source == "deepmm-public-drive":
         fetch_drive_folder("deepmm-public", args.staging / "algotrade_deepmm_public_drive")
     elif args.source == "protomarketmaker-drive":
