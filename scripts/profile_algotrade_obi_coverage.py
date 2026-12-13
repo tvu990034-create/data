@@ -30,7 +30,27 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
+def locate_raw_root(path: Path) -> Path:
+    """Accept either the raw root or an extraction directory containing it."""
+    direct = path / "merged" / "derivatives_matched"
+    if direct.exists() and any(direct.glob("*.parquet")):
+        return path
+    candidates = []
+    if path.exists():
+        for directory in path.rglob("derivatives_matched"):
+            if directory.is_dir() and directory.parent.name == "merged" and any(directory.glob("*.parquet")):
+                candidates.append(directory.parent.parent.resolve())
+    unique = sorted(set(candidates))
+    if len(unique) != 1:
+        raise FileNotFoundError(
+            f"Expected one OBI raw root under {path}, found: {[str(x) for x in unique]}"
+        )
+    return unique[0]
+
+
 def profile(raw_root: Path, output_dir: Path) -> dict[str, Any]:
+    raw_root = locate_raw_root(raw_root)
+    print(f"Using OBI raw data root: {raw_root}")
     matched_glob = raw_root / "merged" / "derivatives_matched" / "*.parquet"
     if not matched_glob.parent.exists() or not list(matched_glob.parent.glob("*.parquet")):
         raise FileNotFoundError(f"No matched trade Parquet files at {matched_glob}")
@@ -190,7 +210,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--raw-root", type=Path,
-        default=Path("data/external/algotrade-obi-data/unpacked/data/raw"),
+        default=Path("staging/algotrade-obi-data/unpacked"),
     )
     parser.add_argument("--output-dir", type=Path, default=Path("staging/obi-profile"))
     args = parser.parse_args()

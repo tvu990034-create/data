@@ -81,10 +81,29 @@ def download_archive(destination: Path, force: bool = False) -> None:
         raise
 
 
+def find_raw_root(destination: Path) -> Path | None:
+    """Find the extracted root that contains merged/derivatives_matched/*.parquet."""
+    if not destination.exists():
+        return None
+    candidates = []
+    for directory in destination.rglob("derivatives_matched"):
+        if directory.is_dir() and directory.parent.name == "merged":
+            if any(directory.glob("*.parquet")):
+                candidates.append(directory.parent.parent)
+    unique = sorted({path.resolve() for path in candidates})
+    if len(unique) > 1:
+        raise RuntimeError(
+            "Found multiple OBI raw roots containing derivatives_matched Parquet files: "
+            + ", ".join(str(path) for path in unique)
+        )
+    return unique[0] if unique else None
+
+
 def safe_extract(archive: Path, destination: Path, force: bool = False) -> None:
-    marker = destination / "data" / "raw" / "metadata" / "ticker_master.parquet"
-    if marker.exists() and not force:
+    existing_raw_root = find_raw_root(destination)
+    if existing_raw_root is not None and not force:
         print(f"Already extracted: {destination}")
+        print(f"Detected raw data root: {existing_raw_root}")
         return
 
     destination.mkdir(parents=True, exist_ok=True)
@@ -117,13 +136,16 @@ def safe_extract(archive: Path, destination: Path, force: bool = False) -> None:
             with zf.open(info, "r") as source, target.open("wb") as out:
                 shutil.copyfileobj(source, out, length=8 * 1024 * 1024)
 
-    if not marker.exists():
+    raw_root = find_raw_root(destination)
+    if raw_root is None:
+        parquet_files = list(destination.rglob("*.parquet"))
+        sample = [str(path.relative_to(destination)) for path in parquet_files[:30]]
         raise RuntimeError(
-            "Archive extracted, but expected ticker metadata is missing: "
-            f"{marker}"
+            "Archive extracted, but no merged/derivatives_matched/*.parquet directory "
+            f"was found under {destination}. Parquet sample: {sample}"
         )
     print(f"Extracted and CRC-verified under: {destination}")
-
+    print(f"Detected OBI raw data root: {raw_root}")
 
 def main() -> int:
     parser = argparse.ArgumentParser()

@@ -38,7 +38,7 @@ jobs:
       - name: Profile trade ticks by year, month and session
         run: |
           python scripts/profile_algotrade_obi_coverage.py \
-            --raw-root staging/algotrade-obi-data/unpacked/data/raw \
+            --raw-root staging/algotrade-obi-data/unpacked \
             --output-dir staging/obi-profile
 
       - name: Print critical gap audit
