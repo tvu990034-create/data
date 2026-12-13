@@ -267,7 +267,7 @@
         "DNSE_API_SECRET",
         "HMAC-SHA256"
       ],
-      "historical_retention": "not_documented",
+      "historical_retention": "not_documented_unverified",
       "instrument_symbol_mapping": "must use a contract symbol accepted by endpoint; VN30F1M alias not verified",
       "auto_sync": false,
       "local_probe": true,
@@ -276,9 +276,22 @@
         "scripts/dnse_list_contracts.py",
         "scripts/dnse_fetch_ticks.py"
       ],
-      "notes": "Promising route to probe older history, but counts only after successful requests and contract-symbol/date mapping. Credentials never stored in Git. A bounded GitHub Actions probe was skipped because DNSE_API_KEY and DNSE_API_SECRET repository secrets were absent. No historical trade rows were downloaded from this API.",
+      "notes": "Official docs confirm marketId=DVX, securityGroupId=FU, symbolType=VN30F1M for the front-month family and actual KRX-style contract symbols (e.g. 41I1G2000). The historical trades path requires the actual symbol, not the symbolType/continuous alias. Expired-contract symbol history and earliest retained date remain unknown. Repo probe requires DNSE_API_KEY and DNSE_API_SECRET; credentials are absent so no data rows have been fetched.",
       "probe_status": "skipped_missing_GitHub_secrets",
-      "probe_attempt_date": "2026-12-13"
+      "probe_attempt_date": "2026-12-13",
+      "confirmed_derivatives_support": true,
+      "confirmed_market_id": "DVX",
+      "confirmed_security_group_id": "FU",
+      "instrument_discovery_endpoint": "https://openapi.dnse.com.vn/market/instruments",
+      "instrument_discovery_query": {
+        "marketId": "DVX",
+        "securityGroupId": "FU"
+      },
+      "derivative_family_field": "symbolType",
+      "derivative_family_value": "VN30F1M",
+      "actual_trade_path_symbol_field": "symbol",
+      "actual_symbol_example": "41I1G2000",
+      "status": "documented_derivatives_endpoint_waiting_for_authenticated_retention_probe"
     },
     {
       "id": "algotrade_group17_1m_bars",
