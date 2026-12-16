@@ -143,22 +143,22 @@ def fetch_one_day(
                 }
                 if token:
                     params["nextPageToken"] = token
-                headers = sign_request(api_key, api_secret, "GET", url_path)
-                response = session.get(
-                    url,
-                    params=params,
-                    headers=headers,
-                    timeout=(15, 45),
-                )
-                if response.status_code == 429:
-                    retry_after = float(response.headers.get("Retry-After", "2"))
-                    time.sleep(max(retry_after, 1.0))
+                for attempt in range(5):
+                    headers = sign_request(api_key, api_secret, "GET", url_path)
                     response = session.get(
                         url,
                         params=params,
-                        headers=sign_request(api_key, api_secret, "GET", url_path),
+                        headers=headers,
                         timeout=(15, 45),
                     )
+                    if response.status_code == 429:
+                        retry_after = float(response.headers.get("Retry-After", "2"))
+                        time.sleep(max(retry_after, 1.0))
+                        continue
+                    if response.status_code in (500, 502, 503, 504) and attempt < 4:
+                        time.sleep(min(2 ** attempt, 10))
+                        continue
+                    break
                 response.raise_for_status()
                 payload = response.json()
                 if not isinstance(payload, dict):
