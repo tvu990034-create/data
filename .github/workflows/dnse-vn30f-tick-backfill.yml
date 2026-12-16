@@ -135,7 +135,19 @@ jobs:
             --root staging/dnse
 
       - name: Convert envelopes to repo csv.gz format
+        # Run even when the fetch step exits non-zero: expired contracts and
+        # pre-listing dates legitimately error, but valid days still count.
+        if: always()
         run: python scripts/dnse_jsonl_to_csvgz.py --root staging/dnse --output data/dnse
+
+      - name: Preserve per-contract fetch manifest for audit
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p data/dnse
+          for f in staging/dnse/MANIFEST_DNSE_*.csv; do
+            [ -e "$f" ] && cp "$f" "data/dnse/$(basename "$f")"
+          done
 
       - name: Commit ${{ matrix.symbol }} DNSE ticks
         if: always()
@@ -146,6 +158,10 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -d data/dnse ] || [ -z "$(find data/dnse -type f | head -1)" ]; then
+            echo "No $SYMBOL data produced; nothing to commit."
+            exit 0
+          fi
           git add -A -- "data/dnse"
           if git diff --cached --quiet; then
             echo "No new $SYMBOL files."
