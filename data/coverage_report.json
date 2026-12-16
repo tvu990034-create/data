@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T00:00:00Z",
+  "generated_at_utc": "2026-12-16T02:52:43Z",
   "validation": "passed",
   "calendar_coverage_verified": false,
   "coverage_percent": null,
@@ -19,8 +19,7 @@
       "unique_trading_dates": 0,
       "first_date": null,
       "last_date": null,
-      "status": "missing",
-      "candidate_status": "PostLOBI 794,108 rows / 226 observed dates; 2021-01-15 onward; +129,417 exact keys vs Group7"
+      "status": "missing"
     },
     "2022": {
       "files": 0,
@@ -28,8 +27,7 @@
       "unique_trading_dates": 0,
       "first_date": null,
       "last_date": null,
-      "status": "missing",
-      "candidate_status": "PostLOBI 937,354 rows / 249 observed dates; +168,703 exact keys vs Group7"
+      "status": "missing"
     },
     "2023": {
       "files": 0,
@@ -56,11 +54,11 @@
       "status": "data_present"
     },
     "2026": {
-      "files": 231,
-      "rows": 21893178,
-      "unique_trading_dates": 231,
+      "files": 233,
+      "rows": 22110033,
+      "unique_trading_dates": 233,
       "first_date": "2026-01-05",
-      "last_date": "2026-12-11",
+      "last_date": "2026-12-15",
       "status": "data_present"
     }
   },

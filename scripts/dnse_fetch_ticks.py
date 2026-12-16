@@ -28,17 +28,26 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 BASE_URL = "https://openapi.dnse.com.vn"
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
-DATE_HEADER = "X-Aux-Date"
+DATE_HEADER = os.getenv("DNSE_DATE_HEADER", "Date")
+DEFAULT_API_VERSION = "2026-07-23"
 
 
 def sign_request(api_key: str, api_secret: str, method: str, path: str) -> dict[str, str]:
     date_value = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S %z")
     nonce = uuid.uuid4().hex
+    date_key = DATE_HEADER.lower()
     signing_string = (
         f"(request-target): {method.lower()} {path}\n"
-        f"x-aux-date: {date_value}\n"
+        f"{date_key}: {date_value}\n"
         f"nonce: {nonce}"
     )
     digest = __import__("hmac").new(
@@ -49,18 +58,16 @@ def sign_request(api_key: str, api_secret: str, method: str, path: str) -> dict[
     encoded = quote(base64.b64encode(digest).decode("ascii"), safe="")
     signature = (
         f'Signature keyId="{api_key}",algorithm="hmac-sha256",'
-        f'headers="(request-target) x-aux-date",'
+        f'headers="(request-target) {date_key}",'
         f'signature="{encoded}",nonce="{nonce}"'
     )
     headers = {
         "x-api-key": api_key,
         DATE_HEADER: date_value,
         "X-Signature": signature,
+        "version": os.getenv("DNSE_API_VERSION") or DEFAULT_API_VERSION,
         "Accept": "application/json",
     }
-    api_version = os.getenv("DNSE_API_VERSION")
-    if api_version:
-        headers["version"] = api_version
     return headers
 
 

@@ -304,3 +304,5 @@ year,date,filename,bytes,sha256,source_url
 2026,2026-12-09,VN30F2612_20261209.csv.gz,512658,4cbcdac00071d51c1c91cd424146bb5a07e840181e7284eb764a4aa48777825c,https://huggingface.co/datasets/smtrading/VN30F1M_CSV/resolve/main/VN30F2612_20261209.csv.gz
 2026,2026-12-10,VN30F2612_20261210.csv.gz,402205,7a229a662021831b4cdba680112247bd1d93a88dc6ce05f3048cb6e75862607d,https://huggingface.co/datasets/smtrading/VN30F1M_CSV/resolve/main/VN30F2612_20261210.csv.gz
 2026,2026-12-11,VN30F2612_20261211.csv.gz,410584,7ac07812624412ccb8088555242284baf3fa1ad2606adf57f83d84763a401b68,https://huggingface.co/datasets/smtrading/VN30F1M_CSV/resolve/main/VN30F2612_20261211.csv.gz
+2026,2026-12-14,VN30F2612_20261214.csv.gz,350539,d4d3ca15dfec85194095080aaa62d85a93b3211e7f4121f7c845ed878d9c67ad,https://openapi.dnse.com.vn/price/41I1GC000/trades
+2026,2026-12-15,VN30F2612_20261215.csv.gz,376664,f8b8a5562f8182784a44269bca6f43eefcb7b61c878474d73092dc5d43a89481,https://openapi.dnse.com.vn/price/41I1GC000/trades
