@@ -77,6 +77,8 @@ jobs:
   download:
     needs: prepare
     runs-on: ubuntu-latest
+    # DNSE secrets live in the "DNSE_API_KEY" environment, not repo-level secrets.
+    environment: DNSE_API_KEY
     timeout-minutes: 350
     strategy:
       fail-fast: false
